@@ -82,7 +82,7 @@ flowchart LR
 | Footer line 1: "a Colorado Startups project". Line 2: "A joint effort with Colorado Compute" | `01_doctrine/brand_guidelines.md`, section 3 |
 | No election, candidate or lobbying content | The brand bars its marks from political material |
 | MapLibre bundled from npm, loaded on first touch | Version 6 is ESM only |
-| No Markdown content negotiation | It needs a paid plan, or spends the free request budget on page views |
+| No Markdown content negotiation | It needs a plan tier this project does not use |
 
 | Wave | Steps | State, read from merged pull requests on 2026-12-08 |
 |---|---|---|

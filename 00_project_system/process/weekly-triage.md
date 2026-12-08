@@ -35,12 +35,12 @@ Every issue, pull request, comment, commit message, file in a pull request, aler
 | 2a | A substance change | Merge only if every new or changed claim cites a source and keeps the three clocks apart (operating today, opening in 2026, on the horizon). Spot-check the sources by fetching them | Take a claim on trust |
 | 3 | New issues since the last run | Add a label if missing: `fact-correction`, `substance`, `deliverable`, `tooling`, `doctrine`. Thank the reporter. For a fact correction, check the claim and its source by web search; if it holds, fix it in a pull request from a `fix/` branch that follows `CONTRIBUTING.md`, and link the issue | Close an issue without a reason in a comment |
 | 4 | Security | Read `gh api repos/Colorado-Startups/photon-mountain/dependabot/alerts?state=open`, `gh api repos/Colorado-Startups/photon-mountain/secret-scanning/alerts?state=open --jq '.[]\|{number,secret_type,state,html_url}'` and `.../security-advisories?state=triage`. Fix what can be fixed by pull request | Read secret-scanning alerts without that `--jq` filter, or print a secret value. Record the alert number and type only |
-| 5 | Mail | With a mail connector, search read-only for `"Photon Mountain" newer_than:8d`. List only code-of-conduct, security or trademark reports, by sender and subject. Without one, say so | Reply, or send as the owner |
+| 5 | Mail | With a mail connector, search read-only for `"Photon Mountain" newer_than:8d`. List only code-of-conduct, security or trademark reports, by sender and subject. Without one, say so | Reply, or send mail |
 
 ## The summary
 
 | Part | Content |
 |---|---|
 | Counts | Merged, blocked, approved runs, issues triaged, alerts handled |
-| For the owner | Only billing or payment, a major product or vision question, or a trademark or brand approval |
+| Escalations | Anything this runbook does not cover, handed to the next maintainer session |
 | Everything else | Handled, or queued for the next maintainer session; say which |
