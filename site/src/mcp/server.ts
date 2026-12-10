@@ -5,7 +5,7 @@ import { McpServer, originValidationResponse } from "@modelcontextprotocol/serve
 import { createMcpHandler } from "agents/mcp/server";
 import { z } from "zod";
 import clocksFile from "../../../02_substance/clocks.json";
-import { type ClockItem, type Figure, repo } from "../data/corridor";
+import type { ClockItem, Figure } from "../data/corridor";
 import type { Anchor, Company, Site } from "../data/parse";
 import { CS_REGIONS_URL, type CsRegion, csRegions as defaultCsRegions, regionRankLabel } from "../data/regions";
 import { TOWNS, inTown, townStats } from "../lib/home";
@@ -46,6 +46,7 @@ export const HOSTS = [
   "127.0.0.1",
   "[::1]",
 ];
+const REPO = "https://github.com/Colorado-Startups/photon-mountain";
 const OSM = "Site data © OpenStreetMap contributors, ODbL 1.0";
 const RINGS = ["Core", "Ring", "Statewide", "Roots only"] as const;
 const CLOCKS = ["today", "2026", "horizon"] as const;
@@ -121,7 +122,7 @@ export function tools(r: McpRecord) {
           title: c.title,
           place: c.place,
           text: c.text,
-          source: `${repo}/blob/main/${c.doc}`,
+          source: `${REPO}/blob/main/${c.doc}`,
           match: c.match,
         })),
       };
