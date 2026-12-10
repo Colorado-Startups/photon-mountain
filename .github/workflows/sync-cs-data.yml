@@ -1,0 +1,74 @@
+name: sync-cs-data
+
+# Daily sync of Colorado Startups region metadata from coloradostartups.org into data/cs-regions.json.
+# Opens (or updates) a signed-off pull request when the upstream payload changes.
+on:
+  schedule:
+    - cron: "19 6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: sync-cs-data
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Fetch regions.json and open PR if changed
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+
+          mkdir -p data
+          tmp="$(mktemp)"
+          trap 'rm -f "$tmp"' EXIT
+
+          curl -fsSL "https://coloradostartups.org/data/regions.json" -o "$tmp"
+          jq -e 'type == "array" and length > 0' "$tmp" >/dev/null
+
+          open_branch="$(gh pr list --state open --json headRefName --jq '.[] | select(.headRefName | startswith("chore/sync-cs-data")) | .headRefName' | head -n1 || true)"
+
+          if [ -n "$open_branch" ]; then
+            git fetch origin "$open_branch"
+            git checkout -B "$open_branch" "origin/$open_branch"
+          fi
+
+          jq . "$tmp" > data/cs-regions.json
+
+          if [ -z "$(git status --porcelain -- data/cs-regions.json)" ]; then
+            echo "data/cs-regions.json is already up to date."
+            exit 0
+          fi
+
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          if [ -n "$open_branch" ]; then
+            git add data/cs-regions.json
+            git commit -s -m "chore(data): update cs-regions.json"
+            git push origin "$open_branch"
+            exit 0
+          fi
+
+          branch="chore/sync-cs-data-$(date -u +%Y%m%d-%H%M%S)"
+          git checkout -b "$branch"
+          git add data/cs-regions.json
+          git commit -s -m "chore(data): sync cs-regions.json"
+          git push -u origin "$branch"
+
+          gh pr create \
+            --base main \
+            --head "$branch" \
+            --title "chore(data): sync cs-regions.json" \
+            --body "Automated sync of \`data/cs-regions.json\` from https://coloradostartups.org/data/regions.json."
