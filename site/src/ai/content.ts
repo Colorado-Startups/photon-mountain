@@ -112,7 +112,7 @@ function body(slug: string): string[] {
     case "ai":
       return [
         "## MCP endpoint", "", `- URL: ${SITE}/mcp (11 read-only tools, stateless 2026 Streamable HTTP, keyless)`,
-        "- Apps: Claude, Claude Code, OpenCode, Devin Desktop (~/.config/devin/mcp_config.json), Zed Desktop, Goose Desktop, Copilot Desktop, Antigravity (~/.gemini/config/mcp_config.json with serverUrl, or `agy mcp add --type http photon-mountain https://photonmountain.co/mcp`), Gemini Desktop",
+        "- Apps: Claude, Claude Code, OpenCode, Devin Desktop (~/.config/devin/mcp_config.json on macOS/Linux, %APPDATA%\\devin\\mcp_config.json on Windows), Zed Desktop, Goose Desktop, Copilot Desktop, Antigravity (~/.gemini/config/mcp_config.json with serverUrl, or `agy mcp add --type http photon-mountain https://photonmountain.co/mcp`), Gemini Desktop",
         "", "## Discovery", "",
         `- ${SITE}/.well-known/mcp/server-card.json`,
         `- ${SITE}/.well-known/ai-catalog.json`,
