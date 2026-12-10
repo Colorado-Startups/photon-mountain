@@ -1,5 +1,6 @@
 # Search engines and AI assistants are welcome to read every page and data file.
 User-agent: *
+Content-Signal: search=yes, ai-input=yes, ai-train=yes
 Allow: /
 
 Sitemap: https://photonmountain.co/sitemap-index.xml
