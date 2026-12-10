@@ -47,6 +47,10 @@ describe("the MCP tools", () => {
     }
     expect(t.listClocks().count).toBe(clocks.length);
     expect(t.listClocks("2026").items.every((x) => x.clock === "2026")).toBe(true);
+    for (const item of t.listClocks().items) {
+      expect(item.source).toMatch(/^https:\/\/github\.com\/Colorado-Startups\/photon-mountain\/blob\/main\//);
+      expect(item.match.length).toBeGreaterThan(0);
+    }
     expect(t.getTown().towns).toHaveLength(4);
     expect(t.getTown("Golden").towns[0]).toMatchObject({ name: "Golden" });
   });

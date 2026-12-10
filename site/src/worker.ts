@@ -59,11 +59,11 @@ function withHeaders(res: Response, requestUrl: URL): Response {
 }
 
 // Discovery documents: read-only metadata any origin may fetch, cached for an hour.
-function discovery(request: Request, url: URL, body: () => object, type: string): Response {
+function discovery(request: Request, url: URL, body: () => object, type: string, extraHeaders: Record<string, string> = {}): Response {
   const cors = { "access-control-allow-origin": "*", "access-control-allow-methods": "GET, HEAD, OPTIONS" };
   if (request.method === "OPTIONS") return withHeaders(new Response(null, { status: 204, headers: cors }), url);
   if (request.method !== "GET" && request.method !== "HEAD") return withHeaders(new Response("Method not allowed.", { status: 405, headers: { allow: "GET, HEAD, OPTIONS" } }), url);
-  const res = withHeaders(new Response(request.method === "HEAD" ? null : JSON.stringify(body(), null, 1), { headers: { ...cors, "content-type": type } }), url);
+  const res = withHeaders(new Response(request.method === "HEAD" ? null : JSON.stringify(body(), null, 1), { headers: { ...cors, ...extraHeaders, "content-type": type } }), url);
   res.headers.set("cache-control", "public, max-age=3600");
   return res;
 }
@@ -71,11 +71,11 @@ function discovery(request: Request, url: URL, body: () => object, type: string)
 export default {
   async fetch(request: Request, env: Env): Promise<Response> {
     const url = new URL(request.url);
-    const docs: Record<string, [() => object, string]> = {
+    const docs: Record<string, [() => object, string, Record<string, string>?]> = {
       "/mcp/server-card": [() => serverCard(url.origin), CARD_TYPE],
       "/.well-known/mcp/server-card.json": [() => serverCard(url.origin), CARD_TYPE],
       "/.well-known/ai-catalog.json": [() => aiCatalog(url.origin), CATALOG_TYPE],
-      "/.well-known/api-catalog": [() => apiCatalog(url.origin), API_CATALOG_TYPE],
+      "/.well-known/api-catalog": [() => apiCatalog(url.origin), API_CATALOG_TYPE, { link: '</.well-known/api-catalog>; rel="api-catalog"' }],
     };
     const found = docs[url.pathname];
     if (found) return discovery(request, url, ...found);

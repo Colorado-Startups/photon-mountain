@@ -42,7 +42,7 @@ export const mdPath = (p: Page) => `/${p.slug}.md`;
 export const pageFor = (path: string) => PAGES.find((p) => p.path === path);
 const link = (text: string, path: string) => `[${text}](${SITE}${path})`;
 const src = (s: { url: string } | null) => (s ? ` Source: ${s.url}` : "");
-const OSM = "Map data © OpenStreetMap contributors, ODbL 1.0. Everything else is CC0 1.0 unless noted.";
+const LICENSING_NOTE = "Map data © OpenStreetMap contributors, ODbL 1.0. Colorado Startups region counts and geography from https://coloradostartups.org/data/ are CC BY 4.0 (credit Colorado Startups). Everything else is CC0 1.0.";
 
 export function llmsTxt(): string {
   return [
@@ -65,7 +65,7 @@ const anchorsMd = () => anchors.map((a) => `- **${a.name}**, ${a.city}: ${a.rele
 function standingMd(): string[] {
   const pm = photonMountainRegion;
   return [
-    `- **${regionRankLabel(pm)}** Colorado Startups regions (score ${pm.activity.score}, ${pm.geography.areaSqMi} sq mi, as of ${pm.activity.asOf}): ${CS_REGIONS_URL}`,
+    `- **${regionRankLabel(pm)}** Colorado Startups regions (score ${pm.activity.score}, ${pm.geography.areaSqMi} sq mi, as of ${pm.activity.asOf}): ${CS_REGIONS_URL} (Source: Colorado Startups, https://coloradostartups.org/data/, CC BY 4.0)`,
     `- **${pm.counts.startups}** startups, **${pm.counts.investors}** investors, **${pm.counts.events}** upcoming events, **${pm.counts.resources}** non-investor resources`,
   ];
 }
@@ -96,7 +96,7 @@ function body(slug: string): string[] {
         ...TOWNS.map((t) => { const s = townStats(t, companies, anchors); return `- **${t.name}**: ${t.role}. ${s.companies.length} companies, ${s.anchors.length} research anchors.`; }), "",
         "## Three clocks", "", ...clocksMd()];
     case "map":
-      return ["## Sites by category", "", ...sitesMd(), OSM, ""];
+      return ["## Sites by category", "", ...sitesMd(), LICENSING_NOTE, ""];
     case "explore":
       return ["## Research anchors", "", ...anchorsMd(), "", "## Companies", "", ...companiesMd()];
     case "world":
@@ -127,10 +127,11 @@ export function llmsFull(): string {
   return ["# Photon Mountain", "", `> ${ABOUT}`, "",
     "## Colorado Startups standing", "", ...standingMd(), "",
     "## Colorado Startups regions", "",
+    "Source: Colorado Startups (`https://coloradostartups.org/data/`), licensed under CC BY 4.0 (credit Colorado Startups).", "",
     ...csRegions.map((r) => `- **${r.name}** (${regionRankLabel(r)}, score ${r.activity.score}): ${r.counts.startups} startups, ${r.counts.investors} investors, ${r.counts.events} events, ${r.counts.resources} resources. ${r.siteUrl}`), "",
     "## Headline figures", "", ...figuresMd(), "", "## Three clocks", "", ...clocksMd(),
     "## Research anchors", "", ...anchorsMd(), "", "## Companies", "", ...companiesMd(),
-    "## Map sites", "", ...sitesMd(), OSM, ""].join("\n");
+    "## Map sites", "", ...sitesMd(), LICENSING_NOTE, ""].join("\n");
 }
 
 const publisher = { "@type": "Organization", name: "Colorado Startups", url: "https://coloradostartups.org/" };

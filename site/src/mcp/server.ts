@@ -5,7 +5,7 @@ import { McpServer, originValidationResponse } from "@modelcontextprotocol/serve
 import { createMcpHandler } from "agents/mcp/server";
 import { z } from "zod";
 import clocksFile from "../../../02_substance/clocks.json";
-import type { ClockItem, Figure } from "../data/corridor";
+import { type ClockItem, type Figure, repo } from "../data/corridor";
 import type { Anchor, Company, Site } from "../data/parse";
 import { CS_REGIONS_URL, type CsRegion, csRegions as defaultCsRegions, regionRankLabel } from "../data/regions";
 import { TOWNS, inTown, townStats } from "../lib/home";
@@ -112,7 +112,19 @@ export function tools(r: McpRecord) {
     },
     listClocks(clock?: "today" | "2026" | "horizon") {
       const rows = clocks.filter((c) => !clock || c.clock === clock);
-      return { count: rows.length, items: rows.map((c) => ({ id: c.id, clock: c.clock, when: c.when, title: c.title, place: c.place, text: c.text })) };
+      return {
+        count: rows.length,
+        items: rows.map((c) => ({
+          id: c.id,
+          clock: c.clock,
+          when: c.when,
+          title: c.title,
+          place: c.place,
+          text: c.text,
+          source: `${repo}/blob/main/${c.doc}`,
+          match: c.match,
+        })),
+      };
     },
     getTown(townName?: string) {
       const selected = townName ? TOWNS.filter((t) => lower(t.name) === lower(townName)) : TOWNS;

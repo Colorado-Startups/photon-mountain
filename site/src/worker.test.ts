@@ -51,7 +51,13 @@ describe("the Worker", () => {
 
     const api = await worker.fetch(new Request("https://photonmountain.co/.well-known/api-catalog"), env());
     expect(api.headers.get("content-type")).toBe('application/linkset+json; profile="https://www.rfc-editor.org/info/rfc9727"');
+    expect(api.headers.get("link")).toBe('</.well-known/api-catalog>; rel="api-catalog"');
     expect((await api.json()).linkset[0].service[0].href).toBe("https://photonmountain.co/mcp");
+
+    const apiHead = await worker.fetch(new Request("https://photonmountain.co/.well-known/api-catalog", { method: "HEAD" }), env());
+    expect(apiHead.status).toBe(200);
+    expect(apiHead.headers.get("link")).toBe('</.well-known/api-catalog>; rel="api-catalog"');
+    expect(await apiHead.text()).toBe("");
 
     expect(card.headers.get("cache-control")).toBe("public, max-age=3600");
     const at = (method: string) => worker.fetch(new Request("https://photonmountain.co/mcp/server-card", { method }), env());
