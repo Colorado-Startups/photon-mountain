@@ -63,11 +63,11 @@ const apps: AppCard[] = [
   {
     id: "ai-devin",
     who: "Devin Desktop",
-    where: "Devin Desktop and Devin CLI",
-    steps: "Run in terminal, or add to Devin MCP config:",
+    where: "~/.config/devin/mcp_config.json",
+    steps: "Run in terminal, or add to ~/.config/devin/mcp_config.json:",
     code: `devin mcp add -s user photon-mountain ${mcpUrl}`,
     altId: "ai-devin-cfg",
-    altLabel: "Devin config",
+    altLabel: "~/.config/devin/mcp_config.json",
     altCode: json({ mcpServers: { "photon-mountain": { url: mcpUrl, transport: "http" } } }),
   },
   {

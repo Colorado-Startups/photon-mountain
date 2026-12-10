@@ -47,7 +47,9 @@ describe("the Worker", () => {
 
     const cat = await worker.fetch(new Request("https://photonmountain.co/.well-known/ai-catalog.json"), env());
     expect(cat.headers.get("content-type")).toBe("application/ai-catalog+json");
-    expect((await cat.json()).entries[0].url).toBe("https://photonmountain.co/mcp/server-card");
+    const catBody = await cat.json();
+    expect(catBody.specVersion).toBe("0.9");
+    expect(catBody.entries[0].url).toBe("https://photonmountain.co/mcp/server-card");
 
     const api = await worker.fetch(new Request("https://photonmountain.co/.well-known/api-catalog"), env());
     expect(api.headers.get("content-type")).toBe('application/linkset+json; profile="https://www.rfc-editor.org/info/rfc9727"');

@@ -20,7 +20,7 @@ export function serverCard(origin: string) {
 }
 
 export function aiCatalog(origin: string) {
-  return { specVersion: "1.0", entries: [{ identifier: "urn:air:photonmountain.co:mcp:corridor", type: CARD_TYPE, url: `${origin}/mcp/server-card` }] };
+  return { specVersion: "0.9", entries: [{ identifier: "urn:air:photonmountain.co:mcp:corridor", type: CARD_TYPE, url: `${origin}/mcp/server-card` }] };
 }
 
 export function apiCatalog(origin: string) {

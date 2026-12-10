@@ -14,7 +14,9 @@ describe("the server card, AI catalog, and API catalog", () => {
   });
 
   it("points the catalog at the card and builds the RFC 9727 API catalog", () => {
-    const entry = aiCatalog("https://photonmountain.co").entries[0];
+    const catalog = aiCatalog("https://photonmountain.co");
+    expect(catalog.specVersion).toBe("0.9");
+    const entry = catalog.entries[0];
     expect(entry).toEqual({ identifier: "urn:air:photonmountain.co:mcp:corridor", type: CARD_TYPE, url: "https://photonmountain.co/mcp/server-card" });
 
     const api = apiCatalog("https://photonmountain.co");

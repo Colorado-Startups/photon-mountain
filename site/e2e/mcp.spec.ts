@@ -62,6 +62,7 @@ test.describe("the MCP endpoint", () => {
 
     await page.goto("/ai/");
     await expect(page.locator("[data-app]")).toHaveCount(7);
+    await expect(page.locator("[data-app=ai-devin]")).toContainText("~/.config/devin/mcp_config.json");
     await expect(page.locator("[data-app=ai-antigravity]")).toContainText("agy mcp add --type http photon-mountain");
     await expect(page.locator("[data-app=ai-antigravity]")).toContainText("serverUrl");
     await expect(page.locator(".tools li")).toHaveCount(11);
