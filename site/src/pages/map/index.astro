@@ -13,6 +13,7 @@ const list = ordered(sites);
 const geo = photonMountainRegion.geography;
 const trace = "https://github.com/Colorado-Startups/coloradostartups.org/blob/37232431f9bab6a2a3cb2e09701642f40b446187/data/geo/regions.geojson";
 const roads = ["CO-93 / Broadway", "Pearl St / Pearl Pkwy", "Foothills Pkwy (CO-157)", "US-36", "I-25", "Park Ave / Park Ave West", "Broadway (Denver)", "6th Ave / US-6"];
+const csLoop = `${geo.roads.join(" -> ")} -> Golden`;
 ---
 <Base title="The corridor map" description="Every lab, campus, fab and station in the Photon Mountain corridor, on one map.">
   <section class="head wrap">
@@ -24,7 +25,7 @@ const roads = ["CO-93 / Broadway", "Pearl St / Pearl Pkwy", "Foothills Pkwy (CO-
       <li><b>1.79×</b><span>Silicon Valley's US-101 and I-280 loop</span></li>
       <li><b>{sites.length}</b><span>sites built with light, energy and compute</span></li>
     </ul>
-    <p class="src">Drawn polygon area and width per <a href={trace}>the eight-road corridor trace</a>, measured 2026-11-15. <a href={CS_REGIONS_URL}>Colorado Startups tightened region loop</a> ({photonMountainRegion.activity.asOf}): {geo.areaSqMi} sq mi, {geo.spanMi} mi across, {geo.vsSiliconValley}× Silicon Valley ({geo.roads.length} roads). A proposal, not a legal line.</p>
+    <p class="src">Drawn polygon area and width per <a href={trace}>the eight-road corridor trace</a>, measured 2026-11-15. <a href={CS_REGIONS_URL}>Colorado Startups tightened region loop</a> ({photonMountainRegion.activity.asOf}): {geo.areaSqMi} sq mi, {geo.spanMi} mi widest span, {geo.vsSiliconValley}× Silicon Valley across {geo.roads.length} roads ({csLoop}). A proposal, not a legal line.</p>
   </section>
 
   <div class="stage wrap">

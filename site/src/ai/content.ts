@@ -95,8 +95,15 @@ function body(slug: string): string[] {
         "## Four towns", "",
         ...TOWNS.map((t) => { const s = townStats(t, companies, anchors); return `- **${t.name}**: ${t.role}. ${s.companies.length} companies, ${s.anchors.length} research anchors.`; }), "",
         "## Three clocks", "", ...clocksMd()];
-    case "map":
-      return ["## Sites by category", "", ...sitesMd(), LICENSING_NOTE, ""];
+    case "map": {
+      const geo = photonMountainRegion.geography;
+      return [
+        "## Corridor loops", "",
+        "- Drawn 8-road OpenStreetMap trace: 170 sq mi, 25.4 mi widest span, 1.79x Silicon Valley",
+        `- Colorado Startups synced loop (${photonMountainRegion.activity.asOf}, CC BY 4.0): ${geo.areaSqMi} sq mi, ${geo.spanMi} mi widest span, ${geo.vsSiliconValley}x Silicon Valley across ${geo.roads.length} roads (${geo.roads.join(" -> ")} -> Golden). ${CS_REGIONS_URL}`, "",
+        "## Sites by category", "", ...sitesMd(), LICENSING_NOTE, "",
+      ];
+    }
     case "explore":
       return ["## Research anchors", "", ...anchorsMd(), "", "## Companies", "", ...companiesMd()];
     case "world":
