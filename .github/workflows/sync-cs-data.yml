@@ -23,6 +23,8 @@ jobs:
       pull-requests: write
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: refs/heads/main
 
       - name: Fetch regions.json and open PR if changed
         env:
@@ -37,7 +39,7 @@ jobs:
           curl -fsSL "https://coloradostartups.org/data/regions.json" -o "$tmp"
           jq -e 'type == "array" and length > 0' "$tmp" >/dev/null
 
-          open_branch="$(gh pr list --state open --json headRefName --jq '.[] | select(.headRefName | startswith("chore/sync-cs-data")) | .headRefName' | head -n1 || true)"
+          open_branch="$(gh pr list --state open --json headRefName,isCrossRepository --jq '.[] | select(.isCrossRepository == false and (.headRefName | startswith("chore/sync-cs-data"))) | .headRefName' | head -n1 || true)"
 
           if [ -n "$open_branch" ]; then
             git fetch origin "$open_branch"
