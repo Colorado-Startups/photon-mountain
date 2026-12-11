@@ -1,32 +1,36 @@
 # Operating notes
 
-Lightweight for now. Photon Mountain is a small project, public and open to contributors since PT-9; this grows as needed.
+Standing repo, build, and memory conventions for `Colorado-Startups/photon-mountain` (public since `2026-11-12`).
 
-## Editing and version control
+## Repository and workflow rules
 
-- The project folder is the source of truth. Paul edits in Cowork; Claude Code handles git (init, commits, branches, PRs, push), mirroring the Colorado AI convention.
-- The GitHub repo is private `photon-mountain` under the **Colorado-Startups** org (https://github.com/Colorado-Startups, created 2026-09-21). The earlier Colorado-AI target was dropped: Paul is an outside collaborator there, not a member, so he cannot create repos in that org. Plan and status: `github_setup_plan.md`.
+| Area | Convention | Source of truth |
+| --- | --- | --- |
+| **GitHub repo** | Public `Colorado-Startups/photon-mountain` with branch protection rulesets, `DCO` sign-off (`git commit -s`), `voice-check`, `secret-scan`, and Bastion CI (`ci / ci-ok`) | [Repository](https://github.com/Colorado-Startups/photon-mountain), [Project #7](https://github.com/orgs/Colorado-Startups/projects/7) |
+| **Editing path** | Never commit directly to `main`. Branch from `main`, run fast local checks (`< 30s`), review at head SHA, and squash-merge. | [`CONTRIBUTING.md`](../CONTRIBUTING.md), [Weekly Triage](process/weekly-triage.md) |
+| **Hooks** | Enable `.githooks/pre-commit` once per clone via `git config core.hooksPath .githooks`; `pm-guard-bypass.sh` blocks `--no-verify` for Claude | [`.githooks/pre-commit`](../.githooks/pre-commit) |
+| **Work queue** | Features and improvements track on [Project Board #7](https://github.com/orgs/Colorado-Startups/projects/7) and `tasks.md`; bugs and defects track in [GitHub Issues](https://github.com/Colorado-Startups/photon-mountain/issues) | [`tasks.md`](tasks.md), [`task_protocol.md`](task_protocol.md) |
 
-## Build notes
+## Compute and build rules
 
-- No browser in the build sandbox. Render PDFs with reportlab, then rasterize to PNG with `pdftoppm -png -r 200 -singlefile`.
-- Build dependencies are pinned in `../requirements.txt`. Nothing builds or renders on the MacBook Air (Paul, 2026-11-02). The cloud-test entries in `../.github/cloud-test.json` install them on a hosted runner and return the outputs as artifacts. Full steps and the per-build checklist: `../03_deliverables/infographics/BUILD.md`.
-- **What the map verifier actually checks.** `photon_mountain_map_verify.py` verifies the **Silicon Valley comparison maps**, not the corridor atlas. It checks tier membership, blob nesting, and core diameters. It is indifferent to styling, which makes it a good re-skin regression test. It is not font-free: it imports the generator, which imports matplotlib. The corridor atlas in `../03_deliverables/maps/` is guarded separately by `../04_tools/marker_parity.py`. An earlier version of this file said the verifier was a pure numeric check to run after any map edit; that was wrong on both counts and misled a later planning session.
-- npm and PyPI may be blocked in-sandbox; rebuild from the scripts already in the repo rather than installing.
+| Task type | Where it runs | Entry / check |
+| --- | --- | --- |
+| **Fast lint & parity checks (`< 30s`)** | Local workstation or CI short job (stdlib Python only) | `voice_lint.py`, `brand_tokens.py --self-test`, `marker_parity.py` |
+| **Site checks & tests (`site/`)** | CI `standard` job (or targeted local `vitest` file) | `npm run check`, `npm test`, `npm run build`, Playwright + axe in CI |
+| **Infographic & comparison-map builds** | Hosted cloud runner only (never build heavy PDF/matplotlib renders on the MacBook Air, per Paul `2026-11-02`) | `gh workflow run cloud-test.yml` via [`.github/cloud-test.json`](../.github/cloud-test.json) and [`BUILD.md`](../03_deliverables/infographics/BUILD.md) |
 
-## Retired prompts
-
-Both one-time Claude Code prompts that used to live here were deleted 2026-09-22 once spent. The Colorado AI cleanup completed 2026-07-05, and the GitHub setup prompt was superseded by `github_setup_plan.md`, which owns the repo work end to end.
-
-## Task queue
-
-The work queue lives in `tasks.md` (Active, Backlog, Done). The task lifecycle lives in `task_protocol.md`. The informal list that used to sit here migrated to `tasks.md` on 2026-07-05 (PT-2).
+```mermaid
+flowchart LR
+  EDIT["Map edit"] --> MP["marker_parity.py<br/>4 corridor atlas files (53 markers)"]
+  INF["Infographic / SV map edit"] --> MV["photon_mountain_map_verify.py<br/>Silicon Valley comparison geometry only"]
+  VIS["Vision HTML edit"] --> VB["photon_mountain_vision_build.py --check<br/>Label bounds & token hex scan"]
+```
 
 ## Memory conventions
 
-Cowork project memory complements the repo; it does not replace it. Repo is truth; memory is recall.
+Repo files are canonical truth; session memory is recall only.
 
-- **What memory holds:** durable orientation facts and locked decisions. Present examples: what the project is, the domains, the map conventions, the project system plan. Future examples: the locked brand identity, the GitHub repo location, major strategic decisions.
-- **What memory never holds:** substance (corridor facts, figures, and sources belong in `02_substance/`), drafts, task state, anything the repo already records.
-- **Format:** one fact per entry, entries linked to each other, index kept current. This matches how the existing entries are built.
-- **Cadence:** at task end, ask "did this task lock a decision a future session must know without reading files?" If yes, write or update one entry. If a memory proved wrong during the task, fix it then.
+| Rule | Stores | Never stores |
+| --- | --- | --- |
+| **Scope** | Durable orientation facts, domain names, locked architecture and governance decisions | Corridor claims/figures (live in `02_substance/`), drafts, or active task lists (live in `tasks.md` / Project `#7`) |
+| **Cadence** | Update at task close-out only when a durable decision changed or an existing note proved wrong | Speculative claims or unverified statuses |

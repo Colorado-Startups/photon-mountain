@@ -1,18 +1,33 @@
 # Photon Mountain · Context
 
-## The idea
+Five-minute visual orientation to the corridor, its brand boundaries, and live surfaces.
 
-Silicon Valley was named for silicon, the material the last computing era was built on. The next era is being built on light. Photonic chips compute and move data with photons instead of electrons, at a fraction of the energy and heat. Solar turns light into power. Lasers can drive fusion. Sensors read the world with light. Colorado's Front Range already does this work at a level few places match, and it has no name. **Photon Mountain** is that name: a place brand for the corridor that builds the future of computing with light.
+## The idea and three clocks
 
-## Why Colorado, why this corridor
+Silicon Valley was named for silicon, the material of the last computing era. **Photon Mountain** is Colorado's place brand for the corridor building the next computing era with light: photonic chips, optical interconnects, sensors, fiber optics, solar, and laser fusion.
 
-The core is **Boulder, Golden, Arvada, Denver**, with a greater ring out to Longmont. The corridor's real assets cluster here: light science and metrology in Boulder (NIST, JILA, CU), an operating photonic-chip cleanroom, and the photonic-integrated-circuit fab in Arvada. Golden holds the School of Mines; Denver anchors the metro end. The detailed roster, with honesty guardrails on what is operating today versus opening soon, is in `02_substance/corridor_facts_and_sources.md` and the comparison-map README.
+```mermaid
+flowchart LR
+  NOW["Clock 1 · Operating Today<br/>NIST Boulder cleanroom (18,000 sq ft)<br/>CU COSINC nanofab, NLR (formerly NREL)"] --> NEXT["Clock 2 · Targeted 2026<br/>Quantum Commons PIC fab (Arvada)<br/>Planned, no opening announced"]
+  NEXT --> HOR["Clock 3 · 2027+ & Horizon<br/>Photonic compute at scale · CU NQN (2028-29)<br/>NLR EMAPS (2027) · CSU ATLAS (outside corridor, opens 2027)"]
+```
 
-## What Photon Mountain is and is not
+Every claim keeps those three clocks separate (`02_substance/corridor_facts_and_sources.md`). Blurring operating facilities with 2026 targets or horizon research is the corridor's biggest credibility failure mode.
 
-- It **is** a place and ecosystem identity focused on what the corridor builds with light, energy, and compute (scope broadened from light-only 2026-07-05, per `CLAUDE.md`). Chips and interconnects, sensors and fiber optics, solar, and laser fusion lead the list. Quantum counts only as its light-based slice (optics and the photonic-IC fab). Energy generation, storage, grid, and cooling count when they power the computing corridor. Wind and water are noted where they co-locate but are not the focus.
-- It **is not** the Colorado AI movement. Colorado AI is the separate statewide AI policy project this was spun out of on 2026-06-22. Colorado AI keeps the statewide policy work and its own copy of the compute substance. Photon Mountain does not use Colorado AI's motto, pillars, logo, or palette.
+## Scope and standing boundaries
 
-## Where the project is today
+| Dimension | Photon Mountain holds | Kept separate (Colorado AI / non-corridor) |
+| --- | --- | --- |
+| **Core loop** | **Boulder, Golden, Arvada, Denver** (`data/cs-regions.json`): `9` Census roads, `92 sq mi`, `27.3 mi` span, `0.97x` Silicon Valley | Greater ring (`Longmont`, `Louisville`, `Lafayette`, `Broomfield`) stays outside the boundary |
+| **Technology scope** | Photonics, optical compute, solar, laser fusion, energy/cooling for compute, light-based quantum optics | Broad quantum for materials, non-compute wind/biofuels/EVs, statewide AI policy |
+| **Brand split** | Locked `2026-07-05` (`01_doctrine/brand_identity.md`); tagline *"Build with light."* | Spun out of Colorado AI (`2026-06-22`); zero Colorado AI motto, pillars, or palette |
 
-The project system, core skills, corridor map, and brand identity are done (as of 2026-07-05). The brand's canonical record is `01_doctrine/brand_identity.md`; the tagline system ("Build with light." plus the era-of-intelligence supporting line) and the Summit Sun mark locked 2026-07-05. The launch infographic and the Silicon-Valley comparison maps were re-skinned in the locked identity on 2026-09-22 (PT-6). The substance docs were reframed to the corridor on 2026-07-06 (PT-5): finished Photon Mountain material with dated source blocks, with the one Colorado AI policy doc archived. The GitHub repo went live on 2026-09-22 (PT-8) and public with PT-9. The near-term path is in `CLAUDE.md` under Status.
+## Current state (`2026-12-11`)
+
+| Layer | Status | Canonical pointer |
+| --- | --- | --- |
+| Brand & voice | Locked; static fonts & token self-tests automated | [`01_doctrine/brand_identity.md`](01_doctrine/brand_identity.md), [`04_tools/brand_tokens.py`](04_tools/brand_tokens.py) |
+| Corridor substance | Sourced docs + verified `47`-company roster and `8` research anchors | [`02_substance/README.md`](02_substance/README.md) |
+| Corridor atlas & loop | `53` markers across `4` parity-checked formats + synced `9`-road loop | [`03_deliverables/maps/MAP_NOTES.md`](03_deliverables/maps/MAP_NOTES.md) |
+| Web app & MCP | Live on [`photonmountain.co`](https://photonmountain.co) with `/map/` and `11`-tool `/mcp` | [`site/README.md`](site/README.md) |
+| Project tracking | Public repo on [Project Board #7](https://github.com/orgs/Colorado-Startups/projects/7), Issues, and [Wiki](https://github.com/Colorado-Startups/photon-mountain/wiki) | [`MASTER_PLAN.md`](MASTER_PLAN.md), [`00_project_system/tasks.md`](00_project_system/tasks.md) |
