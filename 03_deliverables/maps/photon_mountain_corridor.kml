@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <kml xmlns="http://www.opengis.net/kml/2.2"><Document>
  <name>Photon Mountain corridor</name>
- <description><![CDATA[Corridor boundary and marker coordinates derived from OpenStreetMap. (c) OpenStreetMap contributors. This derivative database is made available under the Open Data Commons Open Database License (ODbL) v1.0: https://opendatacommons.org/licenses/odbl/1-0/]]></description>
+ <description><![CDATA[Boundary polygon traced from US Census Bureau TIGERweb road lines via Colorado-Startups/website (a1bd813, CC0 1.0). Marker coordinates derived from OpenStreetMap. (c) OpenStreetMap contributors. This derivative database is made available under the Open Data Commons Open Database License (ODbL) v1.0: https://opendatacommons.org/licenses/odbl/1-0/]]></description>
  <Style id="c"><LineStyle><color>ff187aff</color><width>4</width></LineStyle><PolyStyle><color>40187aff</color></PolyStyle></Style>
  <Placemark><name>Colorado State Capitol</name><description>Government Hall. 200 E Colfax Ave. Faces Civic Center Park; sits two blocks east of the Broadway line, counted as a corridor site.</description><Point><coordinates>-104.984720,39.739170,0</coordinates></Point></Placemark>
 <Placemark><name>Denver City &amp; County Building</name><description>Government Hall. Denver's city hall, 1437 Bannock St, at the west end of Civic Center Park.</description><Point><coordinates>-104.991800,39.739300,0</coordinates></Point></Placemark>

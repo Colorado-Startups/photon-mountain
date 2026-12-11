@@ -252,7 +252,7 @@ export default function PhotonMountainMap() {
         <div style={{ display: "flex", alignItems: "center", gap: 8, margin: "3px 0" }}>
           <span style={{ width: 12, height: 12, borderRadius: "50%", background: "#9c36b5", border: "2px solid #eebefa", display: "inline-block" }} /> Innovation Campus
         </div>
-        <div style={{ marginTop: 6, fontSize: 11, color: "#777", fontStyle: "italic" }}>Roads traced to OSM centerlines. Sites just off the line are counted as corridor sites by decision; each popup says so. The State Capitol wears a gold ring.</div>
+        <div style={{ marginTop: 6, fontSize: 11, color: "#777", fontStyle: "italic" }}>Boundary traced from US Census TIGERweb road lines via Colorado Startups. Sites just off the line are counted as corridor sites by decision; each popup says so. The State Capitol wears a gold ring.</div>
       </div>
 
       {status === "loading" && (
