@@ -4,7 +4,7 @@
 
 ```mermaid
 flowchart LR
-  FEAT["Features & Improvements<br/>Board #7 (3 Next · 2 Ideas · 27 Done)"] --> REV["Gate & PR Review<br/>voice · parity · tokens · CI · SHA review"]
+  FEAT["Features & Improvements<br/>Board #7 (3 Next · 2 Ideas · 7 Consolidated Done)"] --> REV["Gate & PR Review<br/>voice · parity · tokens · CI · SHA review"]
   BUG["Bugs & Quick Fixes<br/>GitHub Issues (6 Open P1 to P3)"] --> REV
   REV --> DONE["Done<br/>Project #7 + Closed Issues + tasks.md"]
 ```
@@ -34,7 +34,7 @@ flowchart LR
 
 | Date | Milestone | Outcome & canonical record |
 | --- | --- | --- |
-| `2026-12-11` | **Board `#7`, Issues & Wiki consolidation** | Separated Features (`Board #7`: `32` visual cards, `0` bugs) from Bugs/Fixes (`6` visual Issues `#153`, `#141`, `#124`, `#142`, `#152`, `#32`); updated visual Wiki `Home` + `_Sidebar` |
+| `2026-12-11` | **Board `#7`, Issues & `cs-regions.json` parity** | Consolidated Board `#7` into `12` visual cards (`0` bugs). Synced root docs (`PR #155`, `fe2c5ca`) and all `6` regions (`Aero Plateau` `98 sq mi`). |
 | `2026-12-11` | **Docs consolidation & `cs-regions.json` sync (`#149`)** | Deleted spent GitHub setup and system plans, synced `data/cs-regions.json`, and updated docs visually (`PR #149`, `9282912`, closes `#147`) |
 | `2026-12-11` | **Boundary loop -> North Broadway & W Colfax (`#148`)** | Synced `website#255` (`a1bd813`): `9` roads, `92 sq mi`, `27.3 mi` span, `0.97x` SV, `212`-vertex ring, `53` markers (`PR #148`, `a26e8ea`, closes `#151`) |
 | `2026-12-10` | **Apex launch, sync & map figures (`#137`..`#146`)** | Shipped `photonmountain.co`, `11`-tool `/mcp`, `7`-app `/ai/`, `sync-cs-data.yml`, enabled Wiki, synced `/map/` stats (`#144`/`#146`, credit `Beehtrix`), fixed `MapPoster` attribution (`#143`) |
