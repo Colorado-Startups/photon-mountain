@@ -1,35 +1,41 @@
 # Corridor map data
 
-The definitive Photon Mountain corridor boundary and marker atlas. Method, sources, and every locked convention are in `MAP_NOTES.md`; **read that before editing any file here.**
+The canonical Photon Mountain corridor boundary (`9` US Census TIGERweb roads, `92 sq mi`, `27.3 mi` span, `0.97x` Silicon Valley) and `53`-marker atlas. Method, sources, and locked conventions live in [`MAP_NOTES.md`](MAP_NOTES.md); **read that before editing any file here.**
+
+```mermaid
+flowchart LR
+  CS["Colorado-Startups/website<br/>data/geo/regions.geojson (CC0 1.0)"] --> RING["212-vertex Census ring<br/>corridor_ring_latlng.json + felt_boundary.geojson"]
+  OSM["OpenStreetMap markers<br/>53 sites · 7 categories (ODbL 1.0)"] --> ATLAS["photon_mountain_corridor.geojson<br/>photon_mountain_corridor.kml<br/>PhotonMountainMap.jsx<br/>photon_mountain_boundary_map.html"]
+  RING --> ATLAS
+  ATLAS --> SITE["photonmountain.co/map/ + index.html + Vision Infographic"]
+```
 
 ## Licensing and attribution (read this before reusing the data)
 
 > Boundary polygon traced from US Census Bureau TIGERweb road lines via Colorado Startups (CC0 1.0). Marker coordinates derived from OpenStreetMap. © OpenStreetMap contributors. This derivative database is made available under the Open Data Commons Open Database License (ODbL) v1.0: https://opendatacommons.org/licenses/odbl/1-0/
 
-The 53 marker coordinates sit at OpenStreetMap building centroids or road anchors, while the boundary polygon is synced from Colorado Startups' US Census TIGERweb loop (`Colorado-Startups/website` `data/geo/regions.geojson`). That keeps the marker atlas files a **Derivative Database** under ODbL, not a Produced Work, because they are intended for extraction of the coordinates. Share-alike applies: a modified version you publish goes out under ODbL as well, with the credit intact.
+The `53` marker coordinates sit at OpenStreetMap building centroids or road anchors, while the boundary polygon is synced from Colorado Startups' US Census TIGERweb loop (`Colorado-Startups/website` `data/geo/regions.geojson`, `a1bd813`). That keeps the marker atlas files a **Derivative Database** under ODbL, not a Produced Work, because they are intended for extraction of the coordinates. Share-alike applies: any modified version you publish goes out under ODbL as well, with credit intact.
 
-The rest of the repo is CC0 1.0; `../../LICENSING.md` lists every exception. The license text is at `../../LICENSES/ODbL-1.0.txt`.
+The rest of the repo is `CC0 1.0`; [`../../LICENSING.md`](../../LICENSING.md) lists every exception. Full license text: [`../../LICENSES/ODbL-1.0.txt`](../../LICENSES/ODbL-1.0.txt).
 
-`photon_mountain_corridor.geojson` and `photon_mountain_corridor.kml` carry the ODbL notice in their own metadata, so it survives the file being copied out on its own. `felt_boundary.geojson` carries the boundary polygon alone under CC0 1.0 (US Census Bureau TIGERweb). `corridor_ring_latlng.json` is a bare coordinate array synced from the US Census TIGERweb boundary polygon.
+## Files and formats
 
-## The files
+| File | Scope | License / notes |
+| --- | --- | --- |
+| `photon_mountain_corridor.geojson` | Canonical set: `53` point markers plus `9`-road Census polygon (`212` ring vertices) | ODbL `1.0` notice in metadata (`53` markers parity-checked) |
+| `photon_mountain_corridor.kml` | Same `53` markers and polygon for Google Earth and Maps | ODbL `1.0` notice in description |
+| `index.html` | Interactive MapLibre map fetching `photon_mountain_corridor.geojson` (`92 sq mi`, `9` roads) | Carries no duplicate roster; published by Pages and synced with `photonmountain.co/map/` |
+| `photon_mountain_boundary_map.html` | Self-contained Leaflet map with embedded `53`-marker roster and `212`-vertex ring | Parity-checked by `04_tools/marker_parity.py` |
+| `PhotonMountainMap.jsx` | React Mapbox component carrying the `53`-marker roster and `9`-road legend | Parity-checked by `04_tools/marker_parity.py` |
+| `felt_boundary.geojson` | Boundary polygon only (`92 sq mi`), ready for Felt upload | `CC0 1.0` (US Census TIGERweb) |
+| `corridor_ring_latlng.json` | Boundary ring as `[lat, lon]` array synced from `data/cs-regions.json` | `CC0 1.0` (US Census TIGERweb) |
 
-| File | What it is |
-|---|---|
-| `photon_mountain_corridor.geojson` | The canonical set: 53 point markers plus the boundary polygon. |
-| `photon_mountain_corridor.kml` | The same 53 markers for Google Earth and Maps. |
-| `index.html` | The interactive MapLibre map in the Photon Mountain identity. It fetches `photon_mountain_corridor.geojson` at load, so it carries no copy of the roster. `.github/workflows/pages.yml` publishes both at `/map/`. Serve this folder over HTTP to open it locally. |
-| `photon_mountain_boundary_map.html` | Self-contained Leaflet map, opens in a browser. |
-| `PhotonMountainMap.jsx` | React component carrying the same roster. |
-| `felt_boundary.geojson` | Boundary polygon only, for import into Felt. |
-| `corridor_ring_latlng.json` | The boundary ring as a bare `[lat, lon]` array. |
+## Four-file parity invariant
 
-## The invariant
+All four roster files carry the same **`53` markers**, name- and coordinate-identical across `7` two-word categories, guarded by `python3 04_tools/marker_parity.py`. Three expected format differences do not indicate drift:
 
-All four roster files carry the same **53 markers**, name- and coordinate-identical, across seven two-word categories. `../../04_tools/marker_parity.py` checks this. Three things that look like drift but are not:
-
-- **KML escapes XML entities.** Three names contain `&`, stored as `&amp;`. Unescape before comparing.
-- **KML rounds coordinates**, to between three and six decimal places. Compare at five decimals, about 1.1 m, which passes the rounding and still catches a real move.
-- **Notes differ by design between formats.** The HTML and JSX notes are `"<Category>. "` plus the GeoJSON note, because GeoJSON keeps `category` as its own property instead. The parity checker enforces that relationship rather than demanding identical strings.
-
-Anything else that differs is real drift, and the roster is wrong somewhere.
+| Rule | Why it differs by design |
+| --- | --- |
+| KML XML entities | Three names contain `&`, stored as `&amp;` and unescaped during comparison |
+| KML rounding | Rounded coordinates match within five decimal places (`~1.1 m`) |
+| HTML & JSX notes | Prefix `"<Category>. "` ahead of the GeoJSON `note` because GeoJSON stores `category` separately |

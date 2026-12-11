@@ -6,7 +6,7 @@ The operating manual for any AI agent or automated contributor working in this r
 
 ## What this project is
 
-Photon Mountain is a place brand for Colorado's computing-with-light corridor. It is doctrine, corridor substance, and deliverables, not an application. There is no server, no test suite in the usual sense, and no deploy. The "build" is three Python scripts that render an infographic and two maps. They render on a cloud runner, never on the MacBook Air.
+Photon Mountain is a place brand for Colorado's computing-with-light corridor. The repo holds locked doctrine, corridor substance, the corridor atlas, three cloud-rendered deliverable scripts, and the live `photonmountain.co` site (`site/` Astro build and Cloudflare Worker `/mcp`). Heavy builds and Playwright suites run in cloud CI, never on the MacBook Air.
 
 The project's whole value is that its claims are true. Read that sentence again before changing anything in `02_substance/`.
 

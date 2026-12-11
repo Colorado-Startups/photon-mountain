@@ -39,7 +39,9 @@
             "02_substance/",
             "03_deliverables/",
             "04_tools/",
-            "LICENSES/"
+            "LICENSES/",
+            "data/",
+            "site/"
           ]
         },
         {
@@ -132,13 +134,6 @@
           "area": [
             ".claude/",
             "04_tools/voice_lint.py"
-          ]
-        },
-        {
-          "doc": "00_project_system/github_setup_plan.md",
-          "area": [
-            ".github/",
-            ".githooks/"
           ]
         },
         {

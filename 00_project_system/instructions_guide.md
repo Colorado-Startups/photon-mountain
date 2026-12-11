@@ -1,5 +1,5 @@
 # Instructions guide
-*How to write and update the Photon Mountain project instructions. Created 2026-07-05 (PT-2), per section 3.1 of `project_system_plan.md`.*
+*How to write and update the Photon Mountain project instructions (`CLAUDE.md` is canonical).*
 
 ## What the instructions are
 

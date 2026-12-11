@@ -642,14 +642,14 @@
   {
     "id": "therma-mesa",
     "name": "Therma Mesa",
-    "summary": "Therma Mesa is the Colorado Startups region for Durango, Bayfield and Southwest Colorado. It connects geothermal energy on Florida Mesa and in Pagosa Springs with solar, space, AI and regional founders.",
+    "summary": "Therma Mesa is the Colorado Startups region for Durango, Bayfield, Ignacio and Southwest Colorado. It connects geothermal energy on Florida Mesa and in Pagosa Springs with solar, space, AI and regional founders.",
     "url": "/regions/therma-mesa/",
     "cities": [
       "Durango",
-      "Bayfield"
+      "Bayfield",
+      "Ignacio"
     ],
     "nearby": [
-      "Ignacio",
       "Pagosa Springs",
       "Cortez",
       "Mancos",
@@ -685,15 +685,16 @@
       "asOf": "2026-12-11"
     },
     "geography": {
-      "areaSqMi": 71,
-      "spanMi": 17.3,
-      "vsSiliconValley": 0.75,
+      "areaSqMi": 98,
+      "spanMi": 21.8,
+      "vsSiliconValley": 1.03,
       "roads": [
         "Florida Rd",
         "CR 234",
         "US-160",
-        "CR 516",
-        "CO-172",
+        "CR 526 and CR 523",
+        "CR 334",
+        "CO-151 and CO-172",
         "CR 302",
         "US-550 and Camino del Rio"
       ]

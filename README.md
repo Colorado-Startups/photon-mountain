@@ -1,48 +1,63 @@
+<img src="https://raw.githubusercontent.com/Colorado-Startups/brand/v5.0.0/dist/crests/photon-mountain-512.png" alt="Photon Mountain crest: a dragon" width="88">
+
 # Photon Mountain
 
 **Build with light.**
 
-a [Colorado Startups](https://coloradostartups.org) project
+A [Colorado Startups](https://coloradostartups.org) project, built jointly with Colorado Compute. Brand guide: [Colorado Startups brand](https://colorado-startups.github.io/brand/).
 
-Brand: [Colorado Startups brand guide](https://colorado-startups.github.io/brand/)
+[![Map of Photon Mountain: nine-road loop around Boulder, Golden, Arvada and Denver covering 92 sq mi](https://coloradostartups.org/maps/photon-mountain.svg)](https://photonmountain.co/map/)
 
-Photon Mountain is Colorado's Front Range corridor for computing with light: photonic chips, sensors, solar, and laser fusion, anchored by Boulder, Golden, Arvada, and Denver.
+Photon Mountain is Colorado's Front Range corridor for computing with light: photonic chips, sensors, solar, and laser fusion across **Boulder, Golden, Arvada, and Denver**. Silicon Valley was named for the material of the last computing era. Photon Mountain is named for the medium of the next one.
 
-[![Map of Photon Mountain: the loop of eight roads around Boulder, Golden, Arvada and Denver](https://coloradostartups.org/maps/photon-mountain.svg)](https://colorado-startups.github.io/photon-mountain/map/)
+## Live surface and KPIs
 
-Silicon Valley was named for the material of the last computing era. Photon Mountain is named for the medium of the next one.
+| Surface | Live state | Source |
+| --- | --- | --- |
+| Website & explorer | [`photonmountain.co`](https://photonmountain.co) (Astro static site + Cloudflare Worker) | [`site/`](site/README.md) |
+| Corridor boundary | `92 sq mi` (`27.3 mi` span, `0.97x` Silicon Valley), `9` US Census TIGERweb roads | [`data/cs-regions.json`](data/cs-regions.json) |
+| Corridor atlas | `53` mapped sites across `7` two-word categories (`47` companies, `8` research anchors) | [`03_deliverables/maps/`](03_deliverables/maps/README.md) |
+| Region Games tally | `#1` of `6` regions (`85` startups, `55` investors, `32` events, `249` resources) | [`coloradostartups.org/regions/photon-mountain/`](https://coloradostartups.org/regions/photon-mountain/) |
+| MCP & AI discovery | [`photonmountain.co/mcp`](https://photonmountain.co/mcp) (`11` tools), `llms.txt`, JSON feeds | [`site/src/mcp/`](site/README.md) |
+| Documentation & boards | [GitHub Wiki](https://github.com/Colorado-Startups/photon-mountain/wiki) · [Project Board #7](https://github.com/orgs/Colorado-Startups/projects/7) · [Quality Scorecard](https://colorado-startups.github.io/photon-mountain/) | [`quality/`](quality/) |
 
-This repository is the corridor's open record. It holds the brand, the researched substance behind every claim, and the maps and infographics built from it. It is not an application. Each substance document names its sources and the date its claims were last searched. That honesty is the point.
+```mermaid
+flowchart LR
+  CS["coloradostartups.org/data/regions.json<br/>US Census 9-road loop (92 sq mi)"] --> DATA["data/cs-regions.json"]
+  SUB["02_substance/<br/>Sourced corridor claims"] --> SITE["site/<br/>Astro build + /mcp Worker"]
+  MAPS["03_deliverables/maps/<br/>53 OSM markers (ODbL)"] --> SITE
+  MAPS --> INF["03_deliverables/infographics/<br/>PDF, HTML, comparison maps"]
+  DATA --> SITE
+  SITE --> LIVE["photonmountain.co + GitHub Pages"]
+```
 
 ## Folder map
 
-| Folder | What it holds |
-|---|---|
-| [`00_project_system/`](00_project_system/) | The work queue and the task lifecycle |
-| [`01_doctrine/`](01_doctrine/) | The locked brand identity, the voice rules, and the usage guidelines |
-| [`02_substance/`](02_substance/) | Corridor research: the anchor institutions, the company roster, and the why-and-how documents, each with dated sources |
-| [`03_deliverables/`](03_deliverables/) | The corridor map (an interactive MapLibre page, GeoJSON, KML), the launch infographic, and the Silicon Valley comparison maps |
-| [`04_tools/`](04_tools/) | The gates: a voice lint, a brand-token check, and a map-parity check, all standard-library Python |
-| [`LICENSES/`](LICENSES/) | The full text of every license the repo uses, listed in [`LICENSING.md`](LICENSING.md) |
-| [`quality/`](quality/) | The configs and targets that Git Crafter's Quality and Process pages read for this repo |
-| [`.claude/`](.claude/) | Claude Code settings, hooks, skills, commands and agents that travel with the repo |
-| [`.githooks/`](.githooks/) | The pre-commit gate; enable it once per clone with `git config core.hooksPath .githooks` |
-| [`.github/`](.github/) | Workflows, issue and pull request forms, Dependabot and CODEOWNERS |
+| Folder | Holds |
+| --- | --- |
+| [`00_project_system/`](00_project_system/tasks.md) | Active queue (`tasks.md`), task lifecycle, operating conventions, weekly triage |
+| [`01_doctrine/`](01_doctrine/brand_identity.md) | Locked brand identity, voice rules, guidelines, `7` static brand fonts |
+| [`02_substance/`](02_substance/README.md) | Anchor institutions, verified company roster, and corridor documents with dated sources |
+| [`03_deliverables/`](03_deliverables/) | Corridor MapLibre atlas, Felt export ring, GeoJSON/KML, infographics |
+| [`04_tools/`](04_tools/) | Standard-library checks (`voice_lint.py`, `brand_tokens.py`, `marker_parity.py`) |
+| [`data/`](data/cs-regions.json) | Synced regional boundary and scorecard feed from `coloradostartups.org` |
+| [`site/`](site/README.md) | [`photonmountain.co`](https://photonmountain.co) Astro source, Cloudflare Worker, and `11`-tool `/mcp` endpoint |
+| [`quality/`](quality/) | Quality, Speed, Consumption, and Process configs ([`colorado-startups.github.io/photon-mountain/`](https://colorado-startups.github.io/photon-mountain/)) |
+| [`.claude/`](.claude/), [`.githooks/`](.githooks/), [`.github/`](.github/) | Shared voice/security hooks, skills, DCO workflows, CI checks |
+| [`LICENSES/`](LICENSES/) | Full license texts listed in [`LICENSING.md`](LICENSING.md) |
 
-The interactive corridor map is [`03_deliverables/maps/index.html`](03_deliverables/maps/index.html). It is live at https://colorado-startups.github.io/photon-mountain/map/. The same atlas is also on [Felt](https://felt.com/map/Photon-Mountain-the-corridor-built-with-light-OSOsyDNWTDe1acx9BDkkJ4D).
+## Quick links and contribution
 
-## Contribute
-
-The most valuable contribution is a correction. If a claim here is wrong, stale, or missing its source, [open a fact correction](https://github.com/Colorado-Startups/photon-mountain/issues/new?template=1-fact-correction.yml). New corridor companies with a source, map markers, and fixes to the build are welcome too.
-
-Start with [`CONTRIBUTING.md`](CONTRIBUTING.md), then pick an issue labeled [good first issue](https://github.com/Colorado-Startups/photon-mountain/labels/good%20first%20issue). Everyone here follows the [Code of Conduct](CODE_OF_CONDUCT.md). Report a security problem privately, as [`SECURITY.md`](SECURITY.md) describes.
+- **Wiki and roadmap:** start at the [Photon Mountain Wiki](https://github.com/Colorado-Startups/photon-mountain/wiki) and [Project Board #7](https://github.com/orgs/Colorado-Startups/projects/7).
+- **Live map:** explore [`photonmountain.co/map/`](https://photonmountain.co/map/), [`03_deliverables/maps/index.html`](03_deliverables/maps/index.html), or the [Felt map](https://felt.com/map/Photon-Mountain-the-corridor-built-with-light-OSOsyDNWTDe1acx9BDkkJ4D).
+- **Fact corrections and PRs:** read [`CONTRIBUTING.md`](CONTRIBUTING.md), enable hooks with `git config core.hooksPath .githooks`, sign commits with `git commit -s` for DCO, or file a [fact correction](https://github.com/Colorado-Startups/photon-mountain/issues/new?template=1-fact-correction.yml).
+- **Safety and conduct:** follow [`CODE_OF_CONDUCT.md`](CODE_OF_CONDUCT.md) and report security findings per [`SECURITY.md`](SECURITY.md).
 
 ## License
 
-- **Everything:** [CC0 1.0](LICENSE). Use it for anything, with no credit owed.
-- **Code:** CC0 1.0 or [0BSD](LICENSES/0BSD.txt), your choice.
-- **Corridor map data:** [ODbL 1.0](LICENSES/ODbL-1.0.txt), because it derives from OpenStreetMap. Credit "© OpenStreetMap contributors".
-
-Nothing is reserved, including the name and the Summit Sun mark. The fonts, the vendored voice lint and the Code of Conduct keep their own licenses. [`LICENSING.md`](LICENSING.md) lists every exception.
-
-Photon Mountain is a Colorado Startups project, a joint effort with Colorado Compute.
+| Scope | License | Terms |
+| --- | --- | --- |
+| Original prose, data, brand, art | [CC0 1.0](LICENSE) | Public domain, no credit required |
+| Source code | `CC0-1.0 OR 0BSD` ([0BSD](LICENSES/0BSD.txt)) | Public domain or OSI `0BSD`, your choice |
+| Corridor map coordinates | [ODbL 1.0](LICENSES/ODbL-1.0.txt) | Derived from OpenStreetMap; credit "© OpenStreetMap contributors" |
+| Fonts, vendored lint, Covenant | OFL 1.1, Apache 2.0, CC BY-SA 4.0 | Listed with every exception in [`LICENSING.md`](LICENSING.md) |

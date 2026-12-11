@@ -1,28 +1,33 @@
 # site
 
-The source of photonmountain.co: a static Astro build served from a Cloudflare Worker. Its place in the project: [`MASTER_PLAN.md`](../MASTER_PLAN.md), phase F.
+The live [`photonmountain.co`](https://photonmountain.co) application: an Astro `7` static build paired with a Cloudflare Worker (`site/src/worker.ts`) serving `/mcp` (`11` tools) and AI discovery endpoints. Architecture record: [`MASTER_PLAN.md`](../MASTER_PLAN.md) (Phase F).
 
 ```mermaid
 flowchart LR
-  T[04_tools/brand_tokens.py] -->|--emit| K[src/styles/tokens/]
-  D[02_substance/ and 03_deliverables/maps/] --> B[astro build]
-  K --> B
-  B --> X[dist/] --> W[Cloudflare Worker<br/>photonmountain.co]
+  CS["data/cs-regions.json<br/>coloradostartups.org sync"] --> ASTRO["astro build"]
+  T["04_tools/brand_tokens.py<br/>--emit src/styles/tokens"] --> ASTRO
+  D["02_substance/ + 03_deliverables/maps/<br/>92 sq mi · 9 roads · 53 markers"] --> ASTRO
+  ASTRO --> DIST["dist/ Static Assets"] --> CF["Cloudflare Worker<br/>photonmountain.co + /mcp (11 tools)"]
 ```
 
-| Path | Holds |
-|---|---|
-| `src/styles/tokens/` | `tokens.css` and `tokens.json`, emitted by `python3 04_tools/brand_tokens.py --emit site/src/styles/tokens`. CI fails when they drift |
-| `src/styles/global.css` | Base styles, from tokens only |
-| `src/layouts/` | The page shell: fonts, meta, footer |
-| `src/components/` | One folder per section |
-| `src/pages/` | One file per route |
-| `public/_headers` | Security headers for every static file |
-| `wrangler.jsonc` | The Worker: static assets from `dist/`, trailing-slash routes, the 404 page |
-| `public/favicon.svg` | The one-color Summit Sun mark, copied from `01_doctrine/brand_assets/`; CI fails when it drifts |
+## Directory map
 
-| Command, from the repo root | Does |
-|---|---|
-| `npm run dev` | Local preview on port 3304 |
-| `npm run check` | Type-checks the site |
-| `npm run build` | Builds into `site/dist/`; CI runs it on every pull request that touches the site |
+| Path | Holds |
+| --- | --- |
+| `src/styles/tokens/` | `tokens.css` and `tokens.json`, emitted by `python3 04_tools/brand_tokens.py --emit site/src/styles/tokens` (CI fails on drift) |
+| `src/styles/global.css` | Base typography and layout tokens |
+| `src/data/` | Typed corridor facts, roster, and synced `data/cs-regions.json` adapter (`regions.ts`) |
+| `src/layouts/` & `src/components/` | Page shell, `MapPoster.astro` (`212`-vertex SVG map), interactive map loader, footer, and AI sections |
+| `src/pages/` | Static routes (`/`, `/map/`, `/map.md`, `/ai/`, `/world/`, `/robots.txt`, JSON-LD) |
+| `src/mcp/` & `src/worker.ts` | Cloudflare Worker edge rate limiter (`60 req/60s` via `MCP_LIMIT`) and `11`-tool `/mcp` endpoint |
+| `public/_headers` & `public/favicon.svg` | Security headers and Summit Sun mark (copied from `01_doctrine/brand_assets/`; CI checks byte identity) |
+| `wrangler.jsonc` | Cloudflare Workers Static Assets deployment config |
+
+## Commands (run from repo root)
+
+| Command | Does |
+| --- | --- |
+| `npm run dev` | Local preview on `localhost:3304` |
+| `npm run check` | Astro and TypeScript type-check |
+| `npm test` | Vitest unit suite (`mapfacts`, `facts`, `mcp`, `versus`, `regions`, `world`) |
+| `npm run build` | Builds static assets into `site/dist/` (runs in CI with Playwright + axe + franchise gate) |
