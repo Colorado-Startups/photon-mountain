@@ -2,7 +2,10 @@
 // A still of the corridor, drawn at build from the same GeoJSON the live map reads: the road-drawn boundary
 // and the 53 sites in their category colors. It is the map's first frame, and its fallback without script.
 import { geojson, sites } from "../../data/corridor";
+import { photonMountainRegion } from "../../data/regions";
 import { BUILDING_TIER, catOf, projector, ringPath } from "../../lib/mapdata";
+
+const roadsCount = photonMountainRegion.geography.roads.length;
 
 const ring = geojson.features.find((f: { geometry: { type: string } }) => f.geometry.type === "Polygon").geometry.coordinates[0];
 const { width, height, xy } = projector(ring);
@@ -13,7 +16,7 @@ const dots = sites
 ---
 <svg class="poster" viewBox={`0 0 ${width} ${height}`} role="img" aria-labelledby="poster-title poster-desc">
   <title id="poster-title">The Photon Mountain corridor</title>
-  <desc id="poster-desc">The boundary drawn by eight roads around Boulder, Golden, Arvada and Denver, with {dots.length} sites marked by category. The site list beside the map holds the same information.</desc>
+  <desc id="poster-desc">The boundary drawn by {roadsCount} roads around Boulder, Golden, Arvada and Denver, with {dots.length} sites marked by category. The site list beside the map holds the same information.</desc>
   <path class="glow" d={d} />
   <path class="ring" d={d} />
   {dots.map((s) => (

@@ -4,13 +4,13 @@ The definitive Photon Mountain corridor boundary and marker atlas. Method, sourc
 
 ## Licensing and attribution (read this before reusing the data)
 
-> Corridor boundary and marker coordinates derived from OpenStreetMap. © OpenStreetMap contributors. This derivative database is made available under the Open Data Commons Open Database License (ODbL) v1.0: https://opendatacommons.org/licenses/odbl/1-0/
+> Boundary polygon traced from US Census Bureau TIGERweb road lines via Colorado Startups (CC0 1.0). Marker coordinates derived from OpenStreetMap. © OpenStreetMap contributors. This derivative database is made available under the Open Data Commons Open Database License (ODbL) v1.0: https://opendatacommons.org/licenses/odbl/1-0/
 
-The boundary was built by tracing road centerlines from OpenStreetMap through the OSRM public router, and many markers sit at OSM building centroids. That makes the data files here a **Derivative Database** under ODbL, not a Produced Work, because they are intended for extraction of the coordinates. Share-alike applies: a modified version you publish goes out under ODbL as well, with the credit intact.
+The 53 marker coordinates sit at OpenStreetMap building centroids or road anchors, while the boundary polygon is synced from Colorado Startups' US Census TIGERweb loop (`Colorado-Startups/website` `data/geo/regions.geojson`). That keeps the marker atlas files a **Derivative Database** under ODbL, not a Produced Work, because they are intended for extraction of the coordinates. Share-alike applies: a modified version you publish goes out under ODbL as well, with the credit intact.
 
 The rest of the repo is CC0 1.0; `../../LICENSING.md` lists every exception. The license text is at `../../LICENSES/ODbL-1.0.txt`.
 
-`photon_mountain_corridor.geojson`, `felt_boundary.geojson`, and `photon_mountain_corridor.kml` each carry this notice in their own metadata, so it survives the file being copied out on its own. `corridor_ring_latlng.json` is a bare coordinate array with nowhere to put metadata, so this README is its notice.
+`photon_mountain_corridor.geojson` and `photon_mountain_corridor.kml` carry the ODbL notice in their own metadata, so it survives the file being copied out on its own. `felt_boundary.geojson` carries the boundary polygon alone under CC0 1.0 (US Census Bureau TIGERweb). `corridor_ring_latlng.json` is a bare coordinate array synced from the US Census TIGERweb boundary polygon.
 
 ## The files
 
