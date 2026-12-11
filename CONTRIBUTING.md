@@ -1,6 +1,13 @@
 # Contributing
 
-Photon Mountain is a place brand for Colorado's computing-with-light corridor. The repository holds doctrine, corridor substance, and deliverables. It is not an application.
+Photon Mountain is a place brand for Colorado's computing-with-light corridor. The repository holds doctrine, corridor substance, the corridor atlas, deliverables, and the live [`photonmountain.co`](https://photonmountain.co) Astro and Cloudflare Worker site (`site/`).
+
+```mermaid
+flowchart LR
+  FORK["Branch from main<br/>enable .githooks + commit -s"] --> LOCAL["Local gates (< 30s)<br/>voice_lint · brand_tokens · marker_parity"]
+  LOCAL --> PR["Pull Request<br/>4 required CI checks"]
+  PR --> MERGE["Squash merge to main<br/>sync Board #7 / Issues / tasks.md"]
+```
 
 Colorado Startups maintains it. Claude Code does the day-to-day triage and review, under the rules in `AGENTS.md`. The founder decides questions of brand and vision.
 
@@ -41,13 +48,16 @@ Commits by members of the Colorado-Startups organization that GitHub shows as Ve
 
 ## The checks on a pull request
 
-Three checks must pass before anything merges:
+Four checks must pass before anything merges:
 
 | Check | What it does |
 |---|---|
-| `voice-check` | Runs the voice lint on the prose you changed. It fails only on an em dash or a spaced en dash. |
-| `secret scan` | Runs gitleaks over every commit. |
-| `DCO` | Confirms each commit carries a sign-off. |
+| `ci / ci-ok` | Runs gate self-tests, marker parity, Astro build/vitest, Playwright/axe, and geometry checks in cloud CI |
+| `voice-check` | Runs the voice lint on prose you changed and blocks on em dashes or spaced en dashes |
+| `secret scan` | Runs `gitleaks` over every commit |
+| `DCO` | Confirms each commit carries a sign-off |
+
+Notice `.github/ISSUE_TEMPLATE/`, `.github/pull_request_template.md`, `.github/dco.yml`, and `.githooks/` stay linked cleanly.
 
 The rest report and advise: the gate self-tests, the corridor atlas parity check, and the comparison-map geometry check each run when their paths change. On a pull request from a fork, workflows wait until a maintainer approves the run. That is a guard against abuse of the runners, not a judgment on your change.
 
@@ -71,7 +81,7 @@ The pre-commit hook and `voice-check` **block** on any FAIL finding from the voi
 
 They **warn** on everything else the lint finds: unattributed figures, AI tells, hedges, and long sentences. Each of those checks is a heuristic by the lint's own description, and blocking on a heuristic just teaches people to bypass the gate. A figure warning still needs an answer, because rule 2 below does not soften.
 
-The grades live in `voice_lint.py`, not in the hooks. `voice_lint.py` is a vendored copy, and its first lines name its source commit. Do not edit it here. Propose a change upstream in [`SoulCraft-Org/git-crafter`](https://github.com/SoulCraft-Org/git-crafter) (`tools/voice_lint.py`), then a maintainer copies the merged file in.
+The grades live in `voice_lint.py`, not in the hooks. `voice_lint.py` is vendored from [`SoulCraft-Org/bastion`](https://github.com/SoulCraft-Org/bastion) (`tools/voice_lint.py`, formerly Git Crafter). Propose lint changes upstream there first. A maintainer then copies the merged file here.
 
 The hook **fails open** if it cannot run at all. A missing interpreter, or a crash inside the lint, is not a doctrine violation. The hook says it could not verify and lets the commit through.
 
@@ -109,7 +119,7 @@ Open a pull request even for a small change. The PR is where the reasoning lives
 
 ## The work queue
 
-`00_project_system/tasks.md` is the source of truth. If an issue and that file disagree, the file wins.
+Features and improvements live on [Project Board #7](https://github.com/orgs/Colorado-Startups/projects/7), while bugs and quick fixes live in [GitHub Issues](https://github.com/Colorado-Startups/photon-mountain/issues). Both sync into [`00_project_system/tasks.md`](00_project_system/tasks.md), which links the live queue and `Done` ledger.
 
 The task lifecycle is `00_project_system/task_protocol.md`. A task is not done until its gates pass and a dated entry lands in `tasks.md` saying what was actually found.
 

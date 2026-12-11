@@ -2,37 +2,40 @@
 
 ## What is here
 
-This repository holds written doctrine, corridor research, and a few Python scripts that render an infographic and maps. There is no server, no database, no authentication, and no deployed service. It processes no personal data and holds no credentials.
+This repository holds doctrine, corridor research, deliverables, and the [`photonmountain.co`](https://photonmountain.co) Astro `7` static site (`site/`). A public, read-only, keyless Cloudflare Worker (`site/src/worker.ts`) serves `/mcp` (`11` tools) and AI discovery files.
 
-That keeps the real attack surface small. The two things worth attention are supply chain and accidental disclosure.
+There is no database, user authentication, personal data, or stored secrets. The main attack surface is supply chain integrity, Worker abuse, and accidental secret disclosure.
 
-## Reporting something
+```mermaid
+flowchart LR
+  DEV["Commit + Local Hooks<br/>.githooks/ & .claude/hooks/"] --> CI["Required PR Checks<br/>ci-ok · voice-check · secret scan · DCO"]
+  CI --> EDGE["photonmountain.co + Cloudflare Worker<br/>Read-only JSON · 60 req/60s · 16 KB cap"]
+```
 
-**Use GitHub's private reporting first:** [report a vulnerability](https://github.com/Colorado-Startups/photon-mountain/security/advisories/new). Only you and the maintainers see the report.
+## Reporting a vulnerability
 
-Or email **paul@coloradostartups.org**. Either way, please do not open a public issue for a suspected credential leak.
+Use [GitHub private vulnerability reporting](https://github.com/Colorado-Startups/photon-mountain/security/advisories/new) first so only maintainers see the report, or email **paul@coloradostartups.org**. Never open a public issue for a suspected secret leak.
 
-If you found a secret committed to this repository, say so directly and do not include the value in your message. It will be treated as compromised and rotated regardless of whether it turns out to have been live.
+If you find a committed secret, notify us directly without pasting the value. We treat any exposed credential as compromised and rotate it immediately. A first reply within seven days is our goal (no bug bounty).
 
-There is no bounty. This is a small civic project. A first reply within seven days is our goal.
+## Controls in place
 
-## What is in place
+| Control | Scope | Implementation |
+| --- | --- | --- |
+| **Secret scanning** | Secret detection across git history and commits | GitHub push protection + `gitleaks` in [`.github/workflows/secret-scan.yml`](.github/workflows/secret-scan.yml) and local `.githooks/` |
+| **Branch & PR gates** | Required checks on `main` (no direct or force push) | `ci / ci-ok`, `voice-check`, `secret scan`, and `DCO` via [`.github/workflows/`](.github/workflows/) |
+| **Supply chain** | Full-SHA action pins and dependency alerts | GitHub settings require full commit SHAs; Dependabot alerts and security updates enabled |
+| **Workflow tokens** | Least-privilege workflow permissions | Workflows default to `contents: read`; `pages.yml` writes Pages from `main`, and `sync-cs-data.yml` writes sync issues |
+| **Worker hardening** | Read-only `/mcp` and discovery isolation (`site/src/worker.ts`) | Edge rate limit (`60 req/60s` via `MCP_LIMIT`), `16 KB` body cap (`413`), Origin/Host checks, security headers |
+| **Local hooks & tools** | Stdlib-only gate scripts and bypass prevention | `04_tools/`, `.githooks/`, and [`.claude/hooks/`](.claude/hooks/) block `--no-verify` for automated sessions |
+| **Outside forks & secrets** | Fork workflow isolation and local privacy | Outside PR runs wait for maintainer approval with no secrets; `local/` stays gitignored |
 
-- **Two secret scanners.** GitHub's secret scanning and push protection run on the repository, and push protection blocks a recognized credential before it lands. `gitleaks` also runs over every commit on each pull request, on each push to `main`, and weekly, from `.github/workflows/secret-scan.yml`. It uses the gitleaks binary, pinned by version and SHA-256, because the Action wrapper requires a license key for organization-owned repositories. The pre-commit hook scans staged changes too when gitleaks is installed locally.
-- **Required checks on `main`.** `main` takes changes only through a pull request, never a direct or force push. A pull request merges only when `voice-check`, `secret scan` and `DCO` pass.
-- **Pinned actions.** Every GitHub Action is pinned to a full commit SHA, and the repository's Actions settings require it, so a retagged upstream release cannot change what runs. Dependabot keeps the pins current.
-- **Least-privilege workflows.** Every workflow declares `permissions: contents: read`. None needs write access, and the repository holds no Actions secrets.
-- **Outside pull requests wait.** Workflows on a pull request from a fork run only after a maintainer approves them, and a fork's workflows never receive secrets.
-- **Dependabot alerts and security updates** are on.
-- **No third-party dependencies in the gates.** `voice_lint.py`, `brand_tokens.py`, and `marker_parity.py` are standard library only. Only the deliverable build scripts pull in matplotlib and reportlab, pinned in `requirements.txt`.
-- **`local/` is gitignored** and is where anything operational or private belongs.
+## Known gaps
 
-## Known gaps, stated plainly
+- **Single human maintainer:** GitHub does not let a PR author approve their own pull request, so automated checks and pinned-SHA review serve as the merge gate. Outside contributors cannot merge.
+- **PR-scoped gate execution:** A pull request touching `.github/`, `.claude/hooks/`, `.githooks/`, or `04_tools/` runs its own copy of those scripts and receives explicit maintainer review before merge.
+- **Client hooks are bypassable by humans:** People may pass `--no-verify` locally, while server rulesets enforce the same checks on pull requests.
 
-- **No required human approval.** Maintainer pull requests come from the same account that merges them, and GitHub does not let an author approve their own pull request. The required checks and the maintainer's review are the gate. Outside contributors cannot merge.
-- **CI runs the pull request's own copy of the gates.** A pull request could weaken a gate script and then pass it. Any pull request that touches `.github/`, `.claude/`, `.githooks/` or `04_tools/` is reviewed for exactly that before it merges.
-- **Client-side hooks are bypassable by design.** `--no-verify` exists and is documented. The required checks on the pull request are the server-side answer.
+## Note on the brand
 
-## A note on the brand
-
-Nothing about the brand is reserved, so anyone may use the name and the Summit Sun mark. A false claim made under the name is a fact matter, not a security vulnerability. Report it as a fact correction, or to the same address.
+Owned content and code are licensed under `CC0 1.0` / `0BSD` (`LICENSING.md`). Misusing the name or making false claims is a fact correction issue rather than a security vulnerability.
