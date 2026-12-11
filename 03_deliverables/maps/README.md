@@ -28,7 +28,7 @@ The rest of the repo is `CC0 1.0`; [`../../LICENSING.md`](../../LICENSING.md) li
 | `photon_mountain_boundary_map.html` | Self-contained Leaflet map with embedded `53`-marker roster and `212`-vertex ring | Parity-checked by `04_tools/marker_parity.py` |
 | `PhotonMountainMap.jsx` | React Mapbox component carrying the `53`-marker roster and `9`-road legend | Parity-checked by `04_tools/marker_parity.py` |
 | `felt_boundary.geojson` | Boundary polygon only (`92 sq mi`), ready for Felt upload | `CC0 1.0` (US Census TIGERweb) |
-| `corridor_ring_latlng.json` | Boundary ring as `[lat, lon]` array synced from `data/cs-regions.json` | `CC0 1.0` (US Census TIGERweb) |
+| `corridor_ring_latlng.json` | Boundary ring as `[lat, lon]` array synced from `Colorado-Startups/website` `data/geo/regions.geojson` (via `felt_boundary.geojson`) | `CC0 1.0` (US Census TIGERweb) |
 
 ## Four-file parity invariant
 

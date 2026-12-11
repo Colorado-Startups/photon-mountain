@@ -8,8 +8,8 @@ Silicon Valley was named for silicon, the material of the last computing era. **
 
 ```mermaid
 flowchart LR
-  NOW["Clock 1 · Operating Today<br/>NIST Boulder cleanroom (18,000 sq ft)<br/>CU COSINC nanofab, NLR, 47 companies"] --> NEXT["Clock 2 · Targeted 2026<br/>Quantum Commons PIC fab (Arvada)<br/>CSU ATLAS laser facility"]
-  NEXT --> HOR["Clock 3 · Horizon<br/>Photonic compute at scale<br/>CU NQN (2028-29), NLR EMAPS (2027)"]
+  NOW["Clock 1 · Operating Today<br/>NIST Boulder cleanroom (18,000 sq ft)<br/>CU COSINC nanofab, NLR (formerly NREL)"] --> NEXT["Clock 2 · Targeted 2026<br/>Quantum Commons PIC fab (Arvada)<br/>Planned, no opening announced"]
+  NEXT --> HOR["Clock 3 · 2027+ & Horizon<br/>Photonic compute at scale · CU NQN (2028-29)<br/>NLR EMAPS (2027) · CSU ATLAS (outside corridor, opens 2027)"]
 ```
 
 Every claim keeps those three clocks separate (`02_substance/corridor_facts_and_sources.md`). Blurring operating facilities with 2026 targets or horizon research is the corridor's biggest credibility failure mode.

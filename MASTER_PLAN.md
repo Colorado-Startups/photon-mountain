@@ -24,7 +24,7 @@ flowchart LR
 | **A** | Version control & gates | Public repo under `Colorado-Startups` with `.githooks`, `.claude/hooks/`, `voice-check`, and Bastion CI (`#39`, `#53`) | `2026-09-22` (CI v7.2) |
 | **B** | Substance verification | All `02_substance/` docs re-searched with honesty guardrails; `58`-row roster check closed (`10-08`) and delta-verified (`11-12`, `11-16`) | `2026-11-16` |
 | **C** | Deliverable cadence | Deferred while web publishing runs through `photonmountain.co` and synced open data | Deferred |
-| **D** | Go public & CC0 license | Repo opened to contributors (`#19`). Owned content is `CC0 1.0` (`LICENSE`), code is `0BSD`, and map points are `ODbL 1.0`. | `2026-11-12` |
+| **D** | Go public & CC0 license | Repo opened (`#19`). Content is `CC0 1.0`, code `0BSD`, points `ODbL 1.0`. | `2026-11-12` |
 | **E** | Standalone plugin | Recorded skip: Cowork does not load repo `.claude/skills/`, while local hooks and CI load them directly from git | `2026-10-08` |
 | **F** | Web site & MCP launch | Live Astro site + Cloudflare Worker at [`photonmountain.co`](https://photonmountain.co), `11`-tool `/mcp`, `53`-marker `/map/`, daily `sync-cs-data.yml`, `92 sq mi` (`9`-road) loop (`#140`, `#148`) | `2026-12-11` |
 
@@ -35,7 +35,7 @@ flowchart LR
 | Astro static site (`site/`) + Cloudflare Worker | Matches Colorado Startups siblings; `$0` free tier with rate-limited `/mcp` (`60 req/60s`) | `site/wrangler.jsonc` |
 | Single data truth (`data/cs-regions.json`, `02_substance/`, `03_deliverables/maps/`) | `marker_parity.py`, `vitest`, and `sync-cs-data.yml` prevent multi-copy drift | `site/src/data/` |
 | Zero hardcoded brand tokens | `04_tools/brand_tokens.py` feeds deliverables, `--emit`, and `--self-test` against `01_doctrine/brand_identity.md` | `04_tools/brand_tokens.py` |
-| US Census `9`-road loop (`92 sq mi`, `0.97x` SV) | Keeps boundary `<= 100 sq mi` and synced byte-identically with `coloradostartups.org/data/regions.json` (`website#255`) | `data/cs-regions.json`, `03_deliverables/maps/` |
+| US Census `9`-road loop (`92 sq mi`, `0.97x` SV) | Keeps boundary `<= 100 sq mi` and kept JSON-identical to `coloradostartups.org/data/regions.json` (`website#255`) | `data/cs-regions.json`, `03_deliverables/maps/` |
 | Three-clocks & AI honesty guardrails | Separates operating today vs targeted `2026` vs horizon; AI art keeps provenance (`art/` / `brand.lock.json`) | [`02_substance/corridor_facts_and_sources.md`](02_substance/corridor_facts_and_sources.md) |
 
 ## Active follow-ups (single source of truth)

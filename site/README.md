@@ -18,9 +18,9 @@ flowchart LR
 | `src/styles/global.css` | Base typography and layout tokens |
 | `src/data/` | Typed corridor facts, roster, and synced `data/cs-regions.json` adapter (`regions.ts`) |
 | `src/layouts/` & `src/components/` | Page shell, `MapPoster.astro` (`212`-vertex SVG map), interactive map loader, footer, and AI sections |
-| `src/pages/` | Static routes (`/`, `/map/`, `/map.md`, `/ai/`, `/world/`, `/robots.txt`, JSON-LD) |
+| `src/pages/` | Static routes (`/`, `/map/`, `/explore/`, `/ai/`, `/world/`, `/data/`, `/llms.txt`, `/llms-full.txt`, `[slug].md.ts`, `404.astro`) |
 | `src/mcp/` & `src/worker.ts` | Cloudflare Worker edge rate limiter (`60 req/60s` via `MCP_LIMIT`) and `11`-tool `/mcp` endpoint |
-| `public/_headers` & `public/favicon.svg` | Security headers and Summit Sun mark (copied from `01_doctrine/brand_assets/`; CI checks byte identity) |
+| `public/_headers`, `public/robots.txt`, `public/favicon.svg` | Security headers, crawler directives, and Summit Sun mark (copied from `01_doctrine/brand_assets/`; CI checks byte identity) |
 | `wrangler.jsonc` | Cloudflare Workers Static Assets deployment config |
 
 ## Commands (run from repo root)
@@ -29,5 +29,5 @@ flowchart LR
 | --- | --- |
 | `npm run dev` | Local preview on `localhost:3304` |
 | `npm run check` | Astro and TypeScript type-check |
-| `npm test` | Vitest unit suite (`mapfacts`, `facts`, `mcp`, `versus`, `regions`, `world`) |
+| `npm test` | Vitest unit suite (`corridor`, `parse`, `explore`, `home`, `light`, `mapdata`, `mapfacts`, `versus`, `art`, `content`, `mcp/*`, `worker`) |
 | `npm run build` | Builds static assets into `site/dist/` (runs in CI with Playwright + axe + franchise gate) |

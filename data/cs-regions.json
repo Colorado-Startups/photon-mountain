@@ -352,7 +352,7 @@
   {
     "id": "space-peak",
     "name": "Space Peak",
-    "summary": "Space Peak is the Colorado Startups region for Colorado Springs and Fountain, under Pikes Peak. Its line follows Interstate 25 and Powers Boulevard, from Northgate to Fountain. Monument, Manitou Springs, Woodland Park and Pueblo are nearby.",
+    "summary": "Space Peak is the Colorado Startups region for Colorado Springs and Fountain, under Pikes Peak. Its line follows Interstate 25, Northgate Boulevard, CO-83, CO-21 (Powers Boulevard) and CO-16 (Mesa Ridge Parkway). Monument, Manitou Springs, Woodland Park and Pueblo are nearby.",
     "url": "/regions/space-peak/",
     "cities": [
       "Colorado Springs",
@@ -423,15 +423,15 @@
       "asOf": "2026-12-11"
     },
     "geography": {
-      "areaSqMi": 89,
+      "areaSqMi": 93,
       "spanMi": 22.7,
-      "vsSiliconValley": 0.94,
+      "vsSiliconValley": 0.98,
       "roads": [
         "I-25",
-        "Interquest Pkwy",
-        "Powers Blvd",
-        "Mesa Ridge Pkwy",
-        "US-85"
+        "Northgate Blvd",
+        "CO-83",
+        "CO-21",
+        "CO-16"
       ]
     }
   },

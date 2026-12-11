@@ -88,7 +88,7 @@ local/               Gitignored operational files
 | --- | --- | --- |
 | **Website & MCP (`site/`)** | Live at [`photonmountain.co`](https://photonmountain.co) | Astro 7 site, `/mcp` (`11` tools), daily `sync-cs-data.yml`, Playwright + axe CI |
 | **Corridor loop & map** | `9` roads, `92 sq mi`, `27.3 mi` span, `0.97x` Silicon Valley | Synced (`a1bd813` / `#148`), `53` markers (`marker_parity.py`); [Felt map](https://felt.com/map/Photon-Mountain-the-corridor-built-with-light-OSOsyDNWTDe1acx9BDkkJ4D) needs `Rev 9` ring + notes |
-| **Brand & deliverables** | Locked (`01_doctrine/brand_identity.md`); `"Build with light."` | Summit Sun crest, `7` fonts, `brand_tokens.py`, vision build (`18.0`/`24.1` mi SV geometry, `BUILD.md`) |
+| **Brand & deliverables** | Locked (`01_doctrine/brand_identity.md`); `"Build with light."` | Summit Sun mark, `7` fonts, `brand_tokens.py`, vision build (`18.0`/`24.1` mi SV geometry, `BUILD.md`) |
 | **Substance & roster** | Verified (`02_substance/`) | Re-searched `2026-11-12` (`47` companies, `8` anchors); re-run `pm-fact-guardrails` before external use |
 | **GitHub, board & licensing** | Public `Colorado-Startups/photon-mountain`, Wiki & [Project #7](https://github.com/orgs/Colorado-Startups/projects/7) | `CC0 1.0` content, `0BSD` code, `ODbL 1.0` points; enable `.githooks` per clone (`git config core.hooksPath .githooks`) |
 | **Tooling & Cowork note** | `.claude/skills/`, hooks, pre-commit, CI & weekly triage live | Cowork reads account skills (`#60205` not planned), while `CLAUDE.md` reaches all surfaces; see `tasks.md` |

@@ -16,9 +16,9 @@ Photon Mountain is Colorado's Front Range corridor for computing with light: pho
 | --- | --- | --- |
 | Website & explorer | [`photonmountain.co`](https://photonmountain.co) (Astro static site + Cloudflare Worker) | [`site/`](site/README.md) |
 | Corridor boundary | `92 sq mi` (`27.3 mi` span, `0.97x` Silicon Valley), `9` US Census TIGERweb roads | [`data/cs-regions.json`](data/cs-regions.json) |
-| Corridor atlas | `53` mapped sites across `7` two-word categories (`47` companies, `8` research anchors) | [`03_deliverables/maps/`](03_deliverables/maps/README.md) |
+| Corridor atlas & roster | `53` mapped sites across `7` categories; `47` companies and `8` research anchors in substance docs | [`03_deliverables/maps/`](03_deliverables/maps/README.md) · [`02_substance/`](02_substance/README.md) |
 | Region Games tally | `#1` of `6` regions (`85` startups, `55` investors, `32` events, `249` resources) | [`coloradostartups.org/regions/photon-mountain/`](https://coloradostartups.org/regions/photon-mountain/) |
-| MCP & AI discovery | [`photonmountain.co/mcp`](https://photonmountain.co/mcp) (`11` tools), `llms.txt`, JSON feeds | [`site/src/mcp/`](site/README.md) |
+| MCP & AI discovery | [`photonmountain.co/mcp`](https://photonmountain.co/mcp) (`11` tools), `llms.txt`, JSON feeds | [`site/src/mcp/`](site/src/mcp/) |
 | Documentation & boards | [GitHub Wiki](https://github.com/Colorado-Startups/photon-mountain/wiki) · [Project Board #7](https://github.com/orgs/Colorado-Startups/projects/7) · [Quality Scorecard](https://colorado-startups.github.io/photon-mountain/) | [`quality/`](quality/) |
 
 ```mermaid
