@@ -2,8 +2,8 @@ import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { photonMountainRegion } from "../data/regions";
 
-// Synced corridor loop metrics live in data/cs-regions.json; keep /map/ cards and road list bound to it,
-// while the boundary toggle stays tied to the drawn 8-road poster/live trace until the polygon is re-cut.
+// Synced corridor loop metrics and drawn boundary polygon live in data/cs-regions.json and
+// 03_deliverables/maps/photon_mountain_corridor.geojson; keep /map/ cards, road list, and toggle synced.
 const page = readFileSync(new URL("../pages/map/index.astro", import.meta.url), "utf8");
 const geo = photonMountainRegion.geography;
 
@@ -26,8 +26,8 @@ describe("the corridor map page figures", () => {
     expect(page).toContain("{roads.length} roads draw the Colorado Startups loop");
   });
 
-  it("labels the boundary toggle for the drawn trace count rather than the synced list", () => {
-    expect(boundaryLabel).toContain("{drawnTraceRoads} roads");
-    expect(boundaryLabel).not.toContain("{roads.length} roads");
+  it("labels the boundary toggle from the synced road list", () => {
+    expect(boundaryLabel).toContain("{roads.length} roads");
+    expect(page).not.toContain("drawnTraceRoads");
   });
 });

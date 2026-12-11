@@ -765,7 +765,7 @@ def build(root, out):
     <p class="guard">Photonic compute is emerging, not shipping at scale. Boulder is the research anchor, not Denver.</p>
     <p class="src">
       <b>Sources.</b> Core diameters measured by the project's geometry verifier. CPIA is the Colorado Photonics Industry Association; the company and workforce counts are its figures. Tech Hubs award per Elevate Quantum. Fab target per Colorado School of Mines, 2024; no opening announced as of 2026-11-12. Lab renaming per energy.gov. Control Center per Mortenson. EMAPS per the design-build team's topping-out release. Nanofab award per CU Boulder. Corridor claims re-verified 2026-11-12; re-verify before external use.<br>
-      <b>Map data.</b> Boundary and marker coordinates derived from OpenStreetMap. &copy; OpenStreetMap contributors, ODbL 1.0. Boundary drawn simplified.<br>
+      <b>Map data.</b> Boundary polygon traced from US Census Bureau TIGERweb road lines via Colorado Startups (CC0 1.0). Marker coordinates derived from OpenStreetMap. &copy; OpenStreetMap contributors, ODbL 1.0.<br>
       <b>Status.</b> Published with the open repository, 2026-11-12. Re-verify any claim before you reuse it.
     </p>
   </section>

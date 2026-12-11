@@ -1,5 +1,5 @@
 # Corridor boundary map · method and sources
-*Updated 2026-07-04. Supersedes the original five-road boundary from the spin-out.*
+*Updated 2026-12-11. Canonical boundary synced to Colorado Startups' nine-road US Census TIGERweb loop.*
 
 ## Map inclusion rule (the compute-nexus test; locked by Paul 2026-07-05)
 
@@ -8,6 +8,24 @@ A site earns a dot only if its headline work is (a) light or photonics itself, o
 ## Pending pins and dated statuses (check before external use; no scheduled task, per Paul 2026-07-05)
 
 Approximate pins awaiting better imagery or site plans: Quantum Commons PIC Fab (campus pin; building not yet visible in imagery), NLR EMAPS (east side of campus, under construction, completion expected 2027), STEP (campus extent), RAIL (placed from the campus map), Flatirons Control Center (sited from builder descriptions), Quantum Commons Labs (georeferenced from satellite imagery), Glo Park (development parcel), plus the address-anchored Mines dots (CoorsTek Center, Colorado Fuel Cell Center; pins welcome). Dated statuses to re-verify when touched: Glo Park's projected early-2026 opening (per 2023 reporting), the CoCo train's November 2026 ballot question, NCAR's NSF restructuring review, CU Denver's Engineering, Design and Computing Building (unverified, project pages taken down), Quantum Commons fab and labs build-out through 2026, NQN completion (2028-29), and EMAPS completion (2027).
+
+## Revision 9 (2026-12-11): boundary updated to North Broadway and W Colfax Ave (I-70 Bus)
+
+Per Paul (2026-12-11), the boundary runs north along Broadway in Boulder to US-36 (`N Foothills Hwy`), dropping the Pearl St shortcut. On the south side, it follows W Colfax Ave (I-70 Bus) and US-6 from Broadway in Denver back to CO-93 in Golden. The polygon is synced directly from Colorado Startups' US Census Bureau TIGERweb trace (`Colorado-Startups/website` commit `a1bd813f412120361d37509a18e3a647fc3a6ba2`) so both sites draw the same ring.
+
+The nine roads, in loop order:
+
+1. CO-93 and Broadway (Golden to north Boulder at US-36)
+2. US-36 and 28th St (north Boulder south to McCaslin Blvd)
+3. McCaslin Blvd and Indiana St (south to W 64th Ave)
+4. W 64th Ave and McIntyre St (south to CO-58)
+5. CO-58 (east to I-70)
+6. I-70 (east to Brighton Blvd)
+7. Brighton Blvd (southwest to Broadway in Denver)
+8. Broadway (south to W Colfax Ave)
+9. W Colfax Ave (I-70 Bus) and US-6 (west to CO-93 in Golden)
+
+Measured on the Census ring per `website/scripts/geo/build.mjs`: **92 sq mi**, **27.3 mi** widest span, and **0.97 times** Silicon Valley's 95 sq mi US-101 and I-280 yardstick across **212 vertices**. All 53 point markers, their Revision 7k decision-included colors, and their notes stay unchanged, and `04_tools/marker_parity.py` passes across all four roster files. Boulder Municipal Building sits 2 m at the Broadway line and Denver City and County Building sits 78 m south of W Colfax Ave; both remain corridor sites by decision. The live Felt map still needs this updated ring as well as Revision 7z's four and Revision 8a's seven note edits.
 
 ## Revision 8a (2026-11-16): the 7z building facts re-checked; seven note corrections
 

@@ -157,32 +157,33 @@ aside{width:360px;max-width:100%;background:var(--surface);border-left:1px solid
     <section class="block" aria-labelledby="facts-h">
       <p class="eyebrow" id="facts-h">The corridor</p>
       <div class="figs">
-        <div class="fig"><b>170 sq mi</b><span>inside the loop</span></div>
-        <div class="fig"><b>25.4 mi</b><span>across, at its widest</span></div>
+        <div class="fig"><b>92 sq mi</b><span>inside the loop</span></div>
+        <div class="fig"><b>27.3 mi</b><span>across, at its widest</span></div>
       </div>
-      <div class="bars" role="img" aria-label="Area compared: Photon Mountain 170 square miles, Silicon Valley's US-101 and I-280 loop 95 square miles.">
-        <div class="bar"><span>Photon Mountain</span><i style="width:100%;background:var(--bar-pm)"></i><span class="v">170</span></div>
-        <div class="bar"><span>Silicon Valley loop</span><i style="width:55.9%;background:var(--bar-sv)"></i><span class="v">95</span></div>
+      <div class="bars" role="img" aria-label="Area compared: Photon Mountain 92 square miles, Silicon Valley's US-101 and I-280 loop 95 square miles.">
+        <div class="bar"><span>Photon Mountain</span><i style="width:96.8%;background:var(--bar-pm)"></i><span class="v">92</span></div>
+        <div class="bar"><span>Silicon Valley loop</span><i style="width:100%;background:var(--bar-sv)"></i><span class="v">95</span></div>
       </div>
-      <p class="ratio">1.79 times Silicon Valley's US-101 and I-280 loop</p>
-      <p class="eyebrow" style="margin-top:12px">Eight roads draw the line</p>
+      <p class="ratio">0.97 times Silicon Valley's US-101 and I-280 loop</p>
+      <p class="eyebrow" style="margin-top:12px">Nine roads draw the line</p>
       <ol class="roads">
-        <li>CO-93 / Broadway</li>
-        <li>Pearl St / Pearl Pkwy</li>
-        <li>Foothills Pkwy (CO-157)</li>
-        <li>US-36</li>
-        <li>I-25</li>
-        <li>Park Ave / Park Ave West</li>
-        <li>Broadway (Denver)</li>
-        <li>6th Ave / US-6</li>
+        <li>CO-93 and Broadway</li>
+        <li>US-36 and 28th St</li>
+        <li>McCaslin Blvd and Indiana St</li>
+        <li>W 64th Ave and McIntyre St</li>
+        <li>CO-58</li>
+        <li>I-70</li>
+        <li>Brighton Blvd</li>
+        <li>Broadway</li>
+        <li>W Colfax Ave (I-70 Bus) and US-6</li>
       </ol>
-      <p class="src">Figures per Colorado Startups' trace of the same eight roads on US Census road lines, measured 2026-11-15 with Silicon Valley's loop measured the same way: <a href="https://github.com/Colorado-Startups/coloradostartups.org/blob/37232431f9bab6a2a3cb2e09701642f40b446187/data/geo/regions.geojson">data/geo/regions.geojson at commit 3723243</a>. The ring drawn here is this repo's OpenStreetMap trace, which that Census trace follows within 50 m for 97% of its length, per the same measurement. A proposal, not a legal line.</p>
+      <p class="src">Figures and boundary polygon per Colorado Startups' nine-road trace on US Census Bureau TIGERweb road lines, measured 2026-12-11 with Silicon Valley's loop measured the same way: <a href="https://github.com/Colorado-Startups/website/blob/a1bd813f412120361d37509a18e3a647fc3a6ba2/data/geo/regions.geojson">data/geo/regions.geojson at commit a1bd813</a>. A proposal, not a legal line.</p>
     </section>
     <section class="block" aria-labelledby="show-h">
       <p class="eyebrow" id="show-h">Show</p>
       <ul class="legend" id="legend"></ul>
       <ul class="legend" style="margin-top:9px">
-        <li><label><input type="checkbox" id="toggle-boundary" checked><span class="swatch-line"></span>Corridor boundary<span class="count">8 roads</span></label></li>
+        <li><label><input type="checkbox" id="toggle-boundary" checked><span class="swatch-line"></span>Corridor boundary<span class="count">9 roads</span></label></li>
       </ul>
       <p class="hint" id="tier-hint">Building-level dots on lab campuses appear at zoom 14 and closer.</p>
       <div class="controls" style="margin-top:10px">
@@ -196,7 +197,7 @@ aside{width:360px;max-width:100%;background:var(--surface);border-left:1px solid
     </section>
     <section class="block" style="border-top:1px solid var(--edge);border-bottom:0" aria-label="Notes and credits">
       <p class="credits">Sites just off the line (NIST, NOAA, NCAR, the State Capitol, Boulder Junction, Civic Center Station, COQI, Venture Partners) are counted as corridor sites by decision; each says so in its note. Method and sources: <a href="https://github.com/Colorado-Startups/photon-mountain/blob/main/03_deliverables/maps/MAP_NOTES.md">MAP_NOTES.md</a>.</p>
-      <p class="credits" style="margin-top:8px">Boundary and markers derived from OpenStreetMap: &copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>, <a href="https://opendatacommons.org/licenses/odbl/1-0/">ODbL 1.0</a>. Basemap: <a href="https://openfreemap.org">OpenFreeMap</a>, &copy; <a href="https://www.openmaptiles.org/">OpenMapTiles</a>, data &copy; OpenStreetMap contributors. Relief: <a href="https://mapterhorn.com/attribution">Mapterhorn</a>.</p>
+      <p class="credits" style="margin-top:8px">Boundary traced from US Census Bureau TIGERweb road lines via Colorado Startups (CC0 1.0). Markers derived from OpenStreetMap: &copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>, <a href="https://opendatacommons.org/licenses/odbl/1-0/">ODbL 1.0</a>. Basemap: <a href="https://openfreemap.org">OpenFreeMap</a>, &copy; <a href="https://www.openmaptiles.org/">OpenMapTiles</a>, data &copy; OpenStreetMap contributors. Relief: <a href="https://mapterhorn.com/attribution">Mapterhorn</a>.</p>
     </section>
   </aside>
 </main>

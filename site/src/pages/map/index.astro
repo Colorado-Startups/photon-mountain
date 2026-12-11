@@ -11,8 +11,7 @@ import { BUILDING_TIER, CATS, ordered } from "../../lib/mapdata";
 const counts = Object.fromEntries(CATS.map((c) => [c.id, sites.filter((s) => s.category === c.id).length]));
 const list = ordered(sites);
 const geo = photonMountainRegion.geography;
-const trace = "https://github.com/Colorado-Startups/coloradostartups.org/blob/37232431f9bab6a2a3cb2e09701642f40b446187/data/geo/regions.geojson";
-const drawnTraceRoads = 8;
+const trace = "https://github.com/Colorado-Startups/website/blob/a1bd813f412120361d37509a18e3a647fc3a6ba2/data/geo/regions.geojson";
 const roads = geo.roads;
 const csLoop = `${roads.join(" -> ")} -> Golden`;
 ---
@@ -26,7 +25,7 @@ const csLoop = `${roads.join(" -> ")} -> Golden`;
       <li><b>{geo.vsSiliconValley}×</b><span>Silicon Valley's US-101 and I-280 loop</span></li>
       <li><b>{sites.length}</b><span>sites built with light, energy and compute</span></li>
     </ul>
-    <p class="src">Figures are the <a href={CS_REGIONS_URL}>Colorado Startups region loop</a> synced into <code>data/cs-regions.json</code> ({photonMountainRegion.activity.asOf}): {geo.areaSqMi} sq mi, {geo.spanMi} mi widest span, {geo.vsSiliconValley}× Silicon Valley across {roads.length} roads ({csLoop}). Both map views draw the earlier <a href={trace}>eight-road corridor trace</a>, measured 2026-11-15 at 170 sq mi and 1.79× Silicon Valley. A proposal, not a legal line.</p>
+    <p class="src">Figures and both map views follow the <a href={CS_REGIONS_URL}>Colorado Startups region loop</a> synced into <code>data/cs-regions.json</code> ({photonMountainRegion.activity.asOf}): {geo.areaSqMi} sq mi, {geo.spanMi} mi widest span, {geo.vsSiliconValley}× Silicon Valley across <a href={trace}>{roads.length} US Census TIGERweb roads</a> ({csLoop}). A proposal, not a legal line.</p>
   </section>
 
   <div class="stage wrap">
@@ -43,7 +42,7 @@ const csLoop = `${roads.join(" -> ")} -> Golden`;
         {CATS.map((c) => (
           <label><input type="checkbox" checked data-cat={c.id} /><span class={`sw c-${c.key}`} aria-hidden="true"></span>{c.id}<span class="count">{counts[c.id]}</span></label>
         ))}
-        <label><input type="checkbox" checked data-boundary /><span class="sw line" aria-hidden="true"></span>Corridor boundary (drawn trace)<span class="count">{drawnTraceRoads} roads</span></label>
+        <label><input type="checkbox" checked data-boundary /><span class="sw line" aria-hidden="true"></span>Corridor boundary<span class="count">{roads.length} roads</span></label>
       </fieldset>
       <details class="roads">
         <summary>{roads.length} roads draw the Colorado Startups loop</summary>
@@ -60,7 +59,7 @@ const csLoop = `${roads.join(" -> ")} -> Golden`;
           </li>
         ))}
       </ul>
-      <p class="credits">Boundary and markers derived from OpenStreetMap: © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>, ODbL 1.0. Basemap: <a href="https://openfreemap.org">OpenFreeMap</a>, © OpenMapTiles. Relief: <a href="https://mapterhorn.com/attribution">Mapterhorn</a>. Method: <a href="https://github.com/Colorado-Startups/photon-mountain/blob/main/03_deliverables/maps/MAP_NOTES.md">MAP_NOTES.md</a>.</p>
+      <p class="credits">Boundary from US Census Bureau TIGERweb road lines via Colorado Startups (CC0 1.0). Markers derived from OpenStreetMap: © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>, ODbL 1.0. Basemap: <a href="https://openfreemap.org">OpenFreeMap</a>, © OpenMapTiles. Relief: <a href="https://mapterhorn.com/attribution">Mapterhorn</a>. Method: <a href="https://github.com/Colorado-Startups/photon-mountain/blob/main/03_deliverables/maps/MAP_NOTES.md">MAP_NOTES.md</a>.</p>
     </aside>
   </div>
 </Base>

@@ -23,13 +23,14 @@ test.describe("the map page", () => {
     expect(tiles).toEqual([]);
   });
 
-  test("credits OpenStreetMap and shows the synced 99 sq mi Colorado Startups loop", async ({ page }) => {
+  test("credits OpenStreetMap and shows the synced 92 sq mi Colorado Startups loop", async ({ page }) => {
     await page.goto("/map/");
     await expect(page.locator(".credits")).toContainText("OpenStreetMap contributors");
-    await expect(page.locator(".src")).toContainText("99 sq mi");
-    await expect(page.locator(".src")).toContainText("25.4 mi");
-    await expect(page.locator(".src")).toContainText("1.04×");
+    await expect(page.locator(".src")).toContainText("92 sq mi");
+    await expect(page.locator(".src")).toContainText("27.3 mi");
+    await expect(page.locator(".src")).toContainText("0.97×");
     await expect(page.locator(".src")).toContainText("Brighton Blvd");
+    await expect(page.locator(".src")).toContainText("W Colfax Ave");
   });
 });
 

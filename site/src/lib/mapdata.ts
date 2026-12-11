@@ -59,8 +59,8 @@ export function projector(ring: Ring, width = 1000, pad = 24) {
   return { width, height, xy };
 }
 
-/** The ring as an SVG path, every step-th vertex, so the poster stays small. */
-export function ringPath(ring: Ring, xy: (lon: number, lat: number) => [number, number], step = 6): string {
+/** The ring as an SVG path; subsample large rings so the poster stays compact while keeping Census rings exact. */
+export function ringPath(ring: Ring, xy: (lon: number, lat: number) => [number, number], step = ring.length > 400 ? 6 : 1): string {
   const pts = ring.filter((_, i) => i % step === 0).map((p) => xy(p[0], p[1]));
   return "M" + pts.map((p) => p.join(",")).join("L") + "Z";
 }
