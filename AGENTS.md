@@ -6,7 +6,7 @@ The operating manual for any AI agent or automated contributor working in this r
 
 ## What this project is
 
-Photon Mountain is a place brand for Colorado's computing-with-light corridor. The repo holds locked doctrine, corridor substance, the corridor atlas, three cloud-rendered deliverable scripts, and the live `photonmountain.co` site (`site/` Astro build and Cloudflare Worker `/mcp`). Heavy builds and Playwright suites run in cloud CI, never on the MacBook Air.
+Photon Mountain is a place brand for Colorado's computing-with-light corridor. The repo holds locked doctrine, corridor substance, the corridor atlas, three cloud-rendered deliverable scripts, and the corridor substance and atlas source for `photonmountain.co` (site and `/mcp` build from `Colorado-Startups/website`). Heavy builds and Playwright suites run in cloud CI, never on the MacBook Air.
 
 The project's whole value is that its claims are true. Read that sentence again before changing anything in `02_substance/`.
 
@@ -21,7 +21,7 @@ The project's whole value is that its claims are true. Read that sentence again 
 
 ## Before you open a pull request
 
-**Compute:** cloud first, the Mac last and small (Paul, 2026-11-02). CI, test suites, builds, browsers, e2e, renders and GPU jobs run in the cloud (`.github/workflows/cloud-test.yml` here). The MacBook Air runs only rare, seconds-long checks, such as one test file or one lint. House rule: `~/.claude/rules/compute.md` (canonical: Git Crafter `rules/compute.md`), which wins any disagreement.
+**Compute:** cloud first, the Mac last and small (Paul, 2026-11-02). CI, test suites, builds, browsers, e2e, renders and GPU jobs run in the cloud (`.github/workflows/cloud-test.yml` here). The MacBook Air runs only rare, seconds-long checks, such as one test file or one lint. House rule: `~/.claude/rules/compute.md` (canonical: Bastion `rules/compute.md`), which wins any disagreement.
 
 Run the gates. They are fast, they need no network, and two of the three are standard library only.
 
@@ -41,7 +41,7 @@ git config core.hooksPath .githooks
 
 ## Things that will surprise you
 
-- **`04_tools/voice_lint.py` is a vendored copy.** Git Crafter owns it (`SoulCraft-Org/git-crafter` `tools/voice_lint.py`), and its first lines name the commit it came from. Do not edit it here. Change it in Git Crafter by pull request, then copy the merged file here with a new source line.
+- **`04_tools/voice_lint.py` is a vendored copy.** Bastion owns it (`SoulCraft-Org/bastion` `tools/voice_lint.py`), and its first lines name the commit it came from. Do not edit it here. Change it in Bastion by pull request, then copy the merged file here with a new source line.
 - **`photon_mountain_map_verify.py` does not check the corridor map.** It checks the Silicon Valley comparison maps' geometry. The corridor atlas is checked by `04_tools/marker_parity.py`. An earlier version of the operating notes got this wrong and misled a planning session.
 - **The build scripts' y axis increases downward.** Every primitive renders at `PAGE_H - y`. "Above" means a smaller y. A shape drawn with the intuitive convention comes out upside down.
 - **The two violets are not interchangeable.** Violet Deep is for text on light grounds, Violet Bright for text on dark. Getting this backwards scores 2.37 against WCAG AA's 4.5 floor and looks completely plausible. `brand_tokens.check_pairing` raises on it; do not work around that.

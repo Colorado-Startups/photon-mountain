@@ -67,8 +67,6 @@ tasks.md, task_protocol.md, operating_notes.md, instructions_guide.md, process/w
   brand_tokens_selftest.py   That check, one small function per rule; brand_tokens.py --self-test loads it by path
   marker_parity.py   The corridor atlas's four files must carry the same 53 markers
   voice_exempt.txt   Files the voice gate skips, as data, with a contract test in the hook's --self-test
-data/                Synced regional boundary and scorecard feed from coloradostartups.org (cs-regions.json)
-site/                Live photonmountain.co Astro site, Cloudflare Worker, and 11-tool /mcp endpoint
 .claude/             Travels with the repo
   skills/            pm-voice-check, pm-fact-guardrails, pm-task-closeout, pm-design-check
   hooks/             pm-check-voice.sh (the shared gate, --self-test), pm-check-facts.sh,
@@ -82,11 +80,11 @@ requirements.txt     Build dependencies (the doctrine tooling needs none)
 local/               Gitignored operational files
 ```
 
-## Status (updated 2026-12-11)
+## Status (updated 2026-12-14)
 
 | Surface | State | Notes |
 | --- | --- | --- |
-| **Website & MCP (`site/`)** | Live at [`photonmountain.co`](https://photonmountain.co) | Astro 7 site, `/mcp` (`11` tools), daily `sync-cs-data.yml`, Playwright + axe CI |
+| **Website & MCP** | Live at [`photonmountain.co`](https://photonmountain.co) | Built and deployed from `Colorado-Startups/website` (`region/`); legacy `site/` and `sync-cs-data.yml` retired in `#160` |
 | **Corridor loop & map** | `9` roads, `92 sq mi`, `27.3 mi` span, `0.97x` Silicon Valley | Synced (`a1bd813` / `#148`), `53` markers (`marker_parity.py`); [Felt map](https://felt.com/map/Photon-Mountain-the-corridor-built-with-light-OSOsyDNWTDe1acx9BDkkJ4D) needs `Rev 9` ring + notes |
 | **Brand & deliverables** | Locked (`01_doctrine/brand_identity.md`); `"Build with light."` | Summit Sun mark, `7` fonts, `brand_tokens.py`, vision build (`18.0`/`24.1` mi SV geometry, `BUILD.md`) |
 | **Substance & roster** | Verified (`02_substance/`) | Re-searched `2026-11-12` (`47` companies, `8` anchors); re-run `pm-fact-guardrails` before external use |
@@ -96,7 +94,7 @@ local/               Gitignored operational files
 
 ## Which gates fire and which wait
 
-**Compute:** cloud first, the Mac last and small (Paul, 2026-11-02). CI, test suites, builds, browsers, e2e, renders and GPU jobs run in the cloud (`.github/workflows/cloud-test.yml` here). The MacBook Air runs only rare, seconds-long checks, such as one test file or one lint. House rule: `~/.claude/rules/compute.md` (canonical: Git Crafter `rules/compute.md`), which wins any disagreement.
+**Compute:** cloud first, the Mac last and small (Paul, 2026-11-02). CI, test suites, builds, browsers, e2e, renders and GPU jobs run in the cloud (`.github/workflows/cloud-test.yml` here). The MacBook Air runs only rare, seconds-long checks, such as one test file or one lint. House rule: `~/.claude/rules/compute.md` (canonical: Bastion `rules/compute.md`), which wins any disagreement.
 
 `.claude/settings.json` is the authority on the harness wiring, and each workflow's `on:` block on the CI wiring.
 
@@ -104,14 +102,14 @@ local/               Gitignored operational files
 | --- | --- | --- |
 | `.githooks/pre-commit` | **Fires** on every commit, once the clone has run `git config core.hooksPath .githooks`. Runs the voice gate on staged files, a gitleaks scan when gitleaks is installed, and the gate self-tests when a commit stages a gate file | Yes, on a voice FAIL or a failing self-test. The secret scan and voice warnings are advisory |
 | Claude Code harness: `.claude/hooks/pm-on-edit.sh` (PostToolUse) and `.claude/hooks/pm-guard-bypass.sh` (PreToolUse on Bash) | **Fire** on every Write and Edit, and on every Bash call | The voice check: no, advisory, since the edit is already saved. The bypass guard: yes, it refuses the pre-commit bypass flag to Claude |
-| GitHub Actions `ci` (Git Crafter's `ci-standard.yml` at v7.2.0), `voice-check`, `secret-scan` | **Fire** on pull requests and on pushes to `main`. The short job of `ci` runs the six gate self-tests and the marker parity check on every change. Its standard job runs the comparison-map geometry check when the infographics change. `secret-scan` also runs weekly | Required on every pull request: `ci / ci-ok`, `voice-check`, `secret scan` and the DCO app's `DCO`. `ci-ok` fails on a failed job or a workflow that breaks the CI standard. `voice-check` fails only on a voice FAIL |
+| GitHub Actions `ci` (Bastion's `ci-standard.yml` at v7.2.0), `voice-check`, `secret-scan` | **Fire** on pull requests and on pushes to `main`. The short job of `ci` runs the six gate self-tests and the marker parity check on every change. Its standard job runs the comparison-map geometry check when the infographics change. `secret-scan` also runs weekly | Required on every pull request: `ci / ci-ok`, `voice-check`, `secret scan` and the DCO app's `DCO`. `ci-ok` fails on a failed job or a workflow that breaks the CI standard. `voice-check` fails only on a voice FAIL |
 | GitHub Actions `cloud-test` (`.github/workflows/cloud-test.yml`, a caller of the shared workflow in Colorado-Startups/.github) | **Waits** for a dispatch: `gh workflow run cloud-test.yml --ref <branch> -f script=<name>` runs a name from `.github/cloud-test.json` on a hosted runner. **Fires** on a pull request that changes the caller or the allowlist | No, advisory |
 
 ## Plugins and connectors
 
 | Topic | Rule |
 | --- | --- |
-| Plugins, skills, connectors, agents, tools | All stay on in the Claude desktop app for every Cowork and Code session. A session ignores what it does not need by not loading it; sub-sessions get the full suite too. Never turn one off app-wide or in this repo's settings ([Claudius: All on, app-wide](https://github.com/Colorado-Startups/claudius/blob/main/templates/claude/README.md#all-on-app-wide)) |
+| Plugins, skills, connectors, agents, tools | All stay on in the Claude desktop app for every Cowork and Code session. A session ignores what it does not need by not loading it; sub-sessions get the full suite too. Never turn one off app-wide or in this repo's settings ([Tekton: All on, app-wide](https://github.com/SoulCraft-Org/tekton/blob/main/templates/claude/README.md#all-on-app-wide)) |
 
 ## Voice
 
