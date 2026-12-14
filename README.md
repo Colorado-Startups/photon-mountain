@@ -14,21 +14,20 @@ Photon Mountain is Colorado's Front Range corridor for computing with light: pho
 
 | Surface | Live state | Source |
 | --- | --- | --- |
-| Website & explorer | [`photonmountain.co`](https://photonmountain.co) (Astro static site + Cloudflare Worker) | [`site/`](site/README.md) |
-| Corridor boundary | `92 sq mi` (`27.3 mi` span, `0.97x` Silicon Valley), `9` US Census TIGERweb roads | [`data/cs-regions.json`](data/cs-regions.json) |
+| Workspace explorer & data | [`photonmountain.co`](https://photonmountain.co) via `@cs/region` | [`Colorado-Startups/website`](https://github.com/Colorado-Startups/website/tree/main/sites/photon-mountain) |
+| Corridor boundary | `92 sq mi` (`27.3 mi` span, `0.97x` Silicon Valley), `9` US Census TIGERweb roads | [`03_deliverables/maps/`](03_deliverables/maps/README.md) · [`coloradostartups.org/data/regions.json`](https://coloradostartups.org/data/regions.json) |
 | Corridor atlas & roster | `53` mapped sites across `7` categories; `47` companies and `8` research anchors in substance docs | [`03_deliverables/maps/`](03_deliverables/maps/README.md) · [`02_substance/`](02_substance/README.md) |
 | Region Games tally | `#1` of `6` regions (`85` startups, `55` investors, `32` events, `249` resources) | [`coloradostartups.org/regions/photon-mountain/`](https://coloradostartups.org/regions/photon-mountain/) |
-| MCP & AI discovery | [`photonmountain.co/mcp`](https://photonmountain.co/mcp) (`11` tools), `llms.txt`, JSON feeds | [`site/src/mcp/`](site/src/mcp/) |
+| MCP & AI discovery | [`photonmountain.co/mcp`](https://photonmountain.co/mcp) (`11` tools), `llms.txt`, JSON feeds | [`Colorado-Startups/website`](https://github.com/Colorado-Startups/website/tree/main/sites/photon-mountain) |
 | Documentation & boards | [GitHub Wiki](https://github.com/Colorado-Startups/photon-mountain/wiki) · [Project Board #7](https://github.com/orgs/Colorado-Startups/projects/7) · [Quality Scorecard](https://colorado-startups.github.io/photon-mountain/) | [`quality/`](quality/) |
 
 ```mermaid
 flowchart LR
-  CS["coloradostartups.org/data/regions.json<br/>US Census 9-road loop (92 sq mi)"] --> DATA["data/cs-regions.json"]
-  SUB["02_substance/<br/>Sourced corridor claims"] --> SITE["site/<br/>Astro build + /mcp Worker"]
-  MAPS["03_deliverables/maps/<br/>53 OSM markers (ODbL)"] --> SITE
+  CS["coloradostartups.org/data/regions.json<br/>US Census 9-road loop (92 sq mi)"] --> HUB["Colorado-Startups/website<br/>@cs/region + sites/photon-mountain/"]
+  SUB["02_substance/<br/>Sourced corridor claims + anchors"] --> HUB
+  MAPS["03_deliverables/maps/<br/>53 OSM markers (ODbL)"] --> PAGES["GitHub Pages<br/>/map/ + /quality/"]
   MAPS --> INF["03_deliverables/infographics/<br/>PDF, HTML, comparison maps"]
-  DATA --> SITE
-  SITE --> LIVE["photonmountain.co + GitHub Pages"]
+  HUB --> LIVE["photonmountain.co + /mcp Worker"]
 ```
 
 ## Folder map
@@ -40,8 +39,6 @@ flowchart LR
 | [`02_substance/`](02_substance/README.md) | Anchor institutions, verified company roster, and corridor documents with dated sources |
 | [`03_deliverables/`](03_deliverables/) | Corridor MapLibre atlas, Felt export ring, GeoJSON/KML, infographics |
 | [`04_tools/`](04_tools/) | Standard-library checks (`voice_lint.py`, `brand_tokens.py`, `marker_parity.py`) |
-| [`data/`](data/cs-regions.json) | Synced regional boundary and scorecard feed from `coloradostartups.org` |
-| [`site/`](site/README.md) | [`photonmountain.co`](https://photonmountain.co) Astro source, Cloudflare Worker, and `11`-tool `/mcp` endpoint |
 | [`quality/`](quality/) | Quality, Speed, Consumption, and Process configs ([`colorado-startups.github.io/photon-mountain/`](https://colorado-startups.github.io/photon-mountain/)) |
 | [`.claude/`](.claude/), [`.githooks/`](.githooks/), [`.github/`](.github/) | Shared voice/security hooks, skills, DCO workflows, CI checks |
 | [`LICENSES/`](LICENSES/) | Full license texts listed in [`LICENSING.md`](LICENSING.md) |

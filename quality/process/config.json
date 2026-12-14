@@ -10,10 +10,9 @@
   {"use": "triage"},
   {"use": "secure"},
   {"use": "document"},
-  {"use": "contribute"},
+  {"use": "contribute", "steps": {"deploy": {"drop": true}}},
   {"use": "adopt"},
   {"use": "measure"},
-  {"use": "deploy"},
   {"use": "guard"}
  ],
  "data": "quality/process/data/org.json",

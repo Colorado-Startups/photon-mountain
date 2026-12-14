@@ -1,3 +1,0 @@
-# Workers static assets redirects: one rule per line [source] [destination] [code?].
-/connect /ai/ 301
-/connect/* /ai/ 301

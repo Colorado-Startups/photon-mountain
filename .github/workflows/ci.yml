@@ -3,10 +3,9 @@ name: ci
 # From Git Crafter templates/ci/ci.yml at v7.2.0, called by its repo's new name, SoulCraft-Org/bastion (a reusable
 # workflow does not follow a repo rename, so the old name fails): the CI standard on GitHub's standard hosted runners (free on a
 # public repo). ci-ok is the check the ruleset requires. The short job runs every gate self-test and the four-file
-# marker parity check on each change, and fails when the site's emitted tokens or favicon drift from their source.
-# The standard job type-checks, unit-tests and builds the site, runs Playwright with axe on every route at
-# desktop and phone width, and scans the built site with the brand's franchise-name gate (pinned brand commit), then runs the comparison-map geometry check, in a venv because
-# the runner's own Python refuses pip installs, when the site, the infographics or their inputs change.
+# marker parity check on each change.
+# The standard job runs the comparison-map geometry check, in a venv because
+# the runner's own Python refuses pip installs, when the infographics or their inputs change. Live site builds moved to Colorado-Startups/website.
 on:
   pull_request:
   push:
@@ -26,11 +25,8 @@ jobs:
       standard-paths: |
         03_deliverables/infographics/**
         requirements.txt
-        site/**
         02_substance/**
         03_deliverables/maps/**
-        package.json
-        package-lock.json
         04_tools/brand_tokens.py
         .github/workflows/ci.yml
       short: |
@@ -41,17 +37,7 @@ jobs:
         bash .claude/hooks/pm-check-voice.sh --self-test
         bash .claude/hooks/pm-guard-bypass.sh --self-test
         bash .githooks/pre-commit --self-test
-        python3 04_tools/brand_tokens.py --emit "$RUNNER_TEMP/tokens" >/dev/null
-        diff -r "$RUNNER_TEMP/tokens" site/src/styles/tokens
-        cmp 01_doctrine/brand_assets/summit_sun_mark_onecolor.svg site/public/favicon.svg
       standard: |
-        npm run check
-        npm test
-        npm run build
-        (cd site && npx playwright install --with-deps chromium >/dev/null && npx playwright test)
-        git clone -q --filter=blob:none --no-checkout https://github.com/Colorado-Startups/brand "$RUNNER_TEMP/brand"
-        git -C "$RUNNER_TEMP/brand" checkout -q 2276154b76d9532f0b781b44e1fe842611263722 -- tools data
-        python3 -I "$RUNNER_TEMP/brand/tools/franchise_gate.py" --dir site/dist
         python3 -m venv "$RUNNER_TEMP/venv"
         "$RUNNER_TEMP/venv/bin/pip" install --quiet -r requirements.txt
         cd 03_deliverables/infographics

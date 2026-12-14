@@ -8,8 +8,7 @@ name: pages
 #
 # Every run checks the GeoJSON (53 points, each in one of the seven categories) and builds both Git Crafter
 # pages, which runs the docs.unmapped gate. A pull request publishes nothing; only main does. A daily run keeps
-# the scorecard's time-based rows current. The site is assembled in _pages/, never site/, which holds the
-# Astro source from step 1.1. The quality-reader App's token reaches the collector on main only; while
+# the scorecard's time-based rows current. The site is assembled in _pages/; the live photonmountain.co site builds in Colorado-Startups/website. The quality-reader App's token reaches the collector on main only; while
 # QUALITY_APP_CLIENT_ID is unset, the admin-only metrics read not measured.
 on:
   push:
@@ -70,11 +69,6 @@ jobs:
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
           node-version: 26
-          cache: npm
-
-      # The code tab reads the built site's first-party script (site/dist) and runs the site's unit tests.
-      - name: Build the site
-        run: npm ci && npm run build
 
       - id: admin-app
         if: github.ref == 'refs/heads/main' && vars.QUALITY_APP_CLIENT_ID != ''

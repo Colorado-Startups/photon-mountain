@@ -16,7 +16,7 @@ Standing repo, build, and memory conventions for `Colorado-Startups/photon-mount
 | Task type | Where it runs | Entry / check |
 | --- | --- | --- |
 | **Fast lint & parity checks (`< 30s`)** | Local workstation or CI short job (stdlib Python only) | `voice_lint.py`, `brand_tokens.py --self-test`, `marker_parity.py` |
-| **Site checks & tests (`site/`)** | CI `standard` job (or targeted local `vitest` file) | `npm run check`, `npm test`, `npm run build`, Playwright + axe in CI |
+| **Live site & Worker (`photonmountain.co`)** | Hosted in [`Colorado-Startups/website`](https://github.com/Colorado-Startups/website) | Unified `@cs/region` Astro + MCP build and Worker deploy |
 | **Infographic & comparison-map builds** | Hosted cloud runner only (never build heavy PDF/matplotlib renders on the MacBook Air, per Paul `2026-11-02`) | `gh workflow run cloud-test.yml` via [`.github/cloud-test.json`](../.github/cloud-test.json) and [`BUILD.md`](../03_deliverables/infographics/BUILD.md) |
 
 ```mermaid

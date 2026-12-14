@@ -4,8 +4,8 @@
 
 ```mermaid
 flowchart LR
-  FEAT["Features & Improvements<br/>Board #7 (3 Next · 2 Ideas · 7 Consolidated Done)"] --> REV["Gate & PR Review<br/>voice · parity · tokens · CI · SHA review"]
-  BUG["Bugs & Quick Fixes<br/>GitHub Issues (6 Open P1 to P3)"] --> REV
+  FEAT["Features & Improvements<br/>Board #7 (2 Next · 2 Ideas · 7 Consolidated Done)"] --> REV["Gate & PR Review<br/>voice · parity · tokens · CI · SHA review"]
+  BUG["Bugs & Quick Fixes<br/>GitHub Issues (4 Open P2 to P3)"] --> REV
   REV --> DONE["Done<br/>Project #7 + Closed Issues + tasks.md"]
 ```
 
@@ -13,9 +13,8 @@ flowchart LR
 
 | Priority | Column | Card | Scope |
 | --- | --- | --- | --- |
-| `P1` | `Next` | Sync `photonmountain.co` local events, startups, and `/mcp` feed with Region Games | Align explorer, scorecard (`data/cs-regions.json`), and `/mcp` discovery with `coloradostartups.org` |
 | `P2` | `Next` | Update external [Felt map](https://felt.com/map/Photon-Mountain-the-corridor-built-with-light-OSOsyDNWTDe1acx9BDkkJ4D) to `9`-road `92 sq mi` boundary & `Rev 7z`/`8a` notes | Update display boundary (`felt_boundary.geojson`) and `11` verified marker notes (migrated `#150`) |
-| `P2` | `Next` | Brand `v5` rollout: dragon crest, white/gold palette, pinned `brand.lock.json`, tooling | Replace Summit Sun, `var(--ink)` dark grounds, and `#000` shadows; wire `brand_tokens.py` and tooling (consolidates `#122`, `#123`, `#125`–`#127`) |
+| `P2` | `Next` | Brand `v5` rollout: dragon crest, white/gold palette, tooling | Replace Summit Sun, `var(--ink)` dark grounds, and `#000` shadows; wire `brand_tokens.py` and tooling (consolidates `#122`, `#123`, `#125`-`#127`) |
 | `P3` | `Ideas` | Art: sort infographics into data and illustration for a FIBO `2.0` redo | Split `photon_mountain.html` and build script into code charts vs FIBO `2.0` scenes (migrated `#132`) |
 | `P3` | `Ideas` | Expand corridor company roster from CPIA directory and section `10` watchlist | Parse JS-loaded CPIA directory and verify [`02_substance/colorado_photonics_companies.md`](../02_substance/colorado_photonics_companies.md) watchlist via CO SoS |
 
@@ -23,10 +22,8 @@ flowchart LR
 
 | Priority | Type | Issue | Fix |
 | --- | :---: | --- | --- |
-| `P1` | `Bug` | [`#153`](https://github.com/Colorado-Startups/photon-mountain/issues/153) | Resolve `6` open Dependabot alerts (`cross-spawn` critical/high, `css-what` medium) in `package-lock.json` |
-| `P1` | `Task` | [`#141`](https://github.com/Colorado-Startups/photon-mountain/issues/141) | Harden `allowedHostsFor` in `site/src/mcp/server.ts` to `.coloradostartups.workers.dev` |
 | `P2` | `Bug` | [`#124`](https://github.com/Colorado-Startups/photon-mountain/issues/124) | Remove `5` remaining `"in collaboration with Colorado AI"` lines across infographic HTML and build scripts |
-| `P2` | `Task` | [`#142`](https://github.com/Colorado-Startups/photon-mountain/issues/142) | Add `Gemini Image Generation (Google)` to artwork row in `LICENSING.md#L13` |
+| `P2` | `Task` | [`#142`](https://github.com/Colorado-Startups/photon-mountain/issues/142) | Add `Gemini Image Generation (Google)` to artwork row in `LICENSING.md` |
 | `P3` | `Bug` | [`#152`](https://github.com/Colorado-Startups/photon-mountain/issues/152) | Adjust `SEEL` (`r=10.0`) and `SEEC` marker spacing in `03_deliverables/infographics/photon_mountain_vision_build.py` |
 | `P3` | `Bug` | [`#32`](https://github.com/Colorado-Startups/photon-mountain/issues/32) | Close `3` small map error-notice and null-geometry CI gaps in `03_deliverables/maps/index.html` |
 
