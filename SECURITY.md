@@ -2,14 +2,14 @@
 
 ## What is here
 
-This repository holds doctrine, corridor research, deliverables, and the [`photonmountain.co`](https://photonmountain.co) Astro `7` static site (`site/`). A public, read-only, keyless Cloudflare Worker (`site/src/worker.ts`) serves `/mcp` (`11` tools) and AI discovery files.
+This repository holds doctrine, corridor research, deliverables, and tools for the Photon Mountain corridor. The live [`photonmountain.co`](https://photonmountain.co) Astro `7` static site, Worker, and `/mcp` server are built and served from [`Colorado-Startups/website`](https://github.com/Colorado-Startups/website) (`@cs/region`).
 
-There is no database, user authentication, personal data, or stored secrets. The main attack surface is supply chain integrity, Worker abuse, and accidental secret disclosure.
+There is no database, user authentication, personal data, or stored secrets in this repository. The main attack surface is supply chain integrity and accidental secret disclosure.
 
 ```mermaid
 flowchart LR
   DEV["Commit + Local Hooks<br/>.githooks/ & .claude/hooks/"] --> CI["Required PR Checks<br/>ci-ok · voice-check · secret scan · DCO"]
-  CI --> EDGE["photonmountain.co + Cloudflare Worker<br/>Read-only JSON · 60 req/60s · 16 KB cap"]
+  CI --> HUB["Colorado-Startups/website<br/>Builds photonmountain.co (@cs/region)"]
 ```
 
 ## Reporting a vulnerability
@@ -25,8 +25,8 @@ If you find a committed secret, notify us directly without pasting the value. We
 | **Secret scanning** | Secret detection across git history and commits | GitHub push protection + `gitleaks` in [`.github/workflows/secret-scan.yml`](.github/workflows/secret-scan.yml) and local `.githooks/` |
 | **Branch & PR gates** | Required checks on `main` (no direct or force push) | `ci / ci-ok`, `voice-check`, `secret scan`, and `DCO` via [`.github/workflows/`](.github/workflows/) |
 | **Supply chain** | Full-SHA action pins and dependency alerts | GitHub settings require full commit SHAs; Dependabot alerts and security updates enabled |
-| **Workflow tokens** | Least-privilege workflow permissions | Workflows default to `contents: read`; `pages.yml` writes Pages from `main`, and `sync-cs-data.yml` writes sync issues |
-| **Worker hardening** | Read-only `/mcp` and discovery isolation (`site/src/worker.ts`) | Edge rate limit (`60 req/60s` via `MCP_LIMIT`), `16 KB` body cap (`413`), Origin/Host checks, security headers |
+| **Workflow tokens** | Least-privilege workflow permissions | Workflows default to `contents: read`; `pages.yml` writes GitHub Pages for the Quality Scorecard from `main` |
+| **Live website & `/mcp`** | Hosted in `Colorado-Startups/website` | Rate-limited Cloudflare Worker and origin/host checks live in `Colorado-Startups/website` |
 | **Local hooks & tools** | Stdlib-only gate scripts and bypass prevention | `04_tools/`, `.githooks/`, and [`.claude/hooks/`](.claude/hooks/) block `--no-verify` for automated sessions |
 | **Outside forks & secrets** | Fork workflow isolation and local privacy | Outside PR runs wait for maintainer approval with no secrets; `local/` stays gitignored |
 

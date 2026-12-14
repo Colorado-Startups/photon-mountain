@@ -18,7 +18,7 @@ Every claim keeps those three clocks separate (`02_substance/corridor_facts_and_
 
 | Dimension | Photon Mountain holds | Kept separate (Colorado AI / non-corridor) |
 | --- | --- | --- |
-| **Core loop** | **Boulder, Golden, Arvada, Denver** (`data/cs-regions.json`): `9` Census roads, `92 sq mi`, `27.3 mi` span, `0.97x` Silicon Valley | Greater ring (`Longmont`, `Louisville`, `Lafayette`, `Broomfield`) stays outside the boundary |
+| **Core loop** | **Boulder, Golden, Arvada, Denver** (`coloradostartups.org/data/regions.json`): `9` Census roads, `92 sq mi`, `27.3 mi` span, `0.97x` Silicon Valley | Greater ring (`Longmont`, `Louisville`, `Lafayette`, `Broomfield`) stays outside the boundary |
 | **Technology scope** | Photonics, optical compute, solar, laser fusion, energy/cooling for compute, light-based quantum optics | Broad quantum for materials, non-compute wind/biofuels/EVs, statewide AI policy |
 | **Brand split** | Locked `2026-07-05` (`01_doctrine/brand_identity.md`); tagline *"Build with light."* | Spun out of Colorado AI (`2026-06-22`); zero Colorado AI motto, pillars, or palette |
 
@@ -29,5 +29,5 @@ Every claim keeps those three clocks separate (`02_substance/corridor_facts_and_
 | Brand & voice | Locked; static fonts & token self-tests automated | [`01_doctrine/brand_identity.md`](01_doctrine/brand_identity.md), [`04_tools/brand_tokens.py`](04_tools/brand_tokens.py) |
 | Corridor substance | Sourced docs + verified `47`-company roster and `8` research anchors | [`02_substance/README.md`](02_substance/README.md) |
 | Corridor atlas & loop | `53` markers across `4` parity-checked formats + synced `9`-road loop | [`03_deliverables/maps/MAP_NOTES.md`](03_deliverables/maps/MAP_NOTES.md) |
-| Web app & MCP | Live on [`photonmountain.co`](https://photonmountain.co) with `/map/` and `11`-tool `/mcp` | [`site/README.md`](site/README.md) |
+| Web app & MCP | Live on [`photonmountain.co`](https://photonmountain.co) via unified `@cs/region` (`Colorado-Startups/website`) | [`Colorado-Startups/website`](https://github.com/Colorado-Startups/website/tree/main/sites/photon-mountain) |
 | Project tracking | Public repo on [Project Board #7](https://github.com/orgs/Colorado-Startups/projects/7), Issues, and [Wiki](https://github.com/Colorado-Startups/photon-mountain/wiki) | [`MASTER_PLAN.md`](MASTER_PLAN.md), [`00_project_system/tasks.md`](00_project_system/tasks.md) |

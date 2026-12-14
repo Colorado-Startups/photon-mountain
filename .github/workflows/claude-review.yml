@@ -33,8 +33,6 @@ on:
       - ".github/workflows/**"
       - ".claude/settings.json"
       - "manifest.json"
-      - "package.json"
-      - "package-lock.json"
 
 permissions:
   contents: read

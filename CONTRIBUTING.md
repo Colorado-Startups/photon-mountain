@@ -1,6 +1,6 @@
 # Contributing
 
-Photon Mountain is a place brand for Colorado's computing-with-light corridor. The repository holds doctrine, corridor substance, the corridor atlas, deliverables, and the live [`photonmountain.co`](https://photonmountain.co) Astro and Cloudflare Worker site (`site/`).
+Photon Mountain is a place brand for Colorado's computing-with-light corridor. The repository holds doctrine, corridor substance, the corridor atlas, and deliverables. The live [`photonmountain.co`](https://photonmountain.co) site and `/mcp` endpoint are built from [`Colorado-Startups/website`](https://github.com/Colorado-Startups/website).
 
 ```mermaid
 flowchart LR
@@ -52,7 +52,7 @@ Four checks must pass before anything merges:
 
 | Check | What it does |
 |---|---|
-| `ci / ci-ok` | Runs gate self-tests, marker parity, Astro build/vitest, Playwright/axe, and geometry checks in cloud CI |
+| `ci / ci-ok` | Runs gate self-tests, marker parity, brand tokens, and geometry checks in cloud CI |
 | `voice-check` | Runs the voice lint on prose you changed and blocks on em dashes or spaced en dashes |
 | `secret scan` | Runs `gitleaks` over every commit |
 | `DCO` | Confirms each commit carries a sign-off |
