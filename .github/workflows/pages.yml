@@ -57,6 +57,9 @@ jobs:
         run: |
           set -euo pipefail
           f=03_deliverables/maps/photon_mountain_corridor.geojson
+          # Fail explicitly if any feature carries null geometry.
+          jq -e '[.features[]|select(.geometry==null)]|length==0' "$f" >/dev/null \
+            || { echo "::error::$f contains a feature with null geometry"; exit 1; }
           # The seven categories the page draws, from CATS in index.html.
           cats='["National Lab","University Lab","Fabrication Facility","Innovation Campus","University Campus","Government Hall","Transit Station"]'
           jq -e '[.features[]|select(.geometry.type=="Point")]|length==53' "$f" >/dev/null \
