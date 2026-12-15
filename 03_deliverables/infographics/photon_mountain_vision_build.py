@@ -216,6 +216,18 @@ def corridor_map(geojson_path):
         x, y = proj(lon, lat)
         o.append(f'<text class="city" x="{x+dx:.0f}" y="{y+dy:.0f}" text-anchor="{anchor}">{nm}</text>')
 
+    def in_poly(px, py):
+        inside = False
+        n = len(rp) - 1
+        for k in range(n):
+            x1, y1 = rp[k]
+            x2, y2 = rp[k + 1]
+            if (y1 > py) != (y2 > py):
+                xint = (x2 - x1) * (py - y1) / (y2 - y1) + x1
+                if px < xint:
+                    inside = not inside
+        return inside
+
     groups = {}
     for nm, cat, c in sites:
         groups.setdefault(cat, []).append((nm, c))
@@ -224,8 +236,8 @@ def corridor_map(geojson_path):
         _, _, r, sw = CAT[cat]
         for nm, c in groups.get(cat, []):
             x, y = proj(c[0], c[1])
-            placed.append([x, y, r + sw / 2, cat, nm])
-    for _ in range(12):
+            placed.append([x, y, r + sw / 2, cat, nm, in_poly(x, y)])
+    for _ in range(24):
         moved = False
         for i in range(len(placed)):
             for j in range(i + 1, len(placed)):
@@ -235,16 +247,25 @@ def corridor_map(geojson_path):
                 dist = math.hypot(dx, dy)
                 if dist < need:
                     ux, uy = (dx / dist, dy / dist) if dist > 1e-6 else (0.0, 1.0)
-                    push = (need - dist) * 0.52
-                    placed[i][0] -= ux * push
-                    placed[i][1] -= uy * push
-                    placed[j][0] += ux * push
-                    placed[j][1] += uy * push
-                    moved = True
+                    step = need - dist + 0.5
+                    # Try symmetric split first, then one-sided moves so no marker crosses rp.
+                    candidates = [
+                        (-0.5 * step, 0.5 * step),
+                        (0.0, step),
+                        (-step, 0.0),
+                    ]
+                    for mi, mj in candidates:
+                        nx_i, ny_i = placed[i][0] + ux * mi, placed[i][1] + uy * mi
+                        nx_j, ny_j = placed[j][0] + ux * mj, placed[j][1] + uy * mj
+                        if in_poly(nx_i, ny_i) == placed[i][5] and in_poly(nx_j, ny_j) == placed[j][5]:
+                            placed[i][0], placed[i][1] = nx_i, ny_i
+                            placed[j][0], placed[j][1] = nx_j, ny_j
+                            moved = True
+                            break
         if not moved:
             break
     by_cat = {}
-    for x, y, _, cat, nm in placed:
+    for x, y, _, cat, nm, _ in placed:
         by_cat.setdefault(cat, []).append((nm, round(x, 1), round(y, 1)))
     for cat in DRAW_ORDER:
         fill, stroke, r, sw = CAT[cat]
