@@ -219,13 +219,39 @@ def corridor_map(geojson_path):
     groups = {}
     for nm, cat, c in sites:
         groups.setdefault(cat, []).append((nm, c))
+    placed = []
+    for cat in DRAW_ORDER:
+        _, _, r, sw = CAT[cat]
+        for nm, c in groups.get(cat, []):
+            x, y = proj(c[0], c[1])
+            placed.append([x, y, r + sw / 2, cat, nm])
+    for _ in range(12):
+        moved = False
+        for i in range(len(placed)):
+            for j in range(i + 1, len(placed)):
+                dx = placed[j][0] - placed[i][0]
+                dy = placed[j][1] - placed[i][1]
+                need = placed[i][2] + placed[j][2] + 2.0
+                dist = math.hypot(dx, dy)
+                if dist < need:
+                    ux, uy = (dx / dist, dy / dist) if dist > 1e-6 else (0.0, 1.0)
+                    push = (need - dist) * 0.52
+                    placed[i][0] -= ux * push
+                    placed[i][1] -= uy * push
+                    placed[j][0] += ux * push
+                    placed[j][1] += uy * push
+                    moved = True
+        if not moved:
+            break
+    by_cat = {}
+    for x, y, _, cat, nm in placed:
+        by_cat.setdefault(cat, []).append((nm, round(x, 1), round(y, 1)))
     for cat in DRAW_ORDER:
         fill, stroke, r, sw = CAT[cat]
         o.append(f'<g fill="{fill}" stroke="{stroke}" stroke-width="{sw}">')
-        for nm, c in groups[cat]:
-            x, y = proj(c[0], c[1])
+        for nm, x, y in by_cat.get(cat, []):
             safe = nm.replace("&", "&amp;").replace('"', "&quot;").replace("<", "&lt;")
-            o.append(f'<circle class="site" cx="{x}" cy="{y}" r="{r}" tabindex="0" '
+            o.append(f'<circle class="site" cx="{x:.1f}" cy="{y:.1f}" r="{r}" tabindex="0" '
                      f'role="button" data-name="{safe}" data-cat="{cat}">'
                      f'<title>{safe}</title></circle>')
         o.append("</g>")

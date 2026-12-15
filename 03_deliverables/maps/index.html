@@ -243,7 +243,18 @@ aside{width:360px;max-width:100%;background:var(--surface);border-left:1px solid
     return matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
   };
   const status = document.getElementById('status');
-  const say = msg => { status.textContent = msg; status.hidden = !msg; };
+  const notices = [];
+  const say = msg => {
+    if (!msg) {
+      notices.length = 0;
+      status.textContent = '';
+      status.hidden = true;
+      return;
+    }
+    if (!notices.includes(msg)) notices.push(msg);
+    status.textContent = notices.join(' ');
+    status.hidden = false;
+  };
   const catOf = id => CATS.find(c => c.id === id);
 
   let data = null, current = scheme();
@@ -397,7 +408,11 @@ aside{width:360px;max-width:100%;background:var(--surface);border-left:1px solid
 
   // The data and the basemap style load in either order; whichever lands second adds the overlay.
   let styleReady = false;
-  map.on('style.load', () => { styleReady = true; addOverlay(); applyBoundaryToggle(); });
+  map.on('style.load', () => {
+    styleReady = true;
+    try { addOverlay(); applyBoundaryToggle(); }
+    catch (err) { console.error(err); say('The corridor data loaded, but the page could not draw it: ' + err.message); }
+  });
   ['sites', 'sites-building'].forEach(id => {
     map.on('click', id, e => openSite(e.features[0]));
     map.on('mouseenter', id, () => { map.getCanvas().style.cursor = 'pointer'; });

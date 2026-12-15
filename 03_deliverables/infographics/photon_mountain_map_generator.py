@@ -522,7 +522,7 @@ def _page(title, sub, sv_html, pm_html, caption, note, legend_tiers=("core", "gr
   <p class="caption">%s</p>
   <p class="note">%s</p>
   <div class="tagline">Build with light.</div>
-  <div class="method">Photon Mountain, a Colorado Startups project in collaboration with Colorado AI  /  built to scale, 8 pixels per mile, buffered convex-hull regions</div>
+  <div class="method">Photon Mountain, a Colorado Startups project · A joint effort with Colorado Compute  /  built to scale, 8 pixels per mile, buffered convex-hull regions</div>
 </div></div></body></html>""" % (
         title, FONT_IMPORT, PAGE_CSS, title, sub, sv_html, pm_html,
         10 * K, legend_html(legend_tiers), sizekey_html(), caption, note)
