@@ -1,4 +1,4 @@
-<img src="https://raw.githubusercontent.com/Colorado-Startups/brand/v5.0.0/dist/crests/photon-mountain-512.png" alt="Photon Mountain crest: a dragon" width="88">
+<img src="https://raw.githubusercontent.com/Colorado-Startups/brand/v5.10.0/dist/crests/photon-mountain-512.png" alt="Photon Mountain crest: a dragon" width="88">
 
 # Photon Mountain
 
@@ -19,6 +19,7 @@ Photon Mountain is Colorado's Front Range corridor for computing with light: pho
 | Corridor atlas & roster | `53` mapped sites across `7` categories; `47` companies and `8` research anchors in substance docs | [`03_deliverables/maps/`](03_deliverables/maps/README.md) · [`02_substance/`](02_substance/README.md) |
 | Region Games tally | `#1` of `6` regions (`85` startups, `55` investors, `32` events, `249` resources) | [`coloradostartups.org/regions/photon-mountain/`](https://coloradostartups.org/regions/photon-mountain/) |
 | MCP & AI discovery | [`photonmountain.co/mcp`](https://photonmountain.co/mcp) (`11` tools), `llms.txt`, JSON feeds | [`Colorado-Startups/website`](https://github.com/Colorado-Startups/website/tree/main/sites/photon-mountain) |
+| Brand & Hero Agents | Pinned to [`Colorado-Startups/brand@v5.10.0`](https://github.com/Colorado-Startups/brand/releases/tag/v5.10.0) (Decision 147). Colorado Startups keepers and Colympus teammates on `photonmountain.co` are Hero Agents powered by AI and run by Colorado Startups, with human review. | [Brand guide](https://colorado-startups.github.io/brand/) |
 | Documentation & boards | [GitHub Wiki](https://github.com/Colorado-Startups/photon-mountain/wiki) · [Project Board #7](https://github.com/orgs/Colorado-Startups/projects/7) · [Quality Scorecard](https://colorado-startups.github.io/photon-mountain/) | [`quality/`](quality/) |
 
 ```mermaid

@@ -31,6 +31,7 @@ flowchart LR
 
 | Date | Milestone | Outcome & canonical record |
 | --- | --- | --- |
+| `2026-12-24` | **Hero Agents rename & `brand@v5.10.0` crest pin (Decision 147)** | Pinned `README.md` crest to `Colorado-Startups/brand@v5.10.0` and documented Hero Agents powered by AI with human review. Coding-agent governance stays untouched. Redeployed `photonmountain.co` from `Colorado-Startups/website` `@cs/region`. |
 | `2026-12-11` | **Board `#7`, Issues & `cs-regions.json` parity** | Consolidated Board `#7` into `12` visual cards (`0` bugs). Synced root docs (`PR #155`, `fe2c5ca`) and all `6` regions (`Aero Plateau` `98 sq mi`). |
 | `2026-12-11` | **Docs consolidation & `cs-regions.json` sync (`#149`)** | Deleted spent GitHub setup and system plans, synced `data/cs-regions.json`, and updated docs visually (`PR #149`, `9282912`, closes `#147`) |
 | `2026-12-11` | **Boundary loop -> North Broadway & W Colfax (`#148`)** | Synced `website#255` (`a1bd813`): `9` roads, `92 sq mi`, `27.3 mi` span, `0.97x` SV, `212`-vertex ring, `53` markers (`PR #148`, `a26e8ea`, closes `#151`) |
