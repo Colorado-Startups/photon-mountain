@@ -23,7 +23,7 @@ Closes #
 - [ ] `04_tools/` changed: `voice_lint.py`, `brand_tokens.py` and `marker_parity.py` pass `--self-test`
 - [ ] `03_deliverables/maps/` changed: `marker_parity.py` passes and `MAP_NOTES.md` has a revision entry
 - [ ] A build script changed: rebuilt, `brand_fonts= True`, `OVERFLOW none`, geometry check passes
-- [ ] No Colorado AI carryover: no motto, pillars, turquoise, pine green, flag gold, IBM Plex, Work Sans or JetBrains Mono
-- [ ] No brand value hardcoded; colors and fonts come from `04_tools/brand_tokens.py`
+- [ ] No Colorado AI carryover: no motto, pillars, turquoise, pine green, IBM Plex, Work Sans or JetBrains Mono (Aspen Gold `#FFD100` is approved in Brand v5)
+- [ ] No brand value hardcoded; colors and fonts come from `04_tools/brand_tokens.py` (pinned `brand.lock.json`), light grounds only, Navy `#001970` floor, zero `#000` shadows
 - [ ] Own work under CC0 1.0 (code: CC0 1.0 OR 0BSD); third-party work keeps its license and has a row in `LICENSING.md`
 - [ ] Corridor map data touched: the OpenStreetMap attribution and ODbL notice are intact

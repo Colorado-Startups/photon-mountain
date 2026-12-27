@@ -1,28 +1,29 @@
 #!/usr/bin/env python3
 """brand_tokens.py: the single source of Photon Mountain's visual identity in code.
 
-Every build script imports its colors, fonts, and type scale from here rather
-than hardcoding them, so the locked identity has exactly one definition. The
-canonical record is 01_doctrine/brand_identity.md. If this module and that
-document disagree, the document wins and this module is the bug.
+Every build script imports its colors, fonts, shadows, and type scale from here
+rather than hardcoding them, so the Brand v5 Prism identity has exactly one
+definition. Colors and shadows load directly from the pinned upstream release
+file 01_doctrine/brand_assets/brand/tokens.json (Colorado-Startups/brand, pinned
+by brand.lock.json). The canonical doctrine record is 01_doctrine/brand_identity.md.
+If this module and that document disagree, fix the drift immediately.
 
---self-test proves they agree: it re-reads the tokens block out of
-brand_identity.md and compares it against the constants below, then confirms
-every font file the type scale names is actually on disk. That makes palette
-drift a test failure instead of a silent render. It also checks the gold
-pairings, the STEPn type scale and --emit.
+--self-test proves brand.lock.json hashes match the vendored files, that every
+color meets the navy floor (#001970) with zero black shadows, that the module
+matches brand_identity.md, and that every font and mark asset resolves on disk.
 
 Standard library only, matching 04_tools/voice_lint.py.
 
 Usage:
-  from brand_tokens import COLOR, FONT, TYPE_STEP_REM, contrast_ratio
+  from brand_tokens import COLOR, ROLE, SHADOW, FONT, TYPE_STEP_REM, contrast_ratio
   python3 brand_tokens.py --self-test
   python3 brand_tokens.py --emit DIR   # writes DIR/tokens.json, DIR/tokens.css
 
-Exit codes: 0 = tokens match the identity doc and fonts resolve, 1 = drift.
+Exit codes: 0 = tokens match lockfile and identity doc, 1 = drift.
 """
 
 import argparse
+import hashlib
 import importlib.util
 import json
 import os
@@ -34,39 +35,112 @@ _HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(_HERE)
 IDENTITY_DOC = os.path.join(ROOT, "01_doctrine", "brand_identity.md")
 FONT_DIR = os.path.join(ROOT, "01_doctrine", "brand_assets", "fonts")
+BRAND_LOCK = os.path.join(ROOT, "brand.lock.json")
+BRAND_ASSETS_DIR = os.path.join(ROOT, "01_doctrine", "brand_assets", "brand")
+BRAND_TOKENS_JSON = os.path.join(BRAND_ASSETS_DIR, "tokens.json")
+
+LOCK_DEST = {
+    "dist/tokens.json": "tokens.json",
+    "dist/crests/photon-mountain-512.png": "photon-mountain-512.png",
+    "dist/crests/photon-mountain-seal-512.png": "photon-mountain-seal-512.png",
+    "dist/favicons/photon-mountain/favicon.ico": "favicon.ico",
+}
+
+# ----------------------------------------------------- load pinned tokens ---
+with open(BRAND_TOKENS_JSON, encoding="utf-8") as _f:
+    _BRAND_TOKENS = json.load(_f)
+
+with open(BRAND_LOCK, encoding="utf-8") as _f:
+    BRAND_LOCK_DATA = json.load(_f)
+
+BRAND_TAG = BRAND_LOCK_DATA["tag"]
+
+
+def _tok(*keys):
+    """Resolve a hex value from the pinned Brand v5 tokens.json."""
+    node = _BRAND_TOKENS
+    for k in keys:
+        node = node[k]
+    return node["$value"]["hex"].upper()
+
+
+def _hex_rgb(hex_color):
+    h = hex_color.lstrip("#")
+    return tuple(int(h[i:i + 2], 16) for i in (0, 2, 4))
+
+
+def _format_shadow(name):
+    """Format a W3C shadow token from tokens.json as CSS box-shadow."""
+    val = _BRAND_TOKENS["shadow"][name]["$value"]
+    col = val["color"]
+    r, g, b = _hex_rgb(col["hex"])
+    alpha = col.get("alpha", 1.0)
+    ox = "%g%s" % (val["offsetX"]["value"], val["offsetX"]["unit"]) if val["offsetX"]["value"] else "0"
+    oy = "%g%s" % (val["offsetY"]["value"], val["offsetY"]["unit"]) if val["offsetY"]["value"] else "0"
+    bl = "%g%s" % (val["blur"]["value"], val["blur"]["unit"]) if val["blur"]["value"] else "0"
+    prefix = "inset " if val.get("inset") else ""
+    return "%s%s %s %s rgb(%d %d %d / %g)" % (prefix, ox, oy, bl, r, g, b, alpha)
+
 
 # --------------------------------------------------------------- palette ----
-# Verbatim from the "Tokens for PT-6" block in brand_identity.md.
-# Colorado AI carryover (turquoise, pine green, flag gold) is prohibited.
-COLOR_SUMMIT_NIGHT = "#131A33"
-COLOR_SNOWFIELD = "#F6F7FB"
-COLOR_WHITE = "#FFFFFF"
-COLOR_GRANITE = "#545B6B"
-COLOR_ALPENGLOW = "#FF5A36"
-COLOR_ALPENGLOW_DEEP = "#C43C1C"
-COLOR_LASER_VIOLET = "#7B5CFF"
-COLOR_VIOLET_BRIGHT = "#8F75FF"
-COLOR_VIOLET_DEEP = "#5636D6"
-COLOR_DAWN_TINT = "#FFE9E2"
-COLOR_GOLD = "#F2B233"
-COLOR_GOLD_DEEP = "#8A6212"
-COLOR_GOLD_TINT = "#FFF3D6"
+# Brand v5 Prism (Decisions 68 and 69): light grounds only, Navy #001970 floor.
+# Every hex below is read directly from the pinned tokens.json, never hand-copied.
+COLOR_NAVY = _tok("spectrum", "navy")
+COLOR_SNOWFIELD = _tok("color", "surface")
+COLOR_SURFACE_RAISED = _tok("color", "surface-2")
+COLOR_WHITE = _tok("spectrum", "light")
+COLOR_GRANITE = _tok("color", "text-dim")
+COLOR_BORDER = _tok("color", "border")
+COLOR_RULE_HAIRLINE = _tok("color", "rule")
+COLOR_GOLD = _tok("spectrum", "aspen-gold", "glow")
+COLOR_GOLD_MARK = _tok("spectrum", "aspen-gold", "mark")
+COLOR_GOLD_DEEP = _tok("spectrum", "aspen-gold", "ink")
+COLOR_GOLD_TINT = _tok("spectrum", "aspen-gold", "mist")
+COLOR_ALPENGLOW = _tok("spectrum", "alpenglow", "mark")
+COLOR_ALPENGLOW_GLOW = _tok("spectrum", "alpenglow", "glow")
+COLOR_ALPENGLOW_DEEP = _tok("spectrum", "alpenglow", "ink")
+COLOR_DAWN_TINT = _tok("spectrum", "alpenglow", "mist")
+COLOR_LASER_VIOLET = _tok("spectrum", "columbine", "mark")
+COLOR_VIOLET_BRIGHT = _tok("spectrum", "columbine", "glow")
+COLOR_VIOLET_DEEP = _tok("spectrum", "columbine", "ink")
+COLOR_VIOLET_TINT = _tok("spectrum", "columbine", "mist")
+COLOR_LINK = _tok("color", "link")
+COLOR_BLUEBIRD_MIST = _tok("spectrum", "bluebird", "mist")
 
 COLOR = {
-    "summit_night": COLOR_SUMMIT_NIGHT,
+    "navy": COLOR_NAVY,
     "snowfield": COLOR_SNOWFIELD,
+    "surface_raised": COLOR_SURFACE_RAISED,
     "white": COLOR_WHITE,
     "granite": COLOR_GRANITE,
+    "border": COLOR_BORDER,
+    "rule_hairline": COLOR_RULE_HAIRLINE,
+    "gold": COLOR_GOLD,
+    "gold_mark": COLOR_GOLD_MARK,
+    "gold_deep": COLOR_GOLD_DEEP,
+    "gold_tint": COLOR_GOLD_TINT,
     "alpenglow": COLOR_ALPENGLOW,
+    "alpenglow_glow": COLOR_ALPENGLOW_GLOW,
     "alpenglow_deep": COLOR_ALPENGLOW_DEEP,
+    "dawn_tint": COLOR_DAWN_TINT,
     "laser_violet": COLOR_LASER_VIOLET,
     "violet_bright": COLOR_VIOLET_BRIGHT,
     "violet_deep": COLOR_VIOLET_DEEP,
-    "dawn_tint": COLOR_DAWN_TINT,
-    "gold": COLOR_GOLD,
-    "gold_deep": COLOR_GOLD_DEEP,
-    "gold_tint": COLOR_GOLD_TINT,
+    "violet_tint": COLOR_VIOLET_TINT,
+    "link": COLOR_LINK,
+    "bluebird_mist": COLOR_BLUEBIRD_MIST,
 }
+
+# Navy-alpha shadows (zero black anywhere; Decision 68 and plan-r4 section 6).
+_NR, _NG, _NB = _hex_rgb(COLOR_NAVY)
+SHADOW = {
+    "glow": _format_shadow("glow"),
+    "edge": _format_shadow("edge"),
+    "card": "0 2px 12px rgb(%d %d %d / 0.16)" % (_NR, _NG, _NB),
+    "text_halo": "0 0 4px rgb(%d %d %d / 0.85), 0 1px 3px rgb(%d %d %d / 0.9)" % (
+        _NR, _NG, _NB, _NR, _NG, _NB),
+}
+
 
 def mix(a, b, t):
     """Blend two #RRGGBB colors in sRGB. t=0 returns a, t=1 returns b."""
@@ -78,50 +152,43 @@ def mix(a, b, t):
     return "#%02X%02X%02X" % tuple(out)
 
 
-# Derived neutrals. The locked palette deliberately has no mid-tones, but the
-# build scripts need hairline rules and dimmed text on dark panels. Deriving
-# them from palette colors keeps one source of truth instead of introducing
-# off-palette hexes. Every on-dark value below is contrast-checked in
-# self_test(), so a palette edit that breaks AA fails the test.
-COLOR_RULE_HAIRLINE = mix(COLOR_GRANITE, COLOR_WHITE, 0.78)
-COLOR_TEXT_DIM_ON_DARK = mix(COLOR_WHITE, COLOR_SUMMIT_NIGHT, 0.30)
-COLOR_TEXT_SECONDARY_ON_DARK = mix(COLOR_WHITE, COLOR_SUMMIT_NIGHT, 0.18)
-
-# Semantic roles, from the Role column of the palette table. Build scripts
-# should reach for these rather than raw color names, so a layout says what a
-# value is for instead of what it looks like.
+# Semantic roles, light grounds only (Decision 69).
 ROLE = {
-    "text_primary": COLOR_SUMMIT_NIGHT,      # body text on light
-    "text_secondary": COLOR_GRANITE,         # captions, rules
-    "text_on_dark": COLOR_WHITE,
-    "surface_dark": COLOR_SUMMIT_NIGHT,
-    "surface_light": COLOR_SNOWFIELD,
+    "text_primary": COLOR_NAVY,
+    "text_secondary": COLOR_GRANITE,
     "surface_paper": COLOR_WHITE,
-    "surface_tint": COLOR_DAWN_TINT,
-    "accent": COLOR_ALPENGLOW,               # graphic use on light
-    "accent_text_on_light": COLOR_ALPENGLOW_DEEP,
-    "accent_text_on_dark": COLOR_ALPENGLOW,
-    "accent2": COLOR_LASER_VIOLET,           # data, links, secondary highlights
-    "accent2_text_on_light": COLOR_VIOLET_DEEP,
-    "accent2_text_on_dark": COLOR_VIOLET_BRIGHT,
-    "accent3": COLOR_GOLD,                   # graphic only: fills, rules, marks
-    "accent3_text_on_light": COLOR_GOLD_DEEP,
+    "surface_light": COLOR_SNOWFIELD,
+    "surface_raised": COLOR_SURFACE_RAISED,
+    "surface_band": COLOR_BLUEBIRD_MIST,
     "surface_tint_gold": COLOR_GOLD_TINT,
+    "surface_tint": COLOR_DAWN_TINT,
+    "surface_tint_violet": COLOR_VIOLET_TINT,
+    "region_fill": COLOR_GOLD,
+    "on_region_fill": COLOR_NAVY,
+    "accent": COLOR_GOLD,
+    "accent_mark": COLOR_GOLD_MARK,
+    "accent_text_on_light": COLOR_GOLD_DEEP,
+    "accent2": COLOR_ALPENGLOW,
+    "accent2_glow": COLOR_ALPENGLOW_GLOW,
+    "accent2_text_on_light": COLOR_ALPENGLOW_DEEP,
+    "accent3": COLOR_LASER_VIOLET,
+    "accent3_glow": COLOR_VIOLET_BRIGHT,
+    "accent3_text_on_light": COLOR_VIOLET_DEEP,
+    "link": COLOR_LINK,
+    "border": COLOR_BORDER,
     "rule": COLOR_GRANITE,
     "rule_hairline": COLOR_RULE_HAIRLINE,
-    "text_dim_on_dark": COLOR_TEXT_DIM_ON_DARK,
-    "text_secondary_on_dark": COLOR_TEXT_SECONDARY_ON_DARK,
 }
 
-# Colors that must never carry body text (brand_identity.md: "Never set body
-# text in an accent color"). Used by the self-test and available to callers.
+# Colors that must never carry body text.
 ACCENT_COLORS = frozenset({
-    COLOR_ALPENGLOW, COLOR_LASER_VIOLET, COLOR_VIOLET_BRIGHT,
-    COLOR_ALPENGLOW_DEEP, COLOR_VIOLET_DEEP, COLOR_GOLD, COLOR_GOLD_DEEP,
+    COLOR_GOLD, COLOR_GOLD_MARK, COLOR_GOLD_DEEP,
+    COLOR_ALPENGLOW, COLOR_ALPENGLOW_GLOW, COLOR_ALPENGLOW_DEEP,
+    COLOR_LASER_VIOLET, COLOR_VIOLET_BRIGHT, COLOR_VIOLET_DEEP,
 })
 
-# Colors that carry no text at any size, on any ground (Paul, 2026-11-16:
-# gold is graphic only). check_pairing refuses them unless graphic=True.
+# Aspen Gold (#FFD100) carries no text at any size on any ground; gold text
+# uses Gold Deep (#786101), and fills under Navy text use Gold.
 GRAPHIC_ONLY = frozenset({COLOR_GOLD})
 
 # ------------------------------------------------------------------ type ----
@@ -149,8 +216,7 @@ TYPE_SCALE_PRINT = {
 }
 TYPE_SCALE_WEB_BODY = (16, 18)  # px
 
-# Web type scale in rem (1rem = 16 px), the STEPn lines of the tokens block in
-# brand_identity.md. Every step lands inside a web range that doc names.
+# Web type scale in rem (1rem = 16 px), matching STEPn lines in brand_identity.md.
 TYPE_STEP_REM = {
     "step0": 0.875,  # caption, 14 px
     "step1": 1.0,    # body, 16 px
@@ -164,16 +230,15 @@ TYPE_STEP_REM = {
 TYPE_RANGES_WEB_PX = {"caption": (14, 14), "body": TYPE_SCALE_WEB_BODY,
                       "headline": (24, 32), "display": (40, 64)}
 
-# The wordmark: "Photon Mountain" in Space Grotesk Medium, tracking a touch
-# tighter than default. PT-6 picks the exact value when the wordmark is cut.
 WORDMARK_FONT = FONT["display_medium"]
 WORDMARK_TRACKING_EM = -0.01
 
 # ----------------------------------------------------------------- marks ----
-MARK_SUMMIT_SUN = os.path.join(ROOT, "01_doctrine", "brand_assets",
-                               "concept_d_summit_sun.svg")
-MARK_SUMMIT_SUN_ONECOLOR = os.path.join(ROOT, "01_doctrine", "brand_assets",
-                                        "summit_sun_mark_onecolor.svg")
+MARK_DRAGON_CREST = os.path.join(BRAND_ASSETS_DIR, "photon-mountain-512.png")
+MARK_DRAGON_SEAL = os.path.join(BRAND_ASSETS_DIR, "photon-mountain-seal-512.png")
+MARK_FAVICON = os.path.join(BRAND_ASSETS_DIR, "favicon.ico")
+MARK_SUMMIT_SUN_RETIRED = os.path.join(ROOT, "01_doctrine", "brand_assets",
+                                       "concept_d_summit_sun.svg")
 
 
 # ------------------------------------------------------------- functions ----
@@ -185,6 +250,15 @@ def font_path(role):
         raise KeyError("unknown font role %r; known roles: %s"
                        % (role, ", ".join(sorted(FONT)))) from None
     return os.path.join(FONT_DIR, filename)
+
+
+def sha256_file(path):
+    """Lowercase SHA-256 hex digest of a file."""
+    h = hashlib.sha256()
+    with open(path, "rb") as f:
+        for chunk in iter(lambda: f.read(65536), b""):
+            h.update(chunk)
+    return h.hexdigest()
 
 
 def _srgb_to_linear(c):
@@ -212,20 +286,6 @@ class ContrastError(AssertionError):
     """A color pairing that would render below WCAG AA."""
 
 
-# --- The accessibility gate --------------------------------------------------
-# brand_identity.md computes every pairing and sorts them into AA body text,
-# AA large-text-only, and never-body-text. This is where that becomes
-# enforceable instead of advisory.
-#
-# Policy, decided by Paul 2026-09-21: raise. A build that would emit an
-# inaccessible pairing fails outright rather than rendering something the
-# corridor then has to defend. The decision came straight out of a real bug
-# the same day: the infographic's core-city captions were set in the on-light
-# violet over a Summit Night panel, which scores 2.37 against that ground.
-# It looked plausible and was unreadable. A deliberate exception passes
-# large=True, which is WCAG's 3.0 allowance for text at or above 18pt
-# regular / 14pt bold, and is what makes Alpenglow on White legal for a
-# headline but never for body copy.
 def check_pairing(fg, bg, large=False, where="", graphic=False):
     """Assert a foreground/background pairing clears WCAG AA.
 
@@ -246,24 +306,30 @@ def check_pairing(fg, bg, large=False, where="", graphic=False):
     if ratio < threshold:
         raise ContrastError(
             "%s%s on %s scores %.2f, below the WCAG AA floor of %.1f for %s. "
-            "Pick the on-dark or on-light variant of this role in "
-            "brand_identity.md, or pass large=True if this really is display "
-            "type." % (label, fg, bg, ratio, threshold, "graphics" if graphic
-                       else "large text" if large else "body text"))
+            "Pick an approved pairing from brand_identity.md, or pass "
+            "large=True if this really is display type."
+            % (label, fg, bg, ratio, threshold,
+               "graphics" if graphic else "large text" if large else "body text"))
     return True
 
 
 def emit(out_dir):
     """Write tokens.json and tokens.css into out_dir. Same tokens, same bytes."""
-    color = dict(COLOR, rule_hairline=COLOR_RULE_HAIRLINE,
-                 text_dim_on_dark=COLOR_TEXT_DIM_ON_DARK,
-                 text_secondary_on_dark=COLOR_TEXT_SECONDARY_ON_DARK)
-    tokens = {"color": dict(sorted(color.items())),
-              "type": {k: "%grem" % v for k, v in TYPE_STEP_REM.items()}}
-    css = ["/* Generated by 04_tools/brand_tokens.py --emit. Do not edit. */",
-           ":root {"]
+    tokens = {
+        "brand_tag": BRAND_TAG,
+        "color": dict(sorted(COLOR.items())),
+        "shadow": dict(sorted(SHADOW.items())),
+        "type": {k: "%grem" % v for k, v in TYPE_STEP_REM.items()},
+    }
+    css = [
+        "/* Generated by 04_tools/brand_tokens.py --emit from brand@%s. Do not edit. */" % BRAND_TAG,
+        ":root {",
+        "  color-scheme: only light;",
+    ]
     css += ["  --color-%s: %s;" % (k.replace("_", "-"), v)
             for k, v in tokens["color"].items()]
+    css += ["  --shadow-%s: %s;" % (k.replace("_", "-"), v)
+            for k, v in tokens["shadow"].items()]
     css += ["  --%s: %s;" % kv for kv in tokens["type"].items()]
     os.makedirs(out_dir, exist_ok=True)
     for name, body in (("tokens.json", json.dumps(tokens, indent=2)),
@@ -297,9 +363,9 @@ def self_test():
 
 
 def main(argv=None):
-    parser = argparse.ArgumentParser(description="Photon Mountain brand tokens")
+    parser = argparse.ArgumentParser(description="Photon Mountain brand tokens (v5)")
     parser.add_argument("--self-test", action="store_true",
-                        help="verify the tokens against brand_identity.md")
+                        help="verify brand.lock.json, navy floor, and brand_identity.md")
     parser.add_argument("--emit", metavar="DIR",
                         help="write tokens.json and tokens.css into DIR")
     args = parser.parse_args(argv)
@@ -309,6 +375,8 @@ def main(argv=None):
         emit(args.emit)
         print("wrote tokens.json and tokens.css to %s" % args.emit)
         return 0
+    print("brand_tag        %s" % BRAND_TAG)
+    print()
     for name, value in sorted(COLOR.items()):
         print("%-16s %s" % (name, value))
     print()

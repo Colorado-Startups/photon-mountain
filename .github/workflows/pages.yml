@@ -20,6 +20,7 @@ on:
       - "03_deliverables/maps/index.html"
       - "03_deliverables/maps/photon_mountain_corridor.geojson"
       - "01_doctrine/brand_assets/fonts/**"
+      - "01_doctrine/brand_assets/brand/**"
       - ".github/workflows/pages.yml"
   schedule:
     - cron: "37 11 * * *"
@@ -101,6 +102,8 @@ jobs:
           set -euo pipefail
           mkdir -p _pages/map/fonts _pages/quality
           cp 03_deliverables/maps/index.html 03_deliverables/maps/photon_mountain_corridor.geojson _pages/map/
+          cp 01_doctrine/brand_assets/brand/photon-mountain-512.png _pages/map/crest.png
+          cp 01_doctrine/brand_assets/brand/favicon.ico _pages/map/favicon.ico
           # Self-hosted brand fonts: only the six faces the map uses, with their licences.
           fonts=01_doctrine/brand_assets/fonts
           cp "$fonts"/Inter-Regular.ttf "$fonts"/Inter-SemiBold.ttf \

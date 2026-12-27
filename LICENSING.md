@@ -2,7 +2,7 @@
 
 Everything is CC0 1.0 (code: CC0 1.0 OR 0BSD), except the rows below.
 
-Code means `04_tools/`, the `.py` scripts in `03_deliverables/infographics/`, `.githooks/`, `.claude/hooks/` and `.github/workflows/`. You pick either license for it. Nothing is reserved: not the name, the wordmark, the Summit Sun mark, the palette or the logo. You owe nobody credit, except OpenStreetMap where its license requires it.
+Code means `04_tools/`, the `.py` scripts in `03_deliverables/infographics/`, `.githooks/`, `.claude/hooks/` and `.github/workflows/`. You pick either license for it. Nothing is reserved: not the name, the wordmark, the dragon crest, the retired Summit Sun mark, the palette or the logo. You owe nobody credit, except OpenStreetMap where its license requires it.
 
 | Exception | License | Why | What its license asks of you |
 |---|---|---|---|
