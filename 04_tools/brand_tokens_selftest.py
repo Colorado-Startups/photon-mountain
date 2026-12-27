@@ -70,7 +70,7 @@ def check_navy_floor(bt, _):
         lum = bt.relative_luminance(hex_val)
         if lum < floor - 1e-6:
             fails.append("ROLE[%s]=%s luminance %.5f below navy floor %.5f" % (role, hex_val, lum, floor))
-    bad_shadow = re.compile(r"#000\b|rgba?\(\s*0[\s,]+0[\s,]+0\b", re.I)
+    bad_shadow = re.compile(r"#000(?:000)?\b|rgba?\(\s*0[\s,]+0[\s,]+0\b", re.I)
     for name, val in sorted(bt.SHADOW.items()):
         if bad_shadow.search(val):
             fails.append("SHADOW[%s] contains black: %s" % (name, val))

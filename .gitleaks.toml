@@ -1,0 +1,18 @@
+# gitleaks config: default rules plus a narrow allowlist for brand.lock.json.
+# Mirrors Colorado-Startups/website/.gitleaks.toml.
+
+[extend]
+useDefault = true
+
+# brand.lock.json maps each brand file to its SHA-256. generic-api-key reads
+# the hash after "dist/tokens.json" as a key because of the word "tokens". Only
+# that rule, only that file, and only a lowercase 64-hex value: any real key
+# still fails, and any value that does not match the vendored file fails
+# 04_tools/brand_tokens.py --self-test.
+[[allowlists]]
+description = "brand.lock.json: sha256 hashes, not keys"
+targetRules = ["generic-api-key"]
+condition = "AND"
+paths = ['''^brand\.lock\.json$''']
+regexTarget = "secret"
+regexes = ['''^[0-9a-f]{64}$''']

@@ -9,7 +9,7 @@ Anyone stewarding the Photon Mountain brand, now or later. It assumes the identi
 
 ### 1. Lead with substance, not the logo
 
-The most repeated finding in the field: places dumb branding down to a logo and a tagline, and those efforts fail. A place brand is a strategic blueprint for how the place presents itself, earns attention, and keeps promises. Logos and slogans cannot carry the complexity of a real place on their own. The public pushes back on branding that is only surface (City Nation Place; CityMonitor; Kavaratzis, "Why place branding is not about logos and slogans"). Photon Mountain application: the corridor facts and the honesty guardrails are the brand; the Summit Sun mark just signs the work.
+The most repeated finding in the field: places dumb branding down to a logo and a tagline, and those efforts fail. A place brand is a strategic blueprint for how the place presents itself, earns attention, and keeps promises. Logos and slogans cannot carry the complexity of a real place on their own. The public pushes back on branding that is only surface (City Nation Place; CityMonitor; Kavaratzis, "Why place branding is not about logos and slogans"). Photon Mountain application: the corridor facts and the honesty guardrails are the brand; the dragon crest just signs the work.
 
 ### 2. Be original; never borrow another place's formula
 
