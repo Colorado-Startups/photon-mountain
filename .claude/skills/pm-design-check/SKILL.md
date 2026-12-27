@@ -1,14 +1,15 @@
 ---
 name: pm-design-check
-description: Run the Photon Mountain design check on a rendered deliverable. Confirms the ground, the on-light and on-dark accent variants, the one-Alpenglow rule, the mark construction, the type stack, and the Colorado AI carryover ban. Use when the user says "design check this", "run pm-design-check on X", "is this on brand", or before any deliverable ships.
+description: Run the Photon Mountain design check on a rendered deliverable. Confirms light-only grounds, the Navy #001970 floor, zero #000 shadows, Aspen Gold lead pairings, the white dragon crest, the type stack, and the Colorado AI carryover ban. Use when the user says "design check this", "run pm-design-check on X", "is this on brand", or before any deliverable ships.
 ---
 
 # pm-design-check
 
 The visual counterpart to `pm-voice-check`. That skill gates prose; this one gates
-what a deliverable looks like. Rules source: `01_doctrine/brand_guidelines.md` and the
-palette and type tables in `01_doctrine/brand_identity.md`. If this skill and those
-files disagree, those files win.
+what a deliverable looks like. Rules source: `01_doctrine/brand_guidelines.md`,
+`01_doctrine/brand_identity.md`, and the pinned `brand.lock.json`
+(`Colorado-Startups/brand@v5.12.0`). If this skill and those files disagree, those
+files win.
 
 This skill owns the part of the design gate that is Photon Mountain's own. It does not
 recompute contrast ratios, and it does not re-derive the tokens. Those have owners
@@ -29,54 +30,56 @@ geometry, which `04_tools/marker_parity.py` owns.
 1. The target file path, or the build script that produces it. Ask if not given.
 2. Nothing else. The rules come from the doctrine, not from the user.
 
-## Pass 1: the ground
+## Pass 1: the ground and navy floor
 
-A deliverable picks one field and paints it explicitly.
+A deliverable uses light grounds only (Brand Decisions 68 and 69).
 
-- **Field.** Summit Night, or White or Snowfield. Nothing in between, and no
-  transparent background that borrows whatever sits behind it.
-- **The variants follow the field.** On-light and on-dark accents are different hex
-  values and are not interchangeable. Violet is the trap: the on-light and on-dark
-  variants look similar and measure far apart. `03_deliverables/infographics/BUILD.md`
-  records the on-light violet scoring 2.37 over the dark corridor panel, well under
-  the floor, and looking plausible until measured.
-- **Every color traces.** Each hex in the file is a palette token, or a neutral mixed
-  from palette colors the way `04_tools/brand_tokens.py` mixes them. An undocumented
-  hex is a finding.
-
-Check the field first, because every later finding depends on which one is in use.
+- **Light grounds only.** White (`#FFFFFF`), Snowfield (`#F2F4F8`), Gold Tint
+  (`#FAF3DD`), or Bluebird Mist (`#EBF5FE`). Zero dark surfaces, zero dark mode, and
+  no `var(--ink)` backgrounds.
+- **Navy floor.** Navy (`#001970`) is the darkest color anywhere. Text, outlines, and
+  keylines never drop below Navy luminance.
+- **Navy-alpha shadows.** Every shadow uses Navy alpha (for example
+  `rgb(0 25 112 / 0.16)`), never `#000` or `rgba(0,0,0,...)`.
+- **Every color traces.** Each hex in the file resolves from `04_tools/brand_tokens.py`
+  (pinned `01_doctrine/brand_assets/brand/tokens.json`). An undocumented hex is a
+  finding.
 
 ## Pass 2: the accent rules
 
-- **Never set body text in an accent color.** This holds at every size on every field.
-- **Alpenglow and Laser Violet carry graphics and large text only.** On Snowfield,
-  Alpenglow measures 2.90, so it carries no text there at any size. Accent text on a
-  light field is Alpenglow Deep or Violet Deep.
-- **Never place Alpenglow text on Dawn Tint.**
-- **One Alpenglow moment per piece.** Alpenglow is the loud thing; everything else
-  stays quiet. Two loud moments is a finding, and so is none.
+- **Never set body text in an accent color.** Body text is Navy (`#001970`); secondary
+  text is Granite (`#384C8F`).
+- **Aspen Gold (`#FFD100`) leads as a fill behind Navy text (10.47:1).** It never
+  carries text on light (1.46:1 on White) or on Navy. Gold text uses Gold Deep
+  (`#786101`); meaningful gold strokes use Gold Mark (`#9E8107`).
+- **Alpenglow and Laser Violet carry forward as Prism accents.** Accent text on light
+  uses Alpenglow Deep (`#9A4901`) or Violet Deep (`#6D47B8`). Violet Bright (`#B296FF`)
+  scores 2.41 on White and never carries text on light.
+- **Links.** Bluebird ink (`#0568A4`), underlined at rest.
 
 ## Pass 3: the mark and the type
 
-- **Summit Sun.** The peak is always in front of the disc, and the disc's top rim stays
-  visible above the apex. No rays, no gradients, no prism, no tilt, and no recolor
-  outside the palette. Clear space is half the disc's diameter. Minimum size is 16 px.
-- **The right lockup for the field.** Alpenglow disc with Snowfield peak on dark
-  surfaces. Alpenglow disc with Summit Night peak on light surfaces.
+- **White Dragon Crest.** The pinned dragon crest (`photon-mountain-512.png`, flat
+  one-color navy seal `photon-mountain-seal-512.png` for small sizes) replaces the
+  retired v1 Summit Sun mark (Decision 72; Summit Sun stays in `brand_assets/` as
+  history only). Place on light grounds only with clear space; no black shadows.
 - **Type stack.** Space Grotesk for display, Inter for body and UI, Space Mono for data
   and figures. No look-alike substitutes.
-- **Captions in Granite. Data in Space Mono.**
+- **Captions in Granite (`#384C8F`). Data in Space Mono.**
 - **The name.** Photon Mountain, two words, both capitalized, never hyphenated and
   never abbreviated.
 - **The tagline.** Never both the master line and the supporting line in the same small
   space.
+- **Footer line.** "Built jointly by Colorado Startups and Colorado Compute."
+  (Decision 76; type only, marks never merged).
 
 ## Pass 4: the carryover ban
 
-Colorado AI's identity is prohibited here. The rule stands; it is not a one-time
-cleanup. Any of the following in a deliverable is a defect to fix:
+Colorado AI's non-Brand-v5 identity stays prohibited here. The flag-gold (`#FFD100`)
+ban is lifted on record because Aspen Gold glow leads Photon Mountain in Brand v5
+(`plan-r4.md` section 13, row 6). Any of the following in a deliverable is a defect:
 
-- Turquoise, pine green, or flag gold.
+- Turquoise or pine green used as Colorado AI's legacy look.
 - IBM Plex, Work Sans, or JetBrains Mono.
 - The Colorado AI motto, the inverted-flag mark, or the three-pillar framing.
 
@@ -95,8 +98,9 @@ The voice doctrine does not stop at prose. It governs what a picture asserts.
 
 ## Handoffs
 
-- **Token drift**: `python3 04_tools/brand_tokens.py --self-test`. Run it first; if the
-  tokens no longer match the identity doc, every later finding is unreliable.
+- **Token drift and lockfile SHA-256**: `python3 04_tools/brand_tokens.py --self-test`.
+  Run it first; if the tokens no longer match `brand.lock.json` or `brand_identity.md`,
+  every later finding is unreliable.
 - **Contrast math and WCAG**: the `design:accessibility-review` skill, when the session
   has it. When it does not, compute the ratios directly and say that you did.
 - **Prose**: `pm-voice-check`.

@@ -3,35 +3,40 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&family=Space+Mono:wght@400;700&display=swap">
 <style>
-  /* Locked Photon Mountain palette, on-light variants.
-     Canonical: 01_doctrine/brand_identity.md. Single light theme on purpose:
-     the corridor's subject is light, so the field is light. */
+  /* Locked Brand v5 Prism palette, light-only (brand.lock.json).
+     Canonical: 01_doctrine/brand_identity.md. */
   :root {
-    --summit-night: #131A33;
-    --snowfield: #F6F7FB;
+    color-scheme: only light;
+    --navy: #001970;
+    --snowfield: #F2F4F8;
     --paper: #FFFFFF;
-    --granite: #545B6B;
-    --alpenglow: #FF5A36;
-    --alpenglow-deep: #C43C1C;
-    --laser-violet: #7B5CFF;
-    --violet-bright: #8F75FF;
-    --violet-deep: #5636D6;
-    --dawn-tint: #FFE9E2;
-    --hairline: #D9DBDE;
-    --rule-soft: #EAEBED;
+    --granite: #384C8F;
+    --border: #6675A9;
+    --gold: #FFD100;
+    --gold-mark: #9E8107;
+    --gold-deep: #786101;
+    --gold-tint: #FAF3DD;
+    --alpenglow: #D26600;
+    --alpenglow-deep: #9A4901;
+    --laser-violet: #926FE3;
+    --violet-deep: #6D47B8;
+    --link: #0568A4;
+    --dawn-tint: #FEF0E9;
+    --hairline: #D6DAE8;
+    --rule-soft: #E6E8F1;
     --display: "Space Grotesk", "Helvetica Neue", Arial, sans-serif;
     --body: "Inter", "Helvetica Neue", Arial, sans-serif;
     --mono: "Space Mono", ui-monospace, Menlo, monospace;
   }
   * { box-sizing: border-box; }
   body {
-    margin: 0; background: var(--snowfield); color: var(--summit-night);
+    margin: 0; background: var(--snowfield); color: var(--navy);
     font-family: var(--body); font-size: 16px; line-height: 1.5;
     -webkit-font-smoothing: antialiased;
   }
   .page { width: 100%; max-width: 1140px; margin: 0 auto; padding-inline: 20px; }
-  a { color: var(--violet-deep); }
-  a:focus-visible, .site:focus-visible { outline: 2px solid var(--alpenglow-deep); outline-offset: 3px; }
+  a { color: var(--link); }
+  a:focus-visible, .site:focus-visible { outline: 2px solid var(--navy); outline-offset: 3px; }
   h2 { margin: 0; font-family: var(--display); font-weight: 700; }
 
   .band { padding-block: 40px; border-top: 1px solid var(--hairline); }
@@ -50,7 +55,7 @@
   }
   .hero-in { position: relative; }
   .lockup { display: flex; align-items: center; gap: 16px; margin-bottom: 20px; }
-  .lockup svg { width: 50px; height: 40px; flex: none; }
+  .lockup .crest { width: 48px; height: 48px; border-radius: 10px; flex: none; display: block; }
   .lockup .nm {
     font-family: var(--display); font-weight: 500; font-size: clamp(26px, 5vw, 38px);
     letter-spacing: -0.02em; line-height: 1;
@@ -58,9 +63,9 @@
   .tag {
     font-family: var(--display); font-weight: 700; margin: 0;
     font-size: clamp(46px, 11vw, 112px); line-height: 0.95; letter-spacing: -0.04em;
-    color: var(--alpenglow-deep);
+    color: var(--gold-deep);
   }
-  .tag span { color: var(--summit-night); }
+  .tag span { color: var(--navy); }
   .place {
     font-family: var(--mono); font-size: 12px; letter-spacing: 0.16em;
     text-transform: uppercase; color: var(--granite); margin: 16px 0 0;
@@ -72,7 +77,7 @@
   .fig { background: var(--paper); padding: 20px 18px 16px; }
   .fig .v {
     font-family: var(--display); font-weight: 700; font-size: clamp(32px, 5vw, 46px);
-    line-height: 1; letter-spacing: -0.03em; color: var(--alpenglow-deep);
+    line-height: 1; letter-spacing: -0.03em; color: var(--gold-deep);
     font-variant-numeric: tabular-nums;
   }
   .fig .l { font-size: 14px; margin-top: 8px; }
@@ -83,16 +88,16 @@
   .map-grid { display: grid; grid-template-columns: minmax(0,1fr) 300px; gap: 28px; align-items: start; }
   .map-box { margin: 0; padding: 14px 14px 0; border: 1px solid var(--hairline); background: var(--paper); }
   .corridor { display: block; width: 100%; height: clamp(440px, 72vh, 860px); }
-  .corridor .city { font-family: var(--mono); font-size: 22px; letter-spacing: 0.18em; fill: #545B6B; }
-  .corridor .scale { font-family: var(--mono); font-size: 15px; letter-spacing: 0.12em; fill: #545B6B; }
+  .corridor .city { font-family: var(--mono); font-size: 22px; letter-spacing: 0.18em; fill: #384C8F; }
+  .corridor .scale { font-family: var(--mono); font-size: 15px; letter-spacing: 0.12em; fill: #384C8F; }
   .corridor .site { cursor: pointer; }
-  .corridor .site:hover, .corridor .site.on { stroke: #131A33; stroke-width: 3; }
+  .corridor .site:hover, .corridor .site.on { stroke: #001970; stroke-width: 3; }
   .cap {
     font-family: var(--mono); font-size: 11.5px; color: var(--granite);
     border-top: 1px solid var(--rule-soft); margin-top: 10px; padding: 10px 2px 12px;
     min-height: 3.4em;
   }
-  .cap b { display: block; font-family: var(--body); font-size: 14px; color: var(--summit-night); }
+  .cap b { display: block; font-family: var(--body); font-size: 14px; color: var(--navy); }
 
   .units { list-style: none; margin: 0 0 18px; padding: 0; display: flex; flex-direction: column; gap: 12px; }
   .units li { display: grid; grid-template-columns: 1fr auto; gap: 4px 10px; }
@@ -102,21 +107,21 @@
   .u { width: 9px; height: 9px; border-radius: 50%; display: block; }
   .go {
     display: inline-block; font-family: var(--mono); font-size: 11.5px; letter-spacing: 0.1em;
-    text-transform: uppercase; color: var(--alpenglow-deep); border: 1px solid var(--alpenglow-deep);
+    text-transform: uppercase; color: var(--navy); background: var(--gold); border: 1px solid var(--gold-mark);
     padding: 10px 14px; text-decoration: none;
   }
-  .go:hover { background: var(--alpenglow-deep); color: var(--paper); }
+  .go:hover { background: var(--gold-tint); color: var(--navy); }
 
   /* comparison + timeline */
   .compare, .timeline { display: block; width: 100%; height: auto; max-width: 100%; }
-  .compare .panel-title { font-family: var(--mono); font-size: 14px; letter-spacing: 0.14em; fill: #545B6B; }
+  .compare .panel-title { font-family: var(--mono); font-size: 14px; letter-spacing: 0.14em; fill: #384C8F; }
   .compare .panel-dia { font-family: var(--display); font-weight: 700; font-size: 30px; letter-spacing: -0.02em; }
-  .compare .panel-sub { font-family: var(--mono); font-size: 10px; letter-spacing: 0.16em; fill: #545B6B; }
-  .compare .pin { font-family: var(--mono); font-size: 12px; fill: #545B6B; }
-  .compare .scale { font-family: var(--mono); font-size: 11px; letter-spacing: 0.1em; fill: #545B6B; }
-  .timeline .yr { font-family: var(--mono); font-size: 14px; letter-spacing: 0.08em; fill: #545B6B; }
+  .compare .panel-sub { font-family: var(--mono); font-size: 10px; letter-spacing: 0.16em; fill: #384C8F; }
+  .compare .pin { font-family: var(--mono); font-size: 12px; fill: #384C8F; }
+  .compare .scale { font-family: var(--mono); font-size: 11px; letter-spacing: 0.1em; fill: #384C8F; }
+  .timeline .yr { font-family: var(--mono); font-size: 14px; letter-spacing: 0.08em; fill: #384C8F; }
   .timeline .ms { font-family: var(--body); font-weight: 600; font-size: 14px; }
-  .timeline .ms-sub { font-family: var(--mono); font-size: 11px; fill: #545B6B; }
+  .timeline .ms-sub { font-family: var(--mono); font-size: 11px; fill: #384C8F; }
   .scroller { overflow-x: auto; }
   .scroller > svg { min-width: 660px; }
 
@@ -133,9 +138,9 @@
 
   /* footer */
   .foot { padding-block: 34px 56px; border-top: 1px solid var(--hairline); }
-  .foot .guard { margin: 0; max-width: 60ch; font-size: 15px; color: var(--summit-night); }
+  .foot .guard { margin: 0; max-width: 60ch; font-size: 15px; color: var(--navy); }
   .foot .src { font-family: var(--mono); font-size: 11px; line-height: 1.7; color: var(--granite); margin: 18px 0 0; }
-  .foot .src b { color: var(--summit-night); font-weight: 400; }
+  .foot .src b { color: var(--navy); font-weight: 400; }
 
   @media (max-width: 760px) {
     .map-grid { grid-template-columns: 1fr; }
@@ -148,13 +153,10 @@
 <div class="page">
 
   <header class="hero">
-    <svg class="ridge" viewBox="0 0 1200 220" aria-hidden="true" preserveAspectRatio="none"><defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#FFE9E2" stop-opacity="0"/><stop offset="100%" stop-color="#FFE9E2" stop-opacity="1"/></linearGradient></defs><circle cx="905" cy="152" r="92" fill="#FF5A36" fill-opacity="0.16"/><path d="M0 210 L120 138 L188 168 L286 96 L372 150 L452 112 L548 172 L640 120 L724 164 L812 108 L900 158 L986 122 L1070 170 L1140 140 L1200 178 L1200 220 L0 220 Z" fill="url(#sky)"/><path d="M0 210 L120 138 L188 168 L286 96 L372 150 L452 112 L548 172 L640 120 L724 164 L812 108 L900 158 L986 122 L1070 170 L1140 140 L1200 178" fill="none" stroke="#5636D6" stroke-opacity="0.45" stroke-width="1.6"/></svg>
+    <svg class="ridge" viewBox="0 0 1200 220" aria-hidden="true" preserveAspectRatio="none"><defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#FAF3DD" stop-opacity="0"/><stop offset="100%" stop-color="#FAF3DD" stop-opacity="1"/></linearGradient></defs><circle cx="905" cy="152" r="92" fill="#FFD100" fill-opacity="0.28"/><path d="M0 210 L120 138 L188 168 L286 96 L372 150 L452 112 L548 172 L640 120 L724 164 L812 108 L900 158 L986 122 L1070 170 L1140 140 L1200 178 L1200 220 L0 220 Z" fill="url(#sky)"/><path d="M0 210 L120 138 L188 168 L286 96 L372 150 L452 112 L548 172 L640 120 L724 164 L812 108 L900 158 L986 122 L1070 170 L1140 140 L1200 178" fill="none" stroke="#9E8107" stroke-opacity="0.65" stroke-width="1.6"/></svg>
     <div class="hero-in">
       <div class="lockup">
-        <svg viewBox="0 0 200 160" role="img" aria-label="Photon Mountain Summit Sun mark">
-          <circle cx="100" cy="100" r="40" fill="#FF5A36"></circle>
-          <polygon points="100,90 150.8,150 49.2,150" fill="#131A33"></polygon>
-        </svg>
+        <img class="crest" src="../../01_doctrine/brand_assets/brand/photon-mountain-512.png" alt="Photon Mountain dragon crest" width="48" height="48">
         <div class="nm">Photon Mountain</div>
       </div>
       <p class="tag">Build<br><span>with</span> light.</p>
@@ -177,14 +179,14 @@
     <div class="map-grid">
       <figure class="map-box">
       <svg class="corridor" viewBox="0 0 1000 1366" role="img" aria-label="Map of the Photon Mountain corridor from Boulder to Denver with 53 mapped sites in seven categories">
-      <defs><radialGradient id="dawn" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#FF5A36" stop-opacity="0.13"/><stop offset="100%" stop-color="#FF5A36" stop-opacity="0"/></radialGradient></defs>
+      <defs><radialGradient id="dawn" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#FFD100" stop-opacity="0.18"/><stop offset="100%" stop-color="#FFD100" stop-opacity="0"/></radialGradient></defs>
       <ellipse cx="357" cy="831" rx="765" ry="785" fill="url(#dawn)"/>
-      <path d="M180.8,1206.9 L183.1,1213.4 L188.8,1219.0 L201.9,1222.1 L206.1,1224.7 L253.3,1293.9 L258.4,1297.8 L269.1,1301.2 L280.1,1313.1 L288.9,1316.3 L315.3,1315.6 L332.9,1307.3 L390.1,1288.5 L413.7,1268.3 L461.1,1260.7 L798.4,1259.3 L885.1,1261.0 L888.0,1259.1 L892.2,1261.0 L890.9,1174.1 L948.7,1116.0 L950.0,1112.8 L925.1,1114.4 L889.7,1112.7 L848.0,1099.3 L835.9,1100.6 L800.0,1099.0 L784.2,1096.6 L761.5,1100.1 L731.6,1099.4 L716.4,1093.7 L700.6,1099.9 L665.0,1099.5 L636.1,1088.5 L628.3,1089.1 L594.4,1098.9 L562.8,1098.8 L547.1,1096.8 L502.6,1097.5 L490.3,1100.5 L462.2,1112.7 L462.3,990.6 L384.2,991.6 L382.7,626.2 L371.1,629.9 L377.0,618.7 L387.1,606.5 L388.5,601.4 L382.3,572.9 L382.4,533.3 L383.9,527.3 L390.5,518.0 L391.6,512.7 L383.4,467.9 L382.6,450.4 L256.4,386.0 L181.0,340.5 L118.3,292.8 L116.7,287.2 L117.9,195.4 L116.2,110.0 L108.2,96.8 L51.6,50.0 L50.0,54.6 L50.3,202.9 L61.1,245.0 L71.4,266.1 L97.8,284.1 L123.0,330.5 L139.2,343.3 L176.6,396.3 L179.1,403.0 L176.4,420.4 L177.3,430.2 L181.6,439.4 L192.2,450.6 L195.1,456.7 L194.6,462.2 L189.8,474.1 L180.3,491.3 L183.0,509.6 L179.8,533.3 L186.4,568.1 L169.4,625.5 L167.3,637.3 L167.4,783.2 L170.7,794.8 L192.0,828.8 L192.6,833.6 L184.9,881.2 L197.9,900.4 L202.4,911.6 L206.5,932.0 L218.3,944.1 L222.0,950.3 L222.8,990.4 L218.2,1006.8 L213.1,1037.9 L198.0,1066.7 L194.1,1115.5 L180.7,1141.7 L181.1,1150.7 L189.5,1178.2 L180.8,1206.9 Z" fill="rgba(86,54,214,0.05)" stroke="#5636D6" stroke-width="2.2" stroke-linejoin="round"/>
+      <path d="M180.8,1206.9 L183.1,1213.4 L188.8,1219.0 L201.9,1222.1 L206.1,1224.7 L253.3,1293.9 L258.4,1297.8 L269.1,1301.2 L280.1,1313.1 L288.9,1316.3 L315.3,1315.6 L332.9,1307.3 L390.1,1288.5 L413.7,1268.3 L461.1,1260.7 L798.4,1259.3 L885.1,1261.0 L888.0,1259.1 L892.2,1261.0 L890.9,1174.1 L948.7,1116.0 L950.0,1112.8 L925.1,1114.4 L889.7,1112.7 L848.0,1099.3 L835.9,1100.6 L800.0,1099.0 L784.2,1096.6 L761.5,1100.1 L731.6,1099.4 L716.4,1093.7 L700.6,1099.9 L665.0,1099.5 L636.1,1088.5 L628.3,1089.1 L594.4,1098.9 L562.8,1098.8 L547.1,1096.8 L502.6,1097.5 L490.3,1100.5 L462.2,1112.7 L462.3,990.6 L384.2,991.6 L382.7,626.2 L371.1,629.9 L377.0,618.7 L387.1,606.5 L388.5,601.4 L382.3,572.9 L382.4,533.3 L383.9,527.3 L390.5,518.0 L391.6,512.7 L383.4,467.9 L382.6,450.4 L256.4,386.0 L181.0,340.5 L118.3,292.8 L116.7,287.2 L117.9,195.4 L116.2,110.0 L108.2,96.8 L51.6,50.0 L50.0,54.6 L50.3,202.9 L61.1,245.0 L71.4,266.1 L97.8,284.1 L123.0,330.5 L139.2,343.3 L176.6,396.3 L179.1,403.0 L176.4,420.4 L177.3,430.2 L181.6,439.4 L192.2,450.6 L195.1,456.7 L194.6,462.2 L189.8,474.1 L180.3,491.3 L183.0,509.6 L179.8,533.3 L186.4,568.1 L169.4,625.5 L167.3,637.3 L167.4,783.2 L170.7,794.8 L192.0,828.8 L192.6,833.6 L184.9,881.2 L197.9,900.4 L202.4,911.6 L206.5,932.0 L218.3,944.1 L222.0,950.3 L222.8,990.4 L218.2,1006.8 L213.1,1037.9 L198.0,1066.7 L194.1,1115.5 L180.7,1141.7 L181.1,1150.7 L189.5,1178.2 L180.8,1206.9 Z" fill="rgba(255,209,0,0.14)" stroke="#001970" stroke-width="2.2" stroke-linejoin="round"/>
       <text class="city" x="83" y="211" text-anchor="middle">BOULDER</text>
       <text class="city" x="208" y="1207" text-anchor="end">GOLDEN</text>
       <text class="city" x="622" y="1032" text-anchor="start">ARVADA</text>
       <text class="city" x="872" y="1300" text-anchor="middle">DENVER</text>
-      <g fill="#545B6B" stroke="#FFFFFF" stroke-width="1.2">
+      <g fill="#384C8F" stroke="#FFFFFF" stroke-width="1.2">
       <circle class="site" cx="67.2" cy="227.2" r="4.6" tabindex="0" role="button" data-name="Downtown Boulder Station" data-cat="Transit Station"><title>Downtown Boulder Station</title></circle>
       <circle class="site" cx="137.6" cy="202.4" r="4.6" tabindex="0" role="button" data-name="Boulder Junction at Depot Square" data-cat="Transit Station"><title>Boulder Junction at Depot Square</title></circle>
       <circle class="site" cx="855.8" cy="1213.5" r="4.6" tabindex="0" role="button" data-name="Denver Union Station" data-cat="Transit Station"><title>Denver Union Station</title></circle>
@@ -192,20 +194,20 @@
       <circle class="site" cx="281.5" cy="1311.6" r="4.6" tabindex="0" role="button" data-name="JeffCo Gov't Center-Golden Station" data-cat="Transit Station"><title>JeffCo Gov't Center-Golden Station</title></circle>
       <circle class="site" cx="630.5" cy="1041.8" r="4.6" tabindex="0" role="button" data-name="Olde Town Arvada Station" data-cat="Transit Station"><title>Olde Town Arvada Station</title></circle>
       </g>
-      <g fill="#131A33" stroke="#FFFFFF" stroke-width="1.2">
-      <circle class="site" cx="902.3" cy="1266.8" r="5.0" tabindex="0" role="button" data-name="Colorado State Capitol" data-cat="Government Hall"><title>Colorado State Capitol</title></circle>
+      <g fill="#FAF3DD" stroke="#001970" stroke-width="1.4">
+      <circle class="site" cx="902.3" cy="1266.9" r="5.0" tabindex="0" role="button" data-name="Colorado State Capitol" data-cat="Government Hall"><title>Colorado State Capitol</title></circle>
       <circle class="site" cx="879.6" cy="1263.6" r="5.0" tabindex="0" role="button" data-name="Denver City &amp; County Building" data-cat="Government Hall"><title>Denver City &amp; County Building</title></circle>
       <circle class="site" cx="57.3" cy="236.2" r="5.0" tabindex="0" role="button" data-name="Boulder Municipal Building" data-cat="Government Hall"><title>Boulder Municipal Building</title></circle>
-      <circle class="site" cx="225.8" cy="1200.2" r="5.0" tabindex="0" role="button" data-name="Golden City Hall" data-cat="Government Hall"><title>Golden City Hall</title></circle>
+      <circle class="site" cx="225.9" cy="1200.2" r="5.0" tabindex="0" role="button" data-name="Golden City Hall" data-cat="Government Hall"><title>Golden City Hall</title></circle>
       <circle class="site" cx="606.1" cy="1027.5" r="5.0" tabindex="0" role="button" data-name="Arvada City Hall" data-cat="Government Hall"><title>Arvada City Hall</title></circle>
       </g>
-      <g fill="#8F75FF" stroke="#131A33" stroke-width="1.3">
+      <g fill="#926FE3" stroke="#001970" stroke-width="1.3">
       <circle class="site" cx="76.7" cy="257.6" r="6.0" tabindex="0" role="button" data-name="CU Boulder (Old Main)" data-cat="University Campus"><title>CU Boulder (Old Main)</title></circle>
       <circle class="site" cx="851.0" cy="1231.1" r="6.0" tabindex="0" role="button" data-name="CU Denver (CU Denver Building)" data-cat="University Campus"><title>CU Denver (CU Denver Building)</title></circle>
       <circle class="site" cx="208.5" cy="1224.1" r="6.0" tabindex="0" role="button" data-name="Colorado School of Mines (Guggenheim Hall)" data-cat="University Campus"><title>Colorado School of Mines (Guggenheim Hall)</title></circle>
       <circle class="site" cx="836.2" cy="1235.8" r="6.0" tabindex="0" role="button" data-name="MSU Denver (Jordan Student Success Building)" data-cat="University Campus"><title>MSU Denver (Jordan Student Success Building)</title></circle>
       </g>
-      <g fill="#5636D6" stroke="#FFFFFF" stroke-width="1.3">
+      <g fill="#0568A4" stroke="#FFFFFF" stroke-width="1.3">
       <circle class="site" cx="168.3" cy="212.1" r="6.0" tabindex="0" role="button" data-name="Venture Partners at CU Boulder" data-cat="Innovation Campus"><title>Venture Partners at CU Boulder</title></circle>
       <circle class="site" cx="376.1" cy="1282.2" r="6.0" tabindex="0" role="button" data-name="South Table Mountain Energy Park (STEP)" data-cat="Innovation Campus"><title>South Table Mountain Energy Park (STEP)</title></circle>
       <circle class="site" cx="223.8" cy="218.2" r="6.0" tabindex="0" role="button" data-name="Colorado Quantum Incubator (COQI)" data-cat="Innovation Campus"><title>Colorado Quantum Incubator (COQI)</title></circle>
@@ -213,7 +215,7 @@
       <circle class="site" cx="360.1" cy="1280.5" r="6.0" tabindex="0" role="button" data-name="Glo Park (Global Energy Park)" data-cat="Innovation Campus"><title>Glo Park (Global Energy Park)</title></circle>
       <circle class="site" cx="240.3" cy="1218.0" r="6.0" tabindex="0" role="button" data-name="Beck Venture Center (Mines)" data-cat="Innovation Campus"><title>Beck Venture Center (Mines)</title></circle>
       </g>
-      <g fill="#7B5CFF" stroke="#FFFFFF" stroke-width="1.3">
+      <g fill="#6D47B8" stroke="#FFFFFF" stroke-width="1.3">
       <circle class="site" cx="87.8" cy="272.9" r="6.5" tabindex="0" role="button" data-name="JILA" data-cat="University Lab"><title>JILA</title></circle>
       <circle class="site" cx="93.9" cy="257.2" r="6.5" tabindex="0" role="button" data-name="Duane Physics and Astrophysics" data-cat="University Lab"><title>Duane Physics and Astrophysics</title></circle>
       <circle class="site" cx="108.7" cy="265.1" r="6.5" tabindex="0" role="button" data-name="Discovery Learning Center (NCF)" data-cat="University Lab"><title>Discovery Learning Center (NCF)</title></circle>
@@ -221,11 +223,11 @@
       <circle class="site" cx="142.6" cy="264.1" r="6.5" tabindex="0" role="button" data-name="LASP Space Technology Research Center" data-cat="University Lab"><title>LASP Space Technology Research Center</title></circle>
       <circle class="site" cx="157.8" cy="270.7" r="6.5" tabindex="0" role="button" data-name="IRISS / Smead Aerospace labs" data-cat="University Lab"><title>IRISS / Smead Aerospace labs</title></circle>
       <circle class="site" cx="224.9" cy="1237.2" r="6.5" tabindex="0" role="button" data-name="Mines Quantum Engineering labs (CoorsTek Center)" data-cat="University Lab"><title>Mines Quantum Engineering labs (CoorsTek Center)</title></circle>
-      <circle class="site" cx="212.9" cy="1208.3" r="6.5" tabindex="0" role="button" data-name="Colorado Fuel Cell Center" data-cat="University Lab"><title>Colorado Fuel Cell Center</title></circle>
+      <circle class="site" cx="212.9" cy="1208.4" r="6.5" tabindex="0" role="button" data-name="Colorado Fuel Cell Center" data-cat="University Lab"><title>Colorado Fuel Cell Center</title></circle>
       <circle class="site" cx="825.2" cy="1247.8" r="6.5" tabindex="0" role="button" data-name="MSU Denver Advanced Manufacturing labs (AES Building)" data-cat="University Lab"><title>MSU Denver Advanced Manufacturing labs (AES Building)</title></circle>
       <circle class="site" cx="165.3" cy="243.9" r="6.5" tabindex="0" role="button" data-name="SEEC (Sustainability, Energy &amp; Environment Community)" data-cat="University Lab"><title>SEEC (Sustainability, Energy &amp; Environment Community)</title></circle>
       </g>
-      <g fill="#C43C1C" stroke="#FFFFFF" stroke-width="1.3">
+      <g fill="#9A4901" stroke="#FFFFFF" stroke-width="1.3">
       <circle class="site" cx="97.5" cy="336.1" r="6.5" tabindex="0" role="button" data-name="NIST Boulder" data-cat="National Lab"><title>NIST Boulder</title></circle>
       <circle class="site" cx="99.4" cy="301.5" r="6.5" tabindex="0" role="button" data-name="NIST Precision Measurement Laboratory (BMF)" data-cat="National Lab"><title>NIST Precision Measurement Laboratory (BMF)</title></circle>
       <circle class="site" cx="112.3" cy="314.8" r="6.5" tabindex="0" role="button" data-name="NIST Building 1 (Radio Building)" data-cat="National Lab"><title>NIST Building 1 (Radio Building)</title></circle>
@@ -247,24 +249,24 @@
       <circle class="site" cx="71.2" cy="374.8" r="6.5" tabindex="0" role="button" data-name="NCAR Mesa Laboratory" data-cat="National Lab"><title>NCAR Mesa Laboratory</title></circle>
       <circle class="site" cx="224.2" cy="1220.4" r="6.5" tabindex="0" role="button" data-name="USGS Geologic Hazards / NEIC" data-cat="National Lab"><title>USGS Geologic Hazards / NEIC</title></circle>
       </g>
-      <g fill="#FF5A36" stroke="#131A33" stroke-width="2.6">
+      <g fill="#FFD100" stroke="#001970" stroke-width="2.6">
       <circle class="site" cx="263.5" cy="818.4" r="10.0" tabindex="0" role="button" data-name="Quantum Commons PIC Fab (Elevate Quantum)" data-cat="Fabrication Facility"><title>Quantum Commons PIC Fab (Elevate Quantum)</title></circle>
       <circle class="site" cx="176.5" cy="261.3" r="10.0" tabindex="0" role="button" data-name="SEEL: COSINC Nanofab + NQN" data-cat="Fabrication Facility"><title>SEEL: COSINC Nanofab + NQN</title></circle>
       </g>
-      <g stroke="#545B6B" stroke-width="2" fill="none"><path d="M681,1340 L950,1340"/><path d="M681,1334 L681,1346"/><path d="M950,1334 L950,1346"/></g>
+      <g stroke="#384C8F" stroke-width="2" fill="none"><path d="M681,1340 L950,1340"/><path d="M681,1334 L681,1346"/><path d="M950,1334 L950,1346"/></g>
       <text class="scale" x="815" y="1328" text-anchor="middle">5 MILES</text>
       </svg>
       <figcaption class="cap" id="cap" aria-live="polite">Select a dot to name it.</figcaption>
       </figure>
       <div>
         <ul class="units">
-        <li><span class="u-name">Fabrication Facility</span><span class="u-dots"><span class="u" style="background:#FF5A36;box-shadow:0 0 0 1px #131A33"></span><span class="u" style="background:#FF5A36;box-shadow:0 0 0 1px #131A33"></span></span><span class="u-n">2</span></li>
-        <li><span class="u-name">National Lab</span><span class="u-dots"><span class="u" style="background:#C43C1C;box-shadow:0 0 0 1px #C43C1C"></span><span class="u" style="background:#C43C1C;box-shadow:0 0 0 1px #C43C1C"></span><span class="u" style="background:#C43C1C;box-shadow:0 0 0 1px #C43C1C"></span><span class="u" style="background:#C43C1C;box-shadow:0 0 0 1px #C43C1C"></span><span class="u" style="background:#C43C1C;box-shadow:0 0 0 1px #C43C1C"></span><span class="u" style="background:#C43C1C;box-shadow:0 0 0 1px #C43C1C"></span><span class="u" style="background:#C43C1C;box-shadow:0 0 0 1px #C43C1C"></span><span class="u" style="background:#C43C1C;box-shadow:0 0 0 1px #C43C1C"></span><span class="u" style="background:#C43C1C;box-shadow:0 0 0 1px #C43C1C"></span><span class="u" style="background:#C43C1C;box-shadow:0 0 0 1px #C43C1C"></span><span class="u" style="background:#C43C1C;box-shadow:0 0 0 1px #C43C1C"></span><span class="u" style="background:#C43C1C;box-shadow:0 0 0 1px #C43C1C"></span><span class="u" style="background:#C43C1C;box-shadow:0 0 0 1px #C43C1C"></span><span class="u" style="background:#C43C1C;box-shadow:0 0 0 1px #C43C1C"></span><span class="u" style="background:#C43C1C;box-shadow:0 0 0 1px #C43C1C"></span><span class="u" style="background:#C43C1C;box-shadow:0 0 0 1px #C43C1C"></span><span class="u" style="background:#C43C1C;box-shadow:0 0 0 1px #C43C1C"></span><span class="u" style="background:#C43C1C;box-shadow:0 0 0 1px #C43C1C"></span><span class="u" style="background:#C43C1C;box-shadow:0 0 0 1px #C43C1C"></span><span class="u" style="background:#C43C1C;box-shadow:0 0 0 1px #C43C1C"></span></span><span class="u-n">20</span></li>
-        <li><span class="u-name">University Lab</span><span class="u-dots"><span class="u" style="background:#7B5CFF;box-shadow:0 0 0 1px #7B5CFF"></span><span class="u" style="background:#7B5CFF;box-shadow:0 0 0 1px #7B5CFF"></span><span class="u" style="background:#7B5CFF;box-shadow:0 0 0 1px #7B5CFF"></span><span class="u" style="background:#7B5CFF;box-shadow:0 0 0 1px #7B5CFF"></span><span class="u" style="background:#7B5CFF;box-shadow:0 0 0 1px #7B5CFF"></span><span class="u" style="background:#7B5CFF;box-shadow:0 0 0 1px #7B5CFF"></span><span class="u" style="background:#7B5CFF;box-shadow:0 0 0 1px #7B5CFF"></span><span class="u" style="background:#7B5CFF;box-shadow:0 0 0 1px #7B5CFF"></span><span class="u" style="background:#7B5CFF;box-shadow:0 0 0 1px #7B5CFF"></span><span class="u" style="background:#7B5CFF;box-shadow:0 0 0 1px #7B5CFF"></span></span><span class="u-n">10</span></li>
-        <li><span class="u-name">Innovation Campus</span><span class="u-dots"><span class="u" style="background:#5636D6;box-shadow:0 0 0 1px #5636D6"></span><span class="u" style="background:#5636D6;box-shadow:0 0 0 1px #5636D6"></span><span class="u" style="background:#5636D6;box-shadow:0 0 0 1px #5636D6"></span><span class="u" style="background:#5636D6;box-shadow:0 0 0 1px #5636D6"></span><span class="u" style="background:#5636D6;box-shadow:0 0 0 1px #5636D6"></span><span class="u" style="background:#5636D6;box-shadow:0 0 0 1px #5636D6"></span></span><span class="u-n">6</span></li>
-        <li><span class="u-name">University Campus</span><span class="u-dots"><span class="u" style="background:#8F75FF;box-shadow:0 0 0 1px #131A33"></span><span class="u" style="background:#8F75FF;box-shadow:0 0 0 1px #131A33"></span><span class="u" style="background:#8F75FF;box-shadow:0 0 0 1px #131A33"></span><span class="u" style="background:#8F75FF;box-shadow:0 0 0 1px #131A33"></span></span><span class="u-n">4</span></li>
-        <li><span class="u-name">Transit Station</span><span class="u-dots"><span class="u" style="background:#545B6B;box-shadow:0 0 0 1px #545B6B"></span><span class="u" style="background:#545B6B;box-shadow:0 0 0 1px #545B6B"></span><span class="u" style="background:#545B6B;box-shadow:0 0 0 1px #545B6B"></span><span class="u" style="background:#545B6B;box-shadow:0 0 0 1px #545B6B"></span><span class="u" style="background:#545B6B;box-shadow:0 0 0 1px #545B6B"></span><span class="u" style="background:#545B6B;box-shadow:0 0 0 1px #545B6B"></span></span><span class="u-n">6</span></li>
-        <li><span class="u-name">Government Hall</span><span class="u-dots"><span class="u" style="background:#131A33;box-shadow:0 0 0 1px #131A33"></span><span class="u" style="background:#131A33;box-shadow:0 0 0 1px #131A33"></span><span class="u" style="background:#131A33;box-shadow:0 0 0 1px #131A33"></span><span class="u" style="background:#131A33;box-shadow:0 0 0 1px #131A33"></span><span class="u" style="background:#131A33;box-shadow:0 0 0 1px #131A33"></span></span><span class="u-n">5</span></li>
+        <li><span class="u-name">Fabrication Facility</span><span class="u-dots"><span class="u" style="background:#FFD100;box-shadow:0 0 0 1px #001970"></span><span class="u" style="background:#FFD100;box-shadow:0 0 0 1px #001970"></span></span><span class="u-n">2</span></li>
+        <li><span class="u-name">National Lab</span><span class="u-dots"><span class="u" style="background:#9A4901;box-shadow:0 0 0 1px #9A4901"></span><span class="u" style="background:#9A4901;box-shadow:0 0 0 1px #9A4901"></span><span class="u" style="background:#9A4901;box-shadow:0 0 0 1px #9A4901"></span><span class="u" style="background:#9A4901;box-shadow:0 0 0 1px #9A4901"></span><span class="u" style="background:#9A4901;box-shadow:0 0 0 1px #9A4901"></span><span class="u" style="background:#9A4901;box-shadow:0 0 0 1px #9A4901"></span><span class="u" style="background:#9A4901;box-shadow:0 0 0 1px #9A4901"></span><span class="u" style="background:#9A4901;box-shadow:0 0 0 1px #9A4901"></span><span class="u" style="background:#9A4901;box-shadow:0 0 0 1px #9A4901"></span><span class="u" style="background:#9A4901;box-shadow:0 0 0 1px #9A4901"></span><span class="u" style="background:#9A4901;box-shadow:0 0 0 1px #9A4901"></span><span class="u" style="background:#9A4901;box-shadow:0 0 0 1px #9A4901"></span><span class="u" style="background:#9A4901;box-shadow:0 0 0 1px #9A4901"></span><span class="u" style="background:#9A4901;box-shadow:0 0 0 1px #9A4901"></span><span class="u" style="background:#9A4901;box-shadow:0 0 0 1px #9A4901"></span><span class="u" style="background:#9A4901;box-shadow:0 0 0 1px #9A4901"></span><span class="u" style="background:#9A4901;box-shadow:0 0 0 1px #9A4901"></span><span class="u" style="background:#9A4901;box-shadow:0 0 0 1px #9A4901"></span><span class="u" style="background:#9A4901;box-shadow:0 0 0 1px #9A4901"></span><span class="u" style="background:#9A4901;box-shadow:0 0 0 1px #9A4901"></span></span><span class="u-n">20</span></li>
+        <li><span class="u-name">University Lab</span><span class="u-dots"><span class="u" style="background:#6D47B8;box-shadow:0 0 0 1px #6D47B8"></span><span class="u" style="background:#6D47B8;box-shadow:0 0 0 1px #6D47B8"></span><span class="u" style="background:#6D47B8;box-shadow:0 0 0 1px #6D47B8"></span><span class="u" style="background:#6D47B8;box-shadow:0 0 0 1px #6D47B8"></span><span class="u" style="background:#6D47B8;box-shadow:0 0 0 1px #6D47B8"></span><span class="u" style="background:#6D47B8;box-shadow:0 0 0 1px #6D47B8"></span><span class="u" style="background:#6D47B8;box-shadow:0 0 0 1px #6D47B8"></span><span class="u" style="background:#6D47B8;box-shadow:0 0 0 1px #6D47B8"></span><span class="u" style="background:#6D47B8;box-shadow:0 0 0 1px #6D47B8"></span><span class="u" style="background:#6D47B8;box-shadow:0 0 0 1px #6D47B8"></span></span><span class="u-n">10</span></li>
+        <li><span class="u-name">Innovation Campus</span><span class="u-dots"><span class="u" style="background:#0568A4;box-shadow:0 0 0 1px #0568A4"></span><span class="u" style="background:#0568A4;box-shadow:0 0 0 1px #0568A4"></span><span class="u" style="background:#0568A4;box-shadow:0 0 0 1px #0568A4"></span><span class="u" style="background:#0568A4;box-shadow:0 0 0 1px #0568A4"></span><span class="u" style="background:#0568A4;box-shadow:0 0 0 1px #0568A4"></span><span class="u" style="background:#0568A4;box-shadow:0 0 0 1px #0568A4"></span></span><span class="u-n">6</span></li>
+        <li><span class="u-name">University Campus</span><span class="u-dots"><span class="u" style="background:#926FE3;box-shadow:0 0 0 1px #001970"></span><span class="u" style="background:#926FE3;box-shadow:0 0 0 1px #001970"></span><span class="u" style="background:#926FE3;box-shadow:0 0 0 1px #001970"></span><span class="u" style="background:#926FE3;box-shadow:0 0 0 1px #001970"></span></span><span class="u-n">4</span></li>
+        <li><span class="u-name">Transit Station</span><span class="u-dots"><span class="u" style="background:#384C8F;box-shadow:0 0 0 1px #384C8F"></span><span class="u" style="background:#384C8F;box-shadow:0 0 0 1px #384C8F"></span><span class="u" style="background:#384C8F;box-shadow:0 0 0 1px #384C8F"></span><span class="u" style="background:#384C8F;box-shadow:0 0 0 1px #384C8F"></span><span class="u" style="background:#384C8F;box-shadow:0 0 0 1px #384C8F"></span><span class="u" style="background:#384C8F;box-shadow:0 0 0 1px #384C8F"></span></span><span class="u-n">6</span></li>
+        <li><span class="u-name">Government Hall</span><span class="u-dots"><span class="u" style="background:#FAF3DD;box-shadow:0 0 0 1px #001970"></span><span class="u" style="background:#FAF3DD;box-shadow:0 0 0 1px #001970"></span><span class="u" style="background:#FAF3DD;box-shadow:0 0 0 1px #001970"></span><span class="u" style="background:#FAF3DD;box-shadow:0 0 0 1px #001970"></span><span class="u" style="background:#FAF3DD;box-shadow:0 0 0 1px #001970"></span></span><span class="u-n">5</span></li>
         </ul>
         <a class="go" href="https://photonmountain.co/map/" target="_blank" rel="noopener">Open the live map</a>
       </div>
@@ -276,17 +278,17 @@
     <h2 id="c">The core, against the other one</h2>
     <div class="scroller">
       <svg class="compare" viewBox="-0 0 746 417" role="img" aria-label="The Silicon Valley core and the Photon Mountain core drawn at the same scale, 18.0 miles and 24.1 miles across, city dots sized by population">
-      <path d="M83.0,127.4 L83.4,124.0 L84.7,120.9 L86.8,118.2 L89.5,116.1 L92.6,114.8 L96.0,114.4 L99.4,114.8 L126.9,124.8 L130.1,126.1 L313.1,219.1 L315.7,221.2 L317.8,223.9 L319.1,227.0 L319.6,230.4 L319.1,233.7 L317.8,236.9 L315.7,239.6 L313.1,241.6 L309.9,242.9 L306.6,243.4 L202.6,257.0 L199.2,256.6 L196.1,255.3 L193.4,253.2 L86.8,136.6 L84.7,133.9 L83.4,130.8 Z" fill="rgba(84,91,107,0.12)" stroke="#545B6B" stroke-width="1.6"/>
+      <path d="M83.0,127.4 L83.4,124.0 L84.7,120.9 L86.8,118.2 L89.5,116.1 L92.6,114.8 L96.0,114.4 L99.4,114.8 L126.9,124.8 L130.1,126.1 L313.1,219.1 L315.7,221.2 L317.8,223.9 L319.1,227.0 L319.6,230.4 L319.1,233.7 L317.8,236.9 L315.7,239.6 L313.1,241.6 L309.9,242.9 L306.6,243.4 L202.6,257.0 L199.2,256.6 L196.1,255.3 L193.4,253.2 L86.8,136.6 L84.7,133.9 L83.4,130.8 Z" fill="rgba(56,76,143,0.12)" stroke="#384C8F" stroke-width="1.6"/>
       <text class="panel-title" x="201" y="32" text-anchor="middle">SILICON VALLEY</text>
-      <text class="panel-dia" x="201" y="355" text-anchor="middle" fill="#545B6B">18.0 mi</text>
+      <text class="panel-dia" x="201" y="355" text-anchor="middle" fill="#384C8F">18.0 mi</text>
       <text class="panel-sub" x="201" y="375" text-anchor="middle">CORE DIAMETER</text>
-      <circle cx="123.6" cy="137.3" r="5.0" fill="#131A33" stroke="#FFFFFF" stroke-width="1.2"/>
-      <circle cx="165.7" cy="187.4" r="5.0" fill="#131A33" stroke="#FFFFFF" stroke-width="1.2"/>
-      <circle cx="199.6" cy="202.9" r="6.7" fill="#131A33" stroke="#FFFFFF" stroke-width="1.2"/>
-      <circle cx="202.6" cy="244.0" r="5.0" fill="#131A33" stroke="#FFFFFF" stroke-width="1.2"/>
-      <circle cx="257.4" cy="216.1" r="6.0" fill="#131A33" stroke="#FFFFFF" stroke-width="1.2"/>
-      <circle cx="306.6" cy="230.4" r="17.0" fill="#131A33" stroke="#FFFFFF" stroke-width="1.2"/>
-      <circle cx="96.0" cy="127.4" r="5.0" fill="#131A33" stroke="#FFFFFF" stroke-width="1.2"/>
+      <circle cx="123.6" cy="137.3" r="5.0" fill="#001970" stroke="#FFFFFF" stroke-width="1.2"/>
+      <circle cx="165.7" cy="187.4" r="5.0" fill="#001970" stroke="#FFFFFF" stroke-width="1.2"/>
+      <circle cx="199.6" cy="202.9" r="6.7" fill="#001970" stroke="#FFFFFF" stroke-width="1.2"/>
+      <circle cx="202.6" cy="244.0" r="5.0" fill="#001970" stroke="#FFFFFF" stroke-width="1.2"/>
+      <circle cx="257.4" cy="216.1" r="6.0" fill="#001970" stroke="#FFFFFF" stroke-width="1.2"/>
+      <circle cx="306.6" cy="230.4" r="17.0" fill="#001970" stroke="#FFFFFF" stroke-width="1.2"/>
+      <circle cx="96.0" cy="127.4" r="5.0" fill="#001970" stroke="#FFFFFF" stroke-width="1.2"/>
       <text class="pin" x="109" y="147" text-anchor="end">Palo Alto</text>
       <text class="pin" x="151" y="191" text-anchor="end">Mountain View</text>
       <text class="pin" x="183" y="207" text-anchor="end">Sunnyvale</text>
@@ -294,19 +296,19 @@
       <text class="pin" x="273" y="210" text-anchor="start">Santa Clara</text>
       <text class="pin" x="334" y="234" text-anchor="start">San Jose</text>
       <text class="pin" x="81" y="121" text-anchor="end">Menlo Park</text>
-      <path d="M443.6,62.0 L444.0,58.6 L445.3,55.5 L447.4,52.8 L450.1,50.7 L453.2,49.4 L456.6,49.0 L459.9,49.4 L463.1,50.7 L465.7,52.8 L658.8,300.2 L660.8,302.9 L662.1,306.0 L662.6,309.4 L662.1,312.8 L660.8,315.9 L658.8,318.6 L656.1,320.7 L652.9,321.9 L649.6,322.4 L490.6,307.8 L487.2,307.3 L484.1,306.0 L481.4,304.0 L479.3,301.3 L478.0,298.1 L444.0,65.4 Z" fill="rgba(86,54,214,0.13)" stroke="#5636D6" stroke-width="1.6"/>
+      <path d="M443.6,62.0 L444.0,58.6 L445.3,55.5 L447.4,52.8 L450.1,50.7 L453.2,49.4 L456.6,49.0 L459.9,49.4 L463.1,50.7 L465.7,52.8 L658.8,300.2 L660.8,302.9 L662.1,306.0 L662.6,309.4 L662.1,312.8 L660.8,315.9 L658.8,318.6 L656.1,320.7 L652.9,321.9 L649.6,322.4 L490.6,307.8 L487.2,307.3 L484.1,306.0 L481.4,304.0 L479.3,301.3 L478.0,298.1 L444.0,65.4 Z" fill="rgba(109,71,184,0.13)" stroke="#6D47B8" stroke-width="1.6"/>
       <text class="panel-title" x="553" y="32" text-anchor="middle">PHOTON MOUNTAIN</text>
-      <text class="panel-dia" x="553" y="355" text-anchor="middle" fill="#C43C1C">24.1 mi</text>
+      <text class="panel-dia" x="553" y="355" text-anchor="middle" fill="#786101">24.1 mi</text>
       <text class="panel-sub" x="553" y="375" text-anchor="middle">CORE DIAMETER</text>
-      <circle cx="456.6" cy="62.0" r="5.6" fill="#5636D6" stroke="#FFFFFF" stroke-width="1.2"/>
-      <circle cx="490.6" cy="294.8" r="5.0" fill="#5636D6" stroke="#FFFFFF" stroke-width="1.2"/>
-      <circle cx="582.6" cy="252.3" r="6.0" fill="#5636D6" stroke="#FFFFFF" stroke-width="1.2"/>
-      <circle cx="649.6" cy="309.4" r="14.3" fill="#5636D6" stroke="#FFFFFF" stroke-width="1.2"/>
+      <circle cx="456.6" cy="62.0" r="5.6" fill="#6D47B8" stroke="#FFFFFF" stroke-width="1.2"/>
+      <circle cx="490.6" cy="294.8" r="5.0" fill="#6D47B8" stroke="#FFFFFF" stroke-width="1.2"/>
+      <circle cx="582.6" cy="252.3" r="6.0" fill="#6D47B8" stroke="#FFFFFF" stroke-width="1.2"/>
+      <circle cx="649.6" cy="309.4" r="14.3" fill="#6D47B8" stroke="#FFFFFF" stroke-width="1.2"/>
       <text class="pin" x="441" y="66" text-anchor="end">Boulder</text>
       <text class="pin" x="476" y="299" text-anchor="end">Golden</text>
       <text class="pin" x="599" y="256" text-anchor="start">Arvada</text>
       <text class="pin" x="674" y="313" text-anchor="start">Denver</text>
-      <g stroke="#545B6B" stroke-width="2" fill="none"><path d="M96,399 L226,399"/><path d="M96,393 L96,405"/><path d="M226,393 L226,405"/></g>
+      <g stroke="#384C8F" stroke-width="2" fill="none"><path d="M96,399 L226,399"/><path d="M96,393 L96,405"/><path d="M226,393 L226,405"/></g>
       <text class="scale" x="238" y="403" text-anchor="start">10 MILES, SAME SCALE ON BOTH</text>
       </svg>
     </div>
@@ -317,73 +319,73 @@
     <h2 id="t">What opened, what opens, what is ahead</h2>
     <div class="scroller">
       <svg class="timeline" viewBox="0 0 1040 266" role="img" aria-label="Timeline of corridor milestones from 2023 to 2029, each dot colored by whether it is operating, opening in 2026, or on the horizon">
-      <rect x="531" y="8" width="160" height="232" fill="#FFE9E2"/>
-      <path d="M52.0,118 L1010.0,118" stroke="#545B6B" stroke-width="1.5"/>
-      <path d="M52,113 L52,123" stroke="#545B6B" stroke-width="1.5"/>
+      <rect x="531" y="8" width="160" height="232" fill="#FAF3DD"/>
+      <path d="M52.0,118 L1010.0,118" stroke="#384C8F" stroke-width="1.5"/>
+      <path d="M52,113 L52,123" stroke="#384C8F" stroke-width="1.5"/>
       <text class="yr" x="52" y="142" text-anchor="middle">2023</text>
-      <path d="M212,113 L212,123" stroke="#545B6B" stroke-width="1.5"/>
+      <path d="M212,113 L212,123" stroke="#384C8F" stroke-width="1.5"/>
       <text class="yr" x="212" y="142" text-anchor="middle">2024</text>
-      <path d="M371,113 L371,123" stroke="#545B6B" stroke-width="1.5"/>
+      <path d="M371,113 L371,123" stroke="#384C8F" stroke-width="1.5"/>
       <text class="yr" x="371" y="142" text-anchor="middle">2025</text>
-      <path d="M531,113 L531,123" stroke="#545B6B" stroke-width="1.5"/>
+      <path d="M531,113 L531,123" stroke="#384C8F" stroke-width="1.5"/>
       <text class="yr" x="531" y="142" text-anchor="middle">2026</text>
-      <path d="M691,113 L691,123" stroke="#545B6B" stroke-width="1.5"/>
+      <path d="M691,113 L691,123" stroke="#384C8F" stroke-width="1.5"/>
       <text class="yr" x="691" y="142" text-anchor="middle">2027</text>
-      <path d="M850,113 L850,123" stroke="#545B6B" stroke-width="1.5"/>
+      <path d="M850,113 L850,123" stroke="#384C8F" stroke-width="1.5"/>
       <text class="yr" x="850" y="142" text-anchor="middle">2028</text>
-      <path d="M1010,113 L1010,123" stroke="#545B6B" stroke-width="1.5"/>
+      <path d="M1010,113 L1010,123" stroke="#384C8F" stroke-width="1.5"/>
       <text class="yr" x="1010" y="142" text-anchor="middle">2029</text>
-      <path d="M111,118 L111,50" stroke="#C43C1C" stroke-width="1.2" stroke-opacity="0.45"/>
-      <circle cx="111" cy="118" r="5.5" fill="#C43C1C" stroke="#FFFFFF" stroke-width="2"/>
-      <text class="ms" x="111" y="60" text-anchor="middle" fill="#C43C1C">RAIL opens</text>
+      <path d="M111,118 L111,50" stroke="#9A4901" stroke-width="1.2" stroke-opacity="0.45"/>
+      <circle cx="111" cy="118" r="5.5" fill="#9A4901" stroke="#FFFFFF" stroke-width="2"/>
+      <text class="ms" x="111" y="60" text-anchor="middle" fill="#9A4901">RAIL opens</text>
       <text class="ms-sub" x="111" y="76" text-anchor="middle">NLR wet labs</text>
-      <path d="M253,118 L253,180" stroke="#C43C1C" stroke-width="1.2" stroke-opacity="0.45"/>
-      <circle cx="253" cy="118" r="5.5" fill="#C43C1C" stroke="#FFFFFF" stroke-width="2"/>
-      <text class="ms" x="253" y="190" text-anchor="middle" fill="#C43C1C">Beck Venture Center</text>
+      <path d="M253,118 L253,180" stroke="#9A4901" stroke-width="1.2" stroke-opacity="0.45"/>
+      <circle cx="253" cy="118" r="5.5" fill="#9A4901" stroke="#FFFFFF" stroke-width="2"/>
+      <text class="ms" x="253" y="190" text-anchor="middle" fill="#9A4901">Beck Venture Center</text>
       <text class="ms-sub" x="253" y="206" text-anchor="middle">Mines incubator</text>
-      <path d="M298,118 L298,50" stroke="#C43C1C" stroke-width="1.2" stroke-opacity="0.45"/>
-      <circle cx="298" cy="118" r="5.5" fill="#C43C1C" stroke="#FFFFFF" stroke-width="2"/>
-      <text class="ms" x="298" y="60" text-anchor="middle" fill="#C43C1C">$40.5M Tech Hubs award</text>
+      <path d="M298,118 L298,50" stroke="#9A4901" stroke-width="1.2" stroke-opacity="0.45"/>
+      <circle cx="298" cy="118" r="5.5" fill="#9A4901" stroke="#FFFFFF" stroke-width="2"/>
+      <text class="ms" x="298" y="60" text-anchor="middle" fill="#9A4901">$40.5M Tech Hubs award</text>
       <text class="ms-sub" x="298" y="76" text-anchor="middle">per Elevate Quantum</text>
-      <path d="M365,118 L365,224" stroke="#C43C1C" stroke-width="1.2" stroke-opacity="0.45"/>
-      <circle cx="365" cy="118" r="5.5" fill="#C43C1C" stroke="#FFFFFF" stroke-width="2"/>
-      <text class="ms" x="365" y="234" text-anchor="middle" fill="#C43C1C">Flatirons Control Center</text>
+      <path d="M365,118 L365,224" stroke="#9A4901" stroke-width="1.2" stroke-opacity="0.45"/>
+      <circle cx="365" cy="118" r="5.5" fill="#9A4901" stroke="#FFFFFF" stroke-width="2"/>
+      <text class="ms" x="365" y="234" text-anchor="middle" fill="#9A4901">Flatirons Control Center</text>
       <text class="ms-sub" x="365" y="250" text-anchor="middle">per Mortenson</text>
-      <path d="M378,118 L378,6" stroke="#C43C1C" stroke-width="1.2" stroke-opacity="0.45"/>
-      <circle cx="378" cy="118" r="5.5" fill="#C43C1C" stroke="#FFFFFF" stroke-width="2"/>
-      <text class="ms" x="378" y="16" text-anchor="middle" fill="#C43C1C">Quantum Incubator opens</text>
+      <path d="M378,118 L378,6" stroke="#9A4901" stroke-width="1.2" stroke-opacity="0.45"/>
+      <circle cx="378" cy="118" r="5.5" fill="#9A4901" stroke="#FFFFFF" stroke-width="2"/>
+      <text class="ms" x="378" y="16" text-anchor="middle" fill="#9A4901">Quantum Incubator opens</text>
       <text class="ms-sub" x="378" y="32" text-anchor="middle">Boulder</text>
-      <path d="M470,118 L470,180" stroke="#C43C1C" stroke-width="1.2" stroke-opacity="0.45"/>
-      <circle cx="470" cy="118" r="5.5" fill="#C43C1C" stroke="#FFFFFF" stroke-width="2"/>
-      <text class="ms" x="470" y="190" text-anchor="middle" fill="#C43C1C">Quantum Commons opens</text>
+      <path d="M470,118 L470,180" stroke="#9A4901" stroke-width="1.2" stroke-opacity="0.45"/>
+      <circle cx="470" cy="118" r="5.5" fill="#9A4901" stroke="#FFFFFF" stroke-width="2"/>
+      <text class="ms" x="470" y="190" text-anchor="middle" fill="#9A4901">Quantum Commons opens</text>
       <text class="ms-sub" x="470" y="206" text-anchor="middle">first building</text>
-      <path d="M518,118 L518,50" stroke="#C43C1C" stroke-width="1.2" stroke-opacity="0.45"/>
-      <circle cx="518" cy="118" r="5.5" fill="#C43C1C" stroke="#FFFFFF" stroke-width="2"/>
-      <text class="ms" x="518" y="60" text-anchor="middle" fill="#C43C1C">NREL becomes NLR</text>
+      <path d="M518,118 L518,50" stroke="#9A4901" stroke-width="1.2" stroke-opacity="0.45"/>
+      <circle cx="518" cy="118" r="5.5" fill="#9A4901" stroke="#FFFFFF" stroke-width="2"/>
+      <text class="ms" x="518" y="60" text-anchor="middle" fill="#9A4901">NREL becomes NLR</text>
       <text class="ms-sub" x="518" y="76" text-anchor="middle">per energy.gov</text>
-      <path d="M603,118 L603,224" stroke="#C43C1C" stroke-width="1.2" stroke-opacity="0.45"/>
-      <circle cx="603" cy="118" r="5.5" fill="#C43C1C" stroke="#FFFFFF" stroke-width="2"/>
-      <text class="ms" x="603" y="234" text-anchor="middle" fill="#C43C1C">Phoenix laser</text>
+      <path d="M603,118 L603,224" stroke="#9A4901" stroke-width="1.2" stroke-opacity="0.45"/>
+      <circle cx="603" cy="118" r="5.5" fill="#9A4901" stroke="#FFFFFF" stroke-width="2"/>
+      <text class="ms" x="603" y="234" text-anchor="middle" fill="#9A4901">Phoenix laser</text>
       <text class="ms-sub" x="603" y="250" text-anchor="middle">start announced by Xcimer</text>
-      <path d="M683,118 L683,6" stroke="#5636D6" stroke-width="1.2" stroke-opacity="0.45"/>
-      <circle cx="683" cy="118" r="5.5" fill="#5636D6" stroke="#FFFFFF" stroke-width="2"/>
-      <text class="ms" x="683" y="16" text-anchor="middle" fill="#5636D6">Photonic-IC fab target</text>
+      <path d="M683,118 L683,6" stroke="#6D47B8" stroke-width="1.2" stroke-opacity="0.45"/>
+      <circle cx="683" cy="118" r="5.5" fill="#6D47B8" stroke="#FFFFFF" stroke-width="2"/>
+      <text class="ms" x="683" y="16" text-anchor="middle" fill="#6D47B8">Photonic-IC fab target</text>
       <text class="ms-sub" x="683" y="32" text-anchor="middle">per School of Mines</text>
-      <path d="M786,118 L786,180" stroke="#545B6B" stroke-width="1.2" stroke-opacity="0.45"/>
-      <circle cx="786" cy="118" r="5.5" fill="#545B6B" stroke="#FFFFFF" stroke-width="2"/>
-      <text class="ms" x="786" y="190" text-anchor="middle" fill="#545B6B">EMAPS expected</text>
+      <path d="M786,118 L786,180" stroke="#384C8F" stroke-width="1.2" stroke-opacity="0.45"/>
+      <circle cx="786" cy="118" r="5.5" fill="#384C8F" stroke="#FFFFFF" stroke-width="2"/>
+      <text class="ms" x="786" y="190" text-anchor="middle" fill="#384C8F">EMAPS expected</text>
       <text class="ms-sub" x="786" y="206" text-anchor="middle">$224M, NLR</text>
-      <path d="M978,118 L978,50" stroke="#545B6B" stroke-width="1.2" stroke-opacity="0.45"/>
-      <path d="M978,50 L914,50" stroke="#545B6B" stroke-width="1.2" stroke-opacity="0.45"/>
-      <circle cx="978" cy="118" r="5.5" fill="#545B6B" stroke="#FFFFFF" stroke-width="2"/>
-      <text class="ms" x="914" y="60" text-anchor="middle" fill="#545B6B">National Quantum Nanofab</text>
+      <path d="M978,118 L978,50" stroke="#384C8F" stroke-width="1.2" stroke-opacity="0.45"/>
+      <path d="M978,50 L914,50" stroke="#384C8F" stroke-width="1.2" stroke-opacity="0.45"/>
+      <circle cx="978" cy="118" r="5.5" fill="#384C8F" stroke="#FFFFFF" stroke-width="2"/>
+      <text class="ms" x="914" y="60" text-anchor="middle" fill="#384C8F">National Quantum Nanofab</text>
       <text class="ms-sub" x="914" y="76" text-anchor="middle">$20M NSF award</text>
       </svg>
     </div>
     <div class="keys">
-      <span class="key"><i style="background:#C43C1C"></i>Operating</span>
-      <span class="key"><i style="background:#5636D6"></i>Opening 2026</span>
-      <span class="key"><i style="background:#545B6B"></i>Horizon</span>
+      <span class="key"><i style="background:#9A4901"></i>Operating</span>
+      <span class="key"><i style="background:#6D47B8"></i>Opening 2026</span>
+      <span class="key"><i style="background:#384C8F"></i>Horizon</span>
     </div>
   </section>
 
@@ -391,10 +393,10 @@
     <p class="kicker">Four proof areas</p>
     <h2 id="p">What the corridor builds</h2>
     <div class="pills">
-      <div class="pill"><svg class="ico" viewBox="0 0 56 56" aria-hidden="true"><g fill="none" stroke="#C43C1C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="14" y="14" width="28" height="28" rx="4"/><rect x="23" y="23" width="10" height="10" rx="1.5"/><path d="M23 8v6M33 8v6M23 42v6M33 42v6M8 23h6M8 33h6M42 23h6M42 33h6"/></g></svg><h3>Photonic chips</h3><p>Compute and interconnect on photons.</p></div>
-      <div class="pill"><svg class="ico" viewBox="0 0 56 56" aria-hidden="true"><g fill="none" stroke="#C43C1C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 42c10 0 12-16 22-16s12 10 22 10"/><circle cx="50" cy="36" r="4.5"/><path d="M44 20l5 5M56 20l-5 5M50 14v7"/></g></svg><h3>Sensors and fiber</h3><p>Measure the world with light.</p></div>
-      <div class="pill"><svg class="ico" viewBox="0 0 56 56" aria-hidden="true"><g fill="none" stroke="#C43C1C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="28" cy="20" r="8"/><path d="M28 4v5M28 31v5M12 20h5M39 20h5M17 9l3 3M39 9l-3 3"/><path d="M10 50h36l-6-14H16z"/><path d="M22 36l-3 14M34 36l3 14M14 43h28"/></g></svg><h3>Solar</h3><p>Light as energy.</p></div>
-      <div class="pill"><svg class="ico" viewBox="0 0 56 56" aria-hidden="true"><g fill="none" stroke="#C43C1C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="28" cy="28" r="6"/><path d="M6 28h12M38 28h12M28 6v12M28 38v12"/><path d="M12 12l7 7M44 12l-7 7M12 44l7-7M44 44l-7-7"/></g></svg><h3>Laser fusion</h3><p>Light as ignition.</p></div>
+      <div class="pill"><svg class="ico" viewBox="0 0 56 56" aria-hidden="true"><g fill="none" stroke="#786101" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="14" y="14" width="28" height="28" rx="4"/><rect x="23" y="23" width="10" height="10" rx="1.5"/><path d="M23 8v6M33 8v6M23 42v6M33 42v6M8 23h6M8 33h6M42 23h6M42 33h6"/></g></svg><h3>Photonic chips</h3><p>Compute and interconnect on photons.</p></div>
+      <div class="pill"><svg class="ico" viewBox="0 0 56 56" aria-hidden="true"><g fill="none" stroke="#786101" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 42c10 0 12-16 22-16s12 10 22 10"/><circle cx="50" cy="36" r="4.5"/><path d="M44 20l5 5M56 20l-5 5M50 14v7"/></g></svg><h3>Sensors and fiber</h3><p>Measure the world with light.</p></div>
+      <div class="pill"><svg class="ico" viewBox="0 0 56 56" aria-hidden="true"><g fill="none" stroke="#786101" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="28" cy="20" r="8"/><path d="M28 4v5M28 31v5M12 20h5M39 20h5M17 9l3 3M39 9l-3 3"/><path d="M10 50h36l-6-14H16z"/><path d="M22 36l-3 14M34 36l3 14M14 43h28"/></g></svg><h3>Solar</h3><p>Light as energy.</p></div>
+      <div class="pill"><svg class="ico" viewBox="0 0 56 56" aria-hidden="true"><g fill="none" stroke="#786101" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="28" cy="28" r="6"/><path d="M6 28h12M38 28h12M28 6v12M28 38v12"/><path d="M12 12l7 7M44 12l-7 7M12 44l7-7M44 44l-7-7"/></g></svg><h3>Laser fusion</h3><p>Light as ignition.</p></div>
     </div>
   </section>
 

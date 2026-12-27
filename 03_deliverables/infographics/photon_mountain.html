@@ -12,29 +12,30 @@
 @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&family=Space+Mono:wght@400;700&display=swap');
 
 :root{
-  color-scheme: light;
-  /* Photon Mountain v1, locked 2026-07-05. Values mirror 04_tools/brand_tokens.py,
-     which is checked against 01_doctrine/brand_identity.md by its --self-test.
-     The old variable names are kept so the layout below needs no rewrite; each
-     now points at its Photon Mountain role. */
-  --paper:#F6F7FB;        /* Snowfield */
-  --ink:#131A33;          /* Summit Night */
-  --stone:#545B6B;        /* Granite */
-  --white:#FFFFFF;
-  --gold:#FF5A36;         /* Alpenglow, the signature accent */
-  --goldink:#C43C1C;      /* Alpenglow as text on light */
-  --violet:#7B5CFF;       /* Laser Violet, data and secondary */
-  --violetdeep:#5636D6;   /* Violet as text on light */
-  --violetbright:#8F75FF; /* Violet as text on dark */
-  --tint:#FFE9E2;         /* Dawn Tint */
-  --ever:#131A33; --pine:#131A33;      /* dark panels */
-  --turq:#8F75FF;         /* was teal; now Violet Bright. Its only use is the
-                             core-city captions, which sit on the dark corridor
-                             panel: the on-light violet scores 2.37 there, the
-                             on-dark one 5.03. */
-  --mist:#D9DBDE;         /* derived hairline rule */
-  --paperdim:#B8BAC2;     /* derived: body copy on a dark panel */
-  --stonelight:#D5D6DA;   /* derived: secondary label on a dark panel */
+  color-scheme: only light;
+  /* Brand v5 Prism, synced to Colorado-Startups/brand@v5.12.0 (brand.lock.json).
+     Values mirror 04_tools/brand_tokens.py. Light grounds only; Navy #001970 is
+     the darkest color anywhere; Aspen Gold #FFD100 leads behind Navy text. */
+  --paper:#F2F4F8;        /* Snowfield */
+  --ink:#001970;          /* Navy, darkest floor */
+  --stone:#384C8F;        /* Granite, tinted toward navy */
+  --border:#6675A9;       /* Border */
+  --white:#FFFFFF;        /* White */
+  --gold:#FFD100;         /* Aspen Gold glow, fill only behind Navy text */
+  --gold-mark:#9E8107;    /* Aspen Gold mark, strokes and rules */
+  --goldink:#786101;      /* Aspen Gold ink, text on light */
+  --gold-tint:#FAF3DD;    /* Aspen Gold mist */
+  --alpenglow:#D26600;    /* Alpenglow mark */
+  --alpenglow-ink:#9A4901;/* Alpenglow ink */
+  --violet:#926FE3;       /* Laser Violet (Columbine mark) */
+  --violetdeep:#6D47B8;   /* Violet Deep (Columbine ink) */
+  --tint:#FEF0E9;         /* Dawn Tint (Alpenglow mist) */
+  --band:#EBF5FE;         /* Bluebird Mist */
+  --surface-2:#E6E8F1;    /* Surface Raised */
+  --turq:#6D47B8;         /* Core-city captions on light corridor panel */
+  --mist:#D6DAE8;         /* Rule Hairline */
+  --paperdim:#384C8F;     /* Secondary copy on light panels */
+  --stonelight:#384C8F;   /* Secondary label on light panels */
 
   --serif:'Space Grotesk', Georgia, 'Times New Roman', serif;
   --sans:'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
@@ -62,16 +63,18 @@ body{
 
 /* ---------------- HEADER ---------------- */
 .header{
-  background:var(--ink);
+  background:var(--gold-tint);
+  border:1px solid var(--gold-mark);
+  border-top:4px solid var(--gold);
   border-radius:16px;
   padding:26px 26px 28px;
-  color:var(--paper);
+  color:var(--ink);
 }
 .eyebrow{
   font-weight:700;
   font-size:.72rem;
   letter-spacing:.14em;
-  color:var(--gold);
+  color:var(--goldink);
   margin:0 0 14px;
   text-transform:uppercase;
 }
@@ -84,9 +87,9 @@ body{
   gap:.5em;
   flex-wrap:wrap;
 }
-.lockup .from{color:var(--stonelight);}
-.lockup .arrow{color:var(--gold);font-weight:700;}
-.lockup .to{color:var(--paper);}
+.lockup .from{color:var(--stone);}
+.lockup .arrow{color:var(--goldink);font-weight:700;}
+.lockup .to{color:var(--ink);}
 .title{
   font-family:var(--serif);
   font-weight:600;
@@ -99,7 +102,7 @@ body{
   font-family:var(--serif);
   font-size:1.02rem;
   line-height:1.5;
-  color:var(--paperdim);
+  color:var(--stone);
   margin:0;
   max-width:62ch;
 }
@@ -107,11 +110,13 @@ body{
 /* ---------------- CORRIDOR / WHAT IT IS ---------------- */
 .corridor{
   position:relative;
-  background:var(--ever);
+  background:var(--white);
+  border:1px solid var(--border);
+  border-left:4px solid var(--gold);
   border-radius:14px;
   padding:20px 22px 26px;
   overflow:hidden;
-  color:var(--paper);
+  color:var(--ink);
 }
 .corridor .ridge{
   position:absolute;
@@ -121,12 +126,12 @@ body{
 }
 .corridor .label{
   font-weight:700; font-size:.72rem; letter-spacing:.14em;
-  color:var(--gold); text-transform:uppercase; margin:0 0 8px;
+  color:var(--goldink); text-transform:uppercase; margin:0 0 8px;
 }
 .corridor .explainer{
-  font-size:.95rem; color:var(--paper); margin:0 0 22px; max-width:64ch; line-height:1.5;
+  font-size:.95rem; color:var(--ink); margin:0 0 22px; max-width:64ch; line-height:1.5;
 }
-.corridor .explainer .dim{color:var(--paperdim);}
+.corridor .explainer .dim{color:var(--stone);}
 
 .tier{position:relative; z-index:2; margin-bottom:20px;}
 .tier:last-of-type{margin-bottom:6px;}
@@ -135,10 +140,10 @@ body{
 }
 .tier-tag{
   font-weight:700; font-size:.68rem; letter-spacing:.12em; text-transform:uppercase;
-  color:var(--ever); background:var(--gold); padding:3px 10px; border-radius:20px; white-space:nowrap;
+  color:var(--ink); background:var(--gold); border:1px solid var(--gold-mark); padding:3px 10px; border-radius:20px; white-space:nowrap;
 }
-.tier-tag.alt{color:var(--gold); background:transparent; border:1px solid var(--gold);}
-.tier-def{font-size:.8rem; color:var(--paperdim); line-height:1.4; flex:1 1 260px;}
+.tier-tag.alt{color:var(--ink); background:var(--gold-tint); border:1px solid var(--gold-mark);}
+.tier-def{font-size:.8rem; color:var(--stone); line-height:1.4; flex:1 1 260px;}
 
 /* core nodes */
 .nodes{
@@ -155,7 +160,7 @@ body{
   position:absolute;
   top:11px; left:12%; right:12%;
   height:1.5px;
-  background:var(--gold);
+  background:var(--gold-mark);
   opacity:.85;
   z-index:0;
 }
@@ -164,14 +169,14 @@ body{
   flex:1 1 0; text-align:center; min-width:0;
 }
 .node .dot{width:18px;height:18px;margin:0 auto 11px;display:block;}
-.node .city{font-weight:700; font-size:.84rem; color:var(--paper); margin:0 0 3px;}
-.node .role{font-size:.72rem; color:var(--turq); line-height:1.25; margin:0;}
+.node .city{font-weight:700; font-size:.84rem; color:var(--ink); margin:0 0 3px;}
+.node .role{font-size:.72rem; color:var(--violetdeep); line-height:1.25; margin:0;}
 
 /* greater ring */
 .greater-cities{
-  font-weight:600; font-size:.96rem; color:var(--paper); line-height:1.7; margin:0;
+  font-weight:600; font-size:.96rem; color:var(--ink); line-height:1.7; margin:0;
 }
-.greater-cities .sep{color:var(--gold); padding:0 5px;}
+.greater-cities .sep{color:var(--goldink); padding:0 5px;}
 
 /* ---------------- PILLARS ---------------- */
 .pillars{
@@ -209,8 +214,8 @@ body{
 
 /* ---------------- COMPARISON ---------------- */
 .compare{
-  background:var(--paper);
-  border:1px solid var(--stone);
+  background:var(--white);
+  border:1px solid var(--border);
   border-left:4px solid var(--gold);
   border-radius:12px;
   padding:18px 22px 20px;
@@ -248,7 +253,7 @@ body{
 }
 .compare .row .mid{
   font-size:.62rem; letter-spacing:.07em; text-transform:uppercase;
-  color:var(--stonelight); text-align:center; line-height:1.1;
+  color:var(--stone); text-align:center; line-height:1.1;
 }
 
 /* ---------------- STAT BAND ---------------- */
@@ -258,31 +263,32 @@ body{
   gap:8px;
 }
 .stat-card{
-  background:var(--ink);
+  background:var(--gold-tint);
+  border:1px solid var(--gold-mark);
   border-radius:9px;
   padding:14px 13px 15px;
-  color:var(--paperdim);
+  color:var(--ink);
 }
 .stat-card .num{
   font-family:var(--serif); font-weight:700; font-size:1.45rem;
-  color:var(--gold); line-height:1; margin:0 0 8px;
+  color:var(--goldink); line-height:1; margin:0 0 8px;
 }
 .stat-card .cap{
-  font-size:.68rem; line-height:1.3; color:var(--paperdim); margin:0;
+  font-size:.68rem; line-height:1.3; color:var(--stone); margin:0;
 }
 
 /* ---------------- FOOTER ---------------- */
 .footer{padding:6px 4px 0;text-align:center;}
-.footer .rule{height:1px;background:var(--gold);margin:6px 0 16px;}
+.footer .rule{height:2px;background:var(--gold-mark);margin:6px 0 16px;}
 .footer .kicker{
   font-family:var(--serif); font-style:italic; font-size:1.02rem;
   color:var(--ink); margin:0 auto 18px; max-width:60ch; line-height:1.45;
 }
 .footer .motto{
   display:inline-flex; align-items:center; gap:9px;
-  font-weight:700; font-size:1rem; color:var(--pine); margin-bottom:8px;
+  font-weight:700; font-size:1rem; color:var(--ink); margin-bottom:8px;
 }
-.footer .motto .flag{width:21px;height:14px;border-radius:1px;display:block;}
+.footer .motto .crest{width:28px;height:28px;border-radius:6px;display:block;}
 .footer .org{
   font-size:.82rem; color:var(--stone); margin:0 0 14px;
 }
@@ -348,22 +354,22 @@ body{
       </div>
       <div class="nodes">
         <div class="node">
-          <svg class="dot" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="7" fill="#FF5A36"/><circle cx="12" cy="12" r="2.8" fill="#131A33"/><g stroke="#FF5A36" stroke-width="1"><line x1="17" y1="7" x2="20" y2="4"/><line x1="7" y1="7" x2="4" y2="4"/><line x1="7" y1="17" x2="4" y2="20"/><line x1="17" y1="17" x2="20" y2="20"/></g></svg>
+          <svg class="dot" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="7" fill="#FFD100" stroke="#9E8107" stroke-width="1.2"/><circle cx="12" cy="12" r="2.8" fill="#001970"/><g stroke="#9E8107" stroke-width="1"><line x1="17" y1="7" x2="20" y2="4"/><line x1="7" y1="7" x2="4" y2="4"/><line x1="7" y1="17" x2="4" y2="20"/><line x1="17" y1="17" x2="20" y2="20"/></g></svg>
           <p class="city">Boulder</p>
           <p class="role">Light science + chip fab</p>
         </div>
         <div class="node">
-          <svg class="dot" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="7" fill="#FF5A36"/><circle cx="12" cy="12" r="2.8" fill="#131A33"/><g stroke="#FF5A36" stroke-width="1"><line x1="17" y1="7" x2="20" y2="4"/><line x1="7" y1="7" x2="4" y2="4"/><line x1="7" y1="17" x2="4" y2="20"/><line x1="17" y1="17" x2="20" y2="20"/></g></svg>
+          <svg class="dot" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="7" fill="#FFD100" stroke="#9E8107" stroke-width="1.2"/><circle cx="12" cy="12" r="2.8" fill="#001970"/><g stroke="#9E8107" stroke-width="1"><line x1="17" y1="7" x2="20" y2="4"/><line x1="7" y1="7" x2="4" y2="4"/><line x1="7" y1="17" x2="4" y2="20"/><line x1="17" y1="17" x2="20" y2="20"/></g></svg>
           <p class="city">Golden</p>
           <p class="role">Quantum minds + renewable energy</p>
         </div>
         <div class="node">
-          <svg class="dot" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="7" fill="#FF5A36"/><circle cx="12" cy="12" r="2.8" fill="#131A33"/><g stroke="#FF5A36" stroke-width="1"><line x1="17" y1="7" x2="20" y2="4"/><line x1="7" y1="7" x2="4" y2="4"/><line x1="7" y1="17" x2="4" y2="20"/><line x1="17" y1="17" x2="20" y2="20"/></g></svg>
+          <svg class="dot" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="7" fill="#FFD100" stroke="#9E8107" stroke-width="1.2"/><circle cx="12" cy="12" r="2.8" fill="#001970"/><g stroke="#9E8107" stroke-width="1"><line x1="17" y1="7" x2="20" y2="4"/><line x1="7" y1="7" x2="4" y2="4"/><line x1="7" y1="17" x2="4" y2="20"/><line x1="17" y1="17" x2="20" y2="20"/></g></svg>
           <p class="city">Arvada</p>
           <p class="role">Photonic-chip fab &middot; 2026</p>
         </div>
         <div class="node">
-          <svg class="dot" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="7" fill="#FF5A36"/><circle cx="12" cy="12" r="2.8" fill="#131A33"/><g stroke="#FF5A36" stroke-width="1"><line x1="17" y1="7" x2="20" y2="4"/><line x1="7" y1="7" x2="4" y2="4"/><line x1="7" y1="17" x2="4" y2="20"/><line x1="17" y1="17" x2="20" y2="20"/></g></svg>
+          <svg class="dot" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="7" fill="#FFD100" stroke="#9E8107" stroke-width="1.2"/><circle cx="12" cy="12" r="2.8" fill="#001970"/><g stroke="#9E8107" stroke-width="1"><line x1="17" y1="7" x2="20" y2="4"/><line x1="7" y1="7" x2="4" y2="4"/><line x1="7" y1="17" x2="4" y2="20"/><line x1="17" y1="17" x2="20" y2="20"/></g></svg>
           <p class="city">Denver</p>
           <p class="role">The hub</p>
         </div>
@@ -379,7 +385,7 @@ body{
     </div>
 
     <svg class="ridge" viewBox="0 0 800 54" preserveAspectRatio="none" aria-hidden="true">
-      <polygon fill="#131A33" points="0,54 0,30 96,10 192,27 304,3 416,23 528,7 640,25 720,12 800,27 800,54"/>
+      <polygon fill="#FAF3DD" points="0,54 0,30 96,10 192,27 304,3 416,23 528,7 640,25 720,12 800,27 800,54"/>
     </svg>
   </section>
 
@@ -387,9 +393,9 @@ body{
   <section class="pillars">
     <article class="pillar">
       <svg class="glyph" viewBox="0 0 34 34" aria-hidden="true">
-        <rect x="6" y="6" width="22" height="22" rx="3.5" fill="none" stroke="#C43C1C" stroke-width="1.6"/>
-        <rect x="12" y="12" width="10" height="10" rx="1.4" fill="#C43C1C"/>
-        <g stroke="#C43C1C" stroke-width="1.3">
+        <rect x="6" y="6" width="22" height="22" rx="3.5" fill="none" stroke="#786101" stroke-width="1.6"/>
+        <rect x="12" y="12" width="10" height="10" rx="1.4" fill="#786101"/>
+        <g stroke="#786101" stroke-width="1.3">
           <line x1="13" y1="3" x2="13" y2="6"/><line x1="17" y1="3" x2="17" y2="6"/><line x1="21" y1="3" x2="21" y2="6"/>
           <line x1="13" y1="28" x2="13" y2="31"/><line x1="17" y1="28" x2="17" y2="31"/><line x1="21" y1="28" x2="21" y2="31"/>
           <line x1="3" y1="13" x2="6" y2="13"/><line x1="3" y1="17" x2="6" y2="17"/><line x1="3" y1="21" x2="6" y2="21"/>
@@ -403,8 +409,8 @@ body{
 
     <article class="pillar">
       <svg class="glyph" viewBox="0 0 34 34" aria-hidden="true">
-        <circle cx="17" cy="17" r="5.5" fill="#C43C1C"/>
-        <g stroke="#C43C1C" stroke-width="1.6" stroke-linecap="round">
+        <circle cx="17" cy="17" r="5.5" fill="#786101"/>
+        <g stroke="#786101" stroke-width="1.6" stroke-linecap="round">
           <line x1="17" y1="3" x2="17" y2="7.5"/><line x1="17" y1="26.5" x2="17" y2="31"/>
           <line x1="3" y1="17" x2="7.5" y2="17"/><line x1="26.5" y1="17" x2="31" y2="17"/>
           <line x1="7.1" y1="7.1" x2="10.3" y2="10.3"/><line x1="23.7" y1="23.7" x2="26.9" y2="26.9"/>
@@ -418,11 +424,11 @@ body{
 
     <article class="pillar">
       <svg class="glyph" viewBox="0 0 34 34" aria-hidden="true">
-        <circle cx="17" cy="17" r="3" fill="#C43C1C"/>
-        <circle cx="17" cy="17" r="11" fill="none" stroke="#C43C1C" stroke-width="1.4"/>
-        <circle cx="17" cy="6" r="2" fill="#C43C1C"/>
-        <circle cx="7.5" cy="22.5" r="2" fill="#C43C1C"/>
-        <circle cx="26.5" cy="22.5" r="2" fill="#C43C1C"/>
+        <circle cx="17" cy="17" r="3" fill="#786101"/>
+        <circle cx="17" cy="17" r="11" fill="none" stroke="#786101" stroke-width="1.4"/>
+        <circle cx="17" cy="6" r="2" fill="#786101"/>
+        <circle cx="7.5" cy="22.5" r="2" fill="#786101"/>
+        <circle cx="26.5" cy="22.5" r="2" fill="#786101"/>
       </svg>
       <h3>Quantum systems</h3>
       <p>The Elevate Quantum hub, and Mines&rsquo; first-in-nation quantum systems engineering bachelor&rsquo;s.</p>
@@ -448,16 +454,10 @@ body{
     <div class="rule"></div>
     <p class="kicker">Silicon Valley built the last era out of silicon. Photon Mountain builds the next out of light.</p>
     <div class="motto">
-      <!-- Summit Sun: peak in front of a rising light. Disc r=7 centered at
-           (15,9); peak base 1.27x the diameter, apex a quarter radius above
-           the disc center, so the top rim shows and the lower rim is hidden. -->
-      <svg class="flag" viewBox="0 0 30 20" aria-hidden="true">
-        <circle cx="15" cy="9" r="7" fill="var(--gold)"/>
-        <path d="M 6.11 19 L 23.89 19 L 15 7.25 Z" fill="var(--ink)"/>
-      </svg>
+      <img class="crest" src="../../01_doctrine/brand_assets/brand/photon-mountain-512.png" alt="Photon Mountain dragon crest" width="28" height="28">
       <span>Build with light.</span>
     </div>
-    <p class="org">Photon Mountain &nbsp;&middot;&nbsp; a Colorado Startups project &nbsp;&middot;&nbsp; A joint effort with Colorado Compute</p>
+    <p class="org">Photon Mountain &nbsp;&middot;&nbsp; Built jointly by Colorado Startups and Colorado Compute.</p>
     <p class="sources">Sources: NIST; Elevate Quantum / Colorado OEDIT; Colorado School of Mines; National Laboratory of the Rockies (formerly NREL); Colorado Energy Office; Xcel; IMARC, Precedence and other analysts. NIST Boulder runs an operating photonics cleanroom; the Arvada fab is targeted for 2026, CU&rsquo;s nanofab for 2028. Colorado&rsquo;s 100% renewable-electricity target is a 2040 goal. 2025-2026.</p>
   </footer>
 

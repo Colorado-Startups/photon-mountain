@@ -1,18 +1,21 @@
 #!/usr/bin/env python3
 """Build the Photon Mountain vision infographic (one self-contained HTML page).
 
-Light build. The page runs on Snowfield, because the corridor's subject is light
-and the field should be light too. Every accent uses the on-light variant from
-the palette table in 01_doctrine/brand_identity.md, so nothing here relies on a
-dark ground to reach contrast. Measured against Snowfield (#F6F7FB):
+Light build in Brand v5 Prism (Colorado-Startups/brand, pinned by brand.lock.json).
+The page runs on Snowfield (#F2F4F8) with Navy (#001970) as the darkest color
+anywhere and Aspen Gold (#FFD100) leading as fills and graphic highlights.
+Measured against Snowfield (#F2F4F8) by 04_tools/brand_tokens.py:
 
-    Summit Night   16.04   body text
-    Granite         6.36   secondary text, rules
-    Violet Deep     6.78   accent text
-    Alpenglow Deep  4.89   accent text
-    Laser Violet    4.07   large text and graphics only
-    Violet Bright   3.19   graphics only
-    Alpenglow       2.90   graphics only, never text at any size
+    Navy            13.89   body text, keylines, text on Gold
+    Granite          7.34   secondary text, rules
+    Violet Deep      5.88   accent text
+    Alpenglow Deep   5.73   accent text
+    Gold Deep        5.44   gold text on light
+    Link             5.41   underlined links
+    Gold Mark        3.41   gold strokes and marks
+    Laser Violet     3.40   large text and graphics only
+    Alpenglow        3.38   large text and graphics only
+    Gold             1.33   fill behind Navy text only, never text on light
 
 Every graphic is drawn from project data, never hand-placed:
   - the corridor map, from 03_deliverables/maps/photon_mountain_corridor.geojson
@@ -45,43 +48,52 @@ REPO_ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file_
 sys.path.insert(0, os.path.join(REPO_ROOT, "04_tools"))
 import brand_tokens as bt  # noqa: E402
 
-SUMMIT_NIGHT = bt.COLOR["summit_night"]
+NAVY = bt.COLOR["navy"]
 SNOWFIELD = bt.COLOR["snowfield"]
+SURFACE_RAISED = bt.COLOR["surface_raised"]
 WHITE = bt.COLOR["white"]
 GRANITE = bt.COLOR["granite"]
+BORDER = bt.COLOR["border"]
+RULE_HAIRLINE = bt.COLOR["rule_hairline"]
+GOLD = bt.COLOR["gold"]
+GOLD_MARK = bt.COLOR["gold_mark"]
+GOLD_DEEP = bt.COLOR["gold_deep"]
+GOLD_TINT = bt.COLOR["gold_tint"]
 ALPENGLOW = bt.COLOR["alpenglow"]
+ALPENGLOW_GLOW = bt.COLOR["alpenglow_glow"]
 ALPENGLOW_DEEP = bt.COLOR["alpenglow_deep"]
+DAWN_TINT = bt.COLOR["dawn_tint"]
 LASER_VIOLET = bt.COLOR["laser_violet"]
 VIOLET_BRIGHT = bt.COLOR["violet_bright"]
 VIOLET_DEEP = bt.COLOR["violet_deep"]
-DAWN_TINT = bt.COLOR["dawn_tint"]
+VIOLET_TINT = bt.COLOR["violet_tint"]
+LINK = bt.COLOR["link"]
+BLUEBIRD_MIST = bt.COLOR["bluebird_mist"]
 
-# Derived neutrals, mixed from palette colors the way brand_tokens.py mixes them.
-HAIRLINE = bt.mix(GRANITE, WHITE, 0.78)
-RULE_SOFT = bt.mix(GRANITE, WHITE, 0.88)
+HAIRLINE = RULE_HAIRLINE
+RULE_SOFT = SURFACE_RAISED
 
 FONT_DISPLAY, FONT_BODY, FONT_MONO = bt.FONT_DISPLAY, bt.FONT_BODY, bt.FONT_MONO
 
 # Semantic roles for this build.
 GROUND = SNOWFIELD
 PAPER = WHITE
-INK = SUMMIT_NIGHT
+INK = NAVY
 MUTED = GRANITE
-ACCENT_TEXT = ALPENGLOW_DEEP
+ACCENT_TEXT = GOLD_DEEP
 ACCENT2_TEXT = VIOLET_DEEP
-ACCENT_GFX = ALPENGLOW
+ACCENT_GFX = GOLD
 
 # Marker styling on a white map panel: fill, stroke, radius, stroke width.
-# Fills are the on-light variants; the hairline stroke is paper, so dots stay
-# separate where they cluster instead of merging into one blob.
+# Matches 03_deliverables/maps/index.html Brand v5 Prism tokens.
 CAT = {
-    "Fabrication Facility": (ALPENGLOW, SUMMIT_NIGHT, 10.0, 2.6),
+    "Fabrication Facility": (GOLD, NAVY, 10.0, 2.6),
     "National Lab":         (ALPENGLOW_DEEP, WHITE, 6.5, 1.3),
-    "University Lab":       (LASER_VIOLET, WHITE, 6.5, 1.3),
-    "Innovation Campus":    (VIOLET_DEEP, WHITE, 6.0, 1.3),
-    "University Campus":    (VIOLET_BRIGHT, SUMMIT_NIGHT, 6.0, 1.3),
+    "University Lab":       (VIOLET_DEEP, WHITE, 6.5, 1.3),
+    "Innovation Campus":    (LINK, WHITE, 6.0, 1.3),
+    "University Campus":    (LASER_VIOLET, NAVY, 6.0, 1.3),
     "Transit Station":      (GRANITE, WHITE, 4.6, 1.2),
-    "Government Hall":      (SUMMIT_NIGHT, WHITE, 5.0, 1.2),
+    "Government Hall":      (GOLD_TINT, NAVY, 5.0, 1.4),
 }
 DRAW_ORDER = ["Transit Station", "Government Hall", "University Campus",
               "Innovation Campus", "University Lab", "National Lab",
@@ -197,16 +209,16 @@ def corridor_map(geojson_path):
     o = [f'<svg class="corridor" viewBox="0 0 {W:.0f} {H:.0f}" role="img" '
          f'aria-label="Map of the Photon Mountain corridor from Boulder to Denver with '
          f'{len(sites)} mapped sites in seven categories">']
-    # a warm dawn wash inside the line, the light the corridor is named for
+    # a warm Aspen Gold wash inside the line, the light the corridor is named for
     o.append('<defs><radialGradient id="dawn" cx="50%" cy="50%" r="50%">'
-             f'<stop offset="0%" stop-color="{ALPENGLOW}" stop-opacity="0.13"/>'
-             f'<stop offset="100%" stop-color="{ALPENGLOW}" stop-opacity="0"/>'
+             f'<stop offset="0%" stop-color="{GOLD}" stop-opacity="0.18"/>'
+             f'<stop offset="100%" stop-color="{GOLD}" stop-opacity="0"/>'
              '</radialGradient></defs>')
     xs = [p[0] for p in rp]; ys = [p[1] for p in rp]
     o.append(f'<ellipse cx="{sum(xs)/len(xs):.0f}" cy="{sum(ys)/len(ys):.0f}" '
              f'rx="{(max(xs)-min(xs))*0.85:.0f}" ry="{(max(ys)-min(ys))*0.62:.0f}" fill="url(#dawn)"/>')
-    o.append(f'<path d="{poly_path(rp)}" fill="rgba(86,54,214,0.05)" '
-             f'stroke="{VIOLET_DEEP}" stroke-width="2.2" stroke-linejoin="round"/>')
+    o.append(f'<path d="{poly_path(rp)}" fill="rgba(255,209,0,0.14)" '
+             f'stroke="{NAVY}" stroke-width="2.2" stroke-linejoin="round"/>')
 
     cities = [("BOULDER", 40.0150, -105.2705, "middle", 0, -26),
               ("GOLDEN", 39.7555, -105.2211, "end", -16, 4),
@@ -349,8 +361,8 @@ def comparison():
                                      (b, True, "PHOTON MOUNTAIN", "24.1 mi")):
         cx = (bx0 + bw / 2) if is_pm else (PAD + aw / 2)
         line = VIOLET_DEEP if is_pm else GRANITE
-        fill = "rgba(86,54,214,0.13)" if is_pm else "rgba(84,91,107,0.12)"
-        dotfill = VIOLET_DEEP if is_pm else SUMMIT_NIGHT
+        fill = "rgba(109,71,184,0.13)" if is_pm else "rgba(56,76,143,0.12)"
+        dotfill = VIOLET_DEEP if is_pm else NAVY
         pts = [(c["x"], c["y"]) for c in group]
         hp = buffered_hull(pts, 1.0 * K)
         body.append(f'<path d="{poly_path(hp)}" fill="{fill}" stroke="{line}" stroke-width="1.6"/>')
@@ -441,7 +453,7 @@ def timeline():
          'aria-label="Timeline of corridor milestones from 2023 to 2029, each dot colored by '
          'whether it is operating, opening in 2026, or on the horizon">']
     o.append(f'<rect x="{px(2026):.0f}" y="8" width="{px(2027)-px(2026):.0f}" height="{H-34:.0f}" '
-             f'fill="{DAWN_TINT}"/>')
+             f'fill="{GOLD_TINT}"/>')
     o.append(f'<path d="M{L},{AX:.0f} L{W-R},{AX:.0f}" stroke="{MUTED}" stroke-width="1.5"/>')
     for yr in range(2023, 2030):
         x = px(yr)
@@ -496,21 +508,20 @@ RIDGE = ("M0 210 L120 138 L188 168 L286 96 L372 150 L452 112 L548 172 L640 120 "
 
 
 def ridge():
-    """Dawn on the Front Range: the sun up behind a ridge drawn as a line, so the
-    masthead stays a light field instead of a dark mass."""
+    """Sunlit Front Range: Aspen Gold mist behind a ridge line, light-only ground."""
     return (f'<svg class="ridge" viewBox="0 0 1200 220" aria-hidden="true" preserveAspectRatio="none">'
             f'<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">'
-            f'<stop offset="0%" stop-color="{DAWN_TINT}" stop-opacity="0"/>'
-            f'<stop offset="100%" stop-color="{DAWN_TINT}" stop-opacity="1"/></linearGradient></defs>'
-            f'<circle cx="905" cy="152" r="92" fill="{ALPENGLOW}" fill-opacity="0.16"/>'
+            f'<stop offset="0%" stop-color="{GOLD_TINT}" stop-opacity="0"/>'
+            f'<stop offset="100%" stop-color="{GOLD_TINT}" stop-opacity="1"/></linearGradient></defs>'
+            f'<circle cx="905" cy="152" r="92" fill="{GOLD}" fill-opacity="0.28"/>'
             f'<path d="{RIDGE} L1200 220 L0 220 Z" fill="url(#sky)"/>'
-            f'<path d="{RIDGE}" fill="none" stroke="{VIOLET_DEEP}" stroke-opacity="0.45" stroke-width="1.6"/>'
+            f'<path d="{RIDGE}" fill="none" stroke="{GOLD_MARK}" stroke-opacity="0.65" stroke-width="1.6"/>'
             f'</svg>')
 
 
 def unit_row(cat, n):
     fill, stroke, _, _ = CAT[cat]
-    ring = SUMMIT_NIGHT if fill in (ALPENGLOW, VIOLET_BRIGHT) else fill
+    ring = NAVY if fill in (GOLD, GOLD_TINT, LASER_VIOLET) else fill
     dots = "".join(f'<span class="u" style="background:{fill};box-shadow:0 0 0 1px {ring}"></span>'
                    for _ in range(n))
     return (f'<li><span class="u-name">{cat}</span>'
@@ -528,10 +539,9 @@ _METRICS = {
     "panel-sub": (10, 0.60, 0.16), "pin": (12, 0.60, 0.0),
     "yr": (14, 0.60, 0.08), "ms": (14, 0.545, 0.0), "ms-sub": (11, 0.60, 0.0),
 }
-_TOKENS = {SUMMIT_NIGHT, SNOWFIELD, WHITE, GRANITE, ALPENGLOW, ALPENGLOW_DEEP,
-           LASER_VIOLET, VIOLET_BRIGHT, VIOLET_DEEP, DAWN_TINT, HAIRLINE, RULE_SOFT}
-# Accents that cannot carry text on Snowfield: Alpenglow 2.90, Violet Bright 3.19.
-_NEVER_TEXT = {ALPENGLOW, VIOLET_BRIGHT}
+_TOKENS = set(bt.COLOR.values())
+# Accents that cannot carry text on Snowfield: Gold (1.33), Alpenglow Glow, Violet Bright.
+_NEVER_TEXT = {GOLD, ALPENGLOW_GLOW, VIOLET_BRIGHT}
 
 
 def _box(x, w, anchor):
@@ -590,19 +600,24 @@ def build(root, out):
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family={FONT_DISPLAY.replace(" ", "+")}:wght@500;700&family={FONT_BODY.replace(" ", "+")}:wght@400;500;600&family={FONT_MONO.replace(" ", "+")}:wght@400;700&display=swap">
 <style>
-  /* Locked Photon Mountain palette, on-light variants.
-     Canonical: 01_doctrine/brand_identity.md. Single light theme on purpose:
-     the corridor's subject is light, so the field is light. */
+  /* Locked Brand v5 Prism palette, light-only (brand.lock.json).
+     Canonical: 01_doctrine/brand_identity.md. */
   :root {{
-    --summit-night: {SUMMIT_NIGHT};
+    color-scheme: only light;
+    --navy: {NAVY};
     --snowfield: {SNOWFIELD};
     --paper: {WHITE};
     --granite: {GRANITE};
+    --border: {BORDER};
+    --gold: {GOLD};
+    --gold-mark: {GOLD_MARK};
+    --gold-deep: {GOLD_DEEP};
+    --gold-tint: {GOLD_TINT};
     --alpenglow: {ALPENGLOW};
     --alpenglow-deep: {ALPENGLOW_DEEP};
     --laser-violet: {LASER_VIOLET};
-    --violet-bright: {VIOLET_BRIGHT};
     --violet-deep: {VIOLET_DEEP};
+    --link: {LINK};
     --dawn-tint: {DAWN_TINT};
     --hairline: {HAIRLINE};
     --rule-soft: {RULE_SOFT};
@@ -612,13 +627,13 @@ def build(root, out):
   }}
   * {{ box-sizing: border-box; }}
   body {{
-    margin: 0; background: var(--snowfield); color: var(--summit-night);
+    margin: 0; background: var(--snowfield); color: var(--navy);
     font-family: var(--body); font-size: 16px; line-height: 1.5;
     -webkit-font-smoothing: antialiased;
   }}
   .page {{ width: 100%; max-width: 1140px; margin: 0 auto; padding-inline: 20px; }}
-  a {{ color: var(--violet-deep); }}
-  a:focus-visible, .site:focus-visible {{ outline: 2px solid var(--alpenglow-deep); outline-offset: 3px; }}
+  a {{ color: var(--link); }}
+  a:focus-visible, .site:focus-visible {{ outline: 2px solid var(--navy); outline-offset: 3px; }}
   h2 {{ margin: 0; font-family: var(--display); font-weight: 700; }}
 
   .band {{ padding-block: 40px; border-top: 1px solid var(--hairline); }}
@@ -637,7 +652,7 @@ def build(root, out):
   }}
   .hero-in {{ position: relative; }}
   .lockup {{ display: flex; align-items: center; gap: 16px; margin-bottom: 20px; }}
-  .lockup svg {{ width: 50px; height: 40px; flex: none; }}
+  .lockup .crest {{ width: 48px; height: 48px; border-radius: 10px; flex: none; display: block; }}
   .lockup .nm {{
     font-family: var(--display); font-weight: 500; font-size: clamp(26px, 5vw, 38px);
     letter-spacing: -0.02em; line-height: 1;
@@ -645,9 +660,9 @@ def build(root, out):
   .tag {{
     font-family: var(--display); font-weight: 700; margin: 0;
     font-size: clamp(46px, 11vw, 112px); line-height: 0.95; letter-spacing: -0.04em;
-    color: var(--alpenglow-deep);
+    color: var(--gold-deep);
   }}
-  .tag span {{ color: var(--summit-night); }}
+  .tag span {{ color: var(--navy); }}
   .place {{
     font-family: var(--mono); font-size: 12px; letter-spacing: 0.16em;
     text-transform: uppercase; color: var(--granite); margin: 16px 0 0;
@@ -659,7 +674,7 @@ def build(root, out):
   .fig {{ background: var(--paper); padding: 20px 18px 16px; }}
   .fig .v {{
     font-family: var(--display); font-weight: 700; font-size: clamp(32px, 5vw, 46px);
-    line-height: 1; letter-spacing: -0.03em; color: var(--alpenglow-deep);
+    line-height: 1; letter-spacing: -0.03em; color: var(--gold-deep);
     font-variant-numeric: tabular-nums;
   }}
   .fig .l {{ font-size: 14px; margin-top: 8px; }}
@@ -673,13 +688,13 @@ def build(root, out):
   .corridor .city {{ font-family: var(--mono); font-size: 22px; letter-spacing: 0.18em; fill: {GRANITE}; }}
   .corridor .scale {{ font-family: var(--mono); font-size: 15px; letter-spacing: 0.12em; fill: {GRANITE}; }}
   .corridor .site {{ cursor: pointer; }}
-  .corridor .site:hover, .corridor .site.on {{ stroke: {SUMMIT_NIGHT}; stroke-width: 3; }}
+  .corridor .site:hover, .corridor .site.on {{ stroke: {NAVY}; stroke-width: 3; }}
   .cap {{
     font-family: var(--mono); font-size: 11.5px; color: var(--granite);
     border-top: 1px solid var(--rule-soft); margin-top: 10px; padding: 10px 2px 12px;
     min-height: 3.4em;
   }}
-  .cap b {{ display: block; font-family: var(--body); font-size: 14px; color: var(--summit-night); }}
+  .cap b {{ display: block; font-family: var(--body); font-size: 14px; color: var(--navy); }}
 
   .units {{ list-style: none; margin: 0 0 18px; padding: 0; display: flex; flex-direction: column; gap: 12px; }}
   .units li {{ display: grid; grid-template-columns: 1fr auto; gap: 4px 10px; }}
@@ -689,10 +704,10 @@ def build(root, out):
   .u {{ width: 9px; height: 9px; border-radius: 50%; display: block; }}
   .go {{
     display: inline-block; font-family: var(--mono); font-size: 11.5px; letter-spacing: 0.1em;
-    text-transform: uppercase; color: var(--alpenglow-deep); border: 1px solid var(--alpenglow-deep);
+    text-transform: uppercase; color: var(--navy); background: var(--gold); border: 1px solid var(--gold-mark);
     padding: 10px 14px; text-decoration: none;
   }}
-  .go:hover {{ background: var(--alpenglow-deep); color: var(--paper); }}
+  .go:hover {{ background: var(--gold-tint); color: var(--navy); }}
 
   /* comparison + timeline */
   .compare, .timeline {{ display: block; width: 100%; height: auto; max-width: 100%; }}
@@ -720,9 +735,9 @@ def build(root, out):
 
   /* footer */
   .foot {{ padding-block: 34px 56px; border-top: 1px solid var(--hairline); }}
-  .foot .guard {{ margin: 0; max-width: 60ch; font-size: 15px; color: var(--summit-night); }}
+  .foot .guard {{ margin: 0; max-width: 60ch; font-size: 15px; color: var(--navy); }}
   .foot .src {{ font-family: var(--mono); font-size: 11px; line-height: 1.7; color: var(--granite); margin: 18px 0 0; }}
-  .foot .src b {{ color: var(--summit-night); font-weight: 400; }}
+  .foot .src b {{ color: var(--navy); font-weight: 400; }}
 
   @media (max-width: 760px) {{
     .map-grid {{ grid-template-columns: 1fr; }}
@@ -738,10 +753,7 @@ def build(root, out):
     {ridge()}
     <div class="hero-in">
       <div class="lockup">
-        <svg viewBox="0 0 200 160" role="img" aria-label="Photon Mountain Summit Sun mark">
-          <circle cx="100" cy="100" r="40" fill="{ALPENGLOW}"></circle>
-          <polygon points="100,90 150.8,150 49.2,150" fill="{SUMMIT_NIGHT}"></polygon>
-        </svg>
+        <img class="crest" src="../../01_doctrine/brand_assets/brand/photon-mountain-512.png" alt="Photon Mountain dragon crest" width="48" height="48">
         <div class="nm">Photon Mountain</div>
       </div>
       <p class="tag">Build<br><span>with</span> light.</p>

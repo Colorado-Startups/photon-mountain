@@ -1,0 +1,12 @@
+{
+  "comment": "Pinned Colorado-Startups/brand release (v5.12.0, Decisions 68, 69, 72, 76, 105, 147, and 149). 04_tools/brand_tokens.py reads 01_doctrine/brand_assets/brand/tokens.json and --self-test verifies every pinned file SHA-256 against this lock.",
+  "repo": "Colorado-Startups/brand",
+  "tag": "v5.12.0",
+  "commit": "7387d5895701a5f11f18154eaedf28bb1d396f8d",
+  "files": {
+    "dist/tokens.json": "db4a27e3d2d1fdd226f0bf92983dd4fd20eddd608ad838a55e755ca59cb70898",
+    "dist/crests/photon-mountain-512.png": "eee68746866b23c3ff4f9af2a953b6c618bc8285a7573f6e5045823f4a7fcbc3",
+    "dist/crests/photon-mountain-seal-512.png": "8d8af8b0ff35c100893472769092ecac093e42e377258dbdb66fa177601de530",
+    "dist/favicons/photon-mountain/favicon.ico": "b1ba9de8f257288ab6a03ef04b57f2e3b395115ee7831fc651d5b2686fabe3bb"
+  }
+}

@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Photon Mountain corridor map</title>
 <meta name="description" content="The Photon Mountain corridor on Colorado's Front Range: the road-drawn boundary and 53 sites built with light, energy and compute, each with its note.">
+<link rel="icon" href="favicon.ico">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/maplibre-gl/5.24.0/maplibre-gl.css" integrity="sha384-uTttxo/aOKbdE5RlD/SPzSDoDmNvGlUYPjONi2MN/b7c9HPSvW07OIuyP7uL6jxK" crossorigin="anonymous">
 <style>
 /*
@@ -19,59 +20,24 @@
 @font-face{font-family:'Space Mono';font-weight:400;font-style:normal;font-display:swap;src:url('fonts/SpaceMono-Regular.ttf') format('truetype')}
 @font-face{font-family:'Space Mono';font-weight:700;font-style:normal;font-display:swap;src:url('fonts/SpaceMono-Bold.ttf') format('truetype')}
 /*
-  Every hex below is a token from 04_tools/brand_tokens.py: the ten COLOR_*
-  palette values, plus ROLE rule_hairline (#D9DBDE) and the two derived on-dark
-  text roles (#D5D6DA, #B8BAC2). No other hex appears in this file.
-  Marker styling follows MAP_NOTES.md revision 7x (the Felt map), with the
-  on-light variant swapped in where a dot would fall under 3:1 on the light
-  basemap. The contrast record is in MAP_NOTES.md revision 8.
+  Every hex below is a Brand v5 Prism token from 04_tools/brand_tokens.py
+  (Colorado-Startups/brand@v5.12.0, pinned in brand.lock.json). Light grounds
+  only (Decision 69); Navy #001970 is the darkest color anywhere (Decision 68).
 */
 :root{
-  color-scheme: light;
-  --ground:#F6F7FB; --surface:#FFFFFF; --edge:#D9DBDE;
-  --text:#131A33; --dim:#545B6B; --link:#5636D6; --mark-peak:#131A33;
-  --line:#7B5CFF; --casing:#131A33;
-  --hs-shadow:#545B6B; --hs-highlight:#FFFFFF; --hs-accent:#545B6B; --hs-exag:0.35;
-  --f-natlab:#C43C1C; --r-natlab:#FFFFFF;
-  --f-univlab:#7B5CFF; --r-univlab:#FFFFFF;
-  --f-fab:#FFE9E2; --r-fab:#C43C1C;
-  --f-innov:#8F75FF; --r-innov:#FFFFFF;
-  --f-campus:#5636D6; --r-campus:#8F75FF;
-  --f-gov:#F6F7FB; --r-gov:#131A33;
-  --f-transit:#545B6B; --r-transit:#F6F7FB;
-  --bar-pm:#7B5CFF; --bar-sv:#545B6B;
-}
-@media (prefers-color-scheme: dark){
-  :root:not([data-theme="light"]){
-    color-scheme: dark;
-    --ground:#131A33; --surface:#131A33; --edge:#545B6B;
-    --text:#FFFFFF; --dim:#D5D6DA; --link:#8F75FF; --mark-peak:#F6F7FB;
-    --line:#8F75FF; --casing:#131A33;
-    --hs-shadow:#131A33; --hs-highlight:#545B6B; --hs-accent:#131A33; --hs-exag:0.6;
-    --f-natlab:#FF5A36; --r-natlab:#131A33;
-    --f-univlab:#7B5CFF; --r-univlab:#131A33;
-    --f-fab:#FFE9E2; --r-fab:#FF5A36;
-    --f-innov:#8F75FF; --r-innov:#131A33;
-    --f-campus:#5636D6; --r-campus:#8F75FF;
-    --f-gov:#F6F7FB; --r-gov:#131A33;
-    --f-transit:#545B6B; --r-transit:#F6F7FB;
-    --bar-pm:#8F75FF; --bar-sv:#B8BAC2;
-  }
-}
-:root[data-theme="dark"]{
-  color-scheme: dark;
-  --ground:#131A33; --surface:#131A33; --edge:#545B6B;
-  --text:#FFFFFF; --dim:#D5D6DA; --link:#8F75FF; --mark-peak:#F6F7FB;
-  --line:#8F75FF; --casing:#131A33;
-  --hs-shadow:#131A33; --hs-highlight:#545B6B; --hs-accent:#131A33; --hs-exag:0.6;
-  --f-natlab:#FF5A36; --r-natlab:#131A33;
-  --f-univlab:#7B5CFF; --r-univlab:#131A33;
-  --f-fab:#FFE9E2; --r-fab:#FF5A36;
-  --f-innov:#8F75FF; --r-innov:#131A33;
-  --f-campus:#5636D6; --r-campus:#8F75FF;
-  --f-gov:#F6F7FB; --r-gov:#131A33;
-  --f-transit:#545B6B; --r-transit:#F6F7FB;
-  --bar-pm:#8F75FF; --bar-sv:#B8BAC2;
+  color-scheme: only light;
+  --ground:#F2F4F8; --surface:#FFFFFF; --edge:#D6DAE8; --border:#6675A9;
+  --text:#001970; --dim:#384C8F; --link:#0568A4;
+  --line:#9E8107; --fill:#FFD100; --casing:#001970;
+  --hs-shadow:#6675A9; --hs-highlight:#FFFFFF; --hs-accent:#384C8F; --hs-exag:0.35;
+  --f-natlab:#9A4901; --r-natlab:#FFFFFF;
+  --f-univlab:#6D47B8; --r-univlab:#FFFFFF;
+  --f-fab:#FFD100; --r-fab:#001970;
+  --f-innov:#0568A4; --r-innov:#FFFFFF;
+  --f-campus:#926FE3; --r-campus:#001970;
+  --f-gov:#FAF3DD; --r-gov:#001970;
+  --f-transit:#384C8F; --r-transit:#FFFFFF;
+  --bar-pm:#9E8107; --bar-sv:#6675A9;
 }
 *{box-sizing:border-box}
 html,body{height:100%;margin:0}
@@ -94,7 +60,7 @@ aside{width:360px;max-width:100%;background:var(--surface);border-left:1px solid
 .legend input{accent-color:var(--link);width:16px;height:16px;margin:0}
 .dot{width:13px;height:13px;border-radius:50%;flex:0 0 auto;border-style:solid}
 .count{margin-left:auto;font:400 .78rem 'Space Mono',ui-monospace,monospace;color:var(--dim)}
-.swatch-line{width:18px;height:12px;border:2px solid var(--line);border-radius:3px;background:color-mix(in srgb,var(--line) 18%,transparent);flex:0 0 auto}
+.swatch-line{width:18px;height:12px;border:2px solid var(--line);border-radius:3px;background:color-mix(in srgb,var(--fill) 22%,transparent);flex:0 0 auto}
 .hint{font-size:.8rem;color:var(--dim);margin:10px 0 0}
 .controls{display:flex;gap:8px;flex-wrap:wrap}
 .controls button{font:400 .76rem 'Space Mono',ui-monospace,monospace;background:var(--ground);color:var(--text);border:1px solid var(--edge);padding:7px 10px;cursor:pointer;border-radius:4px}
@@ -136,10 +102,7 @@ aside{width:360px;max-width:100%;background:var(--surface);border-left:1px solid
 </head>
 <body>
 <header>
-  <svg width="32" height="32" viewBox="0 0 200 200" role="img" aria-label="Summit Sun, the Photon Mountain mark">
-    <circle cx="100" cy="100" r="55" fill="#FF5A36"></circle>
-    <polygon points="30,165 100,85 170,165" fill="var(--mark-peak)"></polygon>
-  </svg>
+  <img src="crest.png" width="36" height="36" alt="Photon Mountain crest: a white dragon on gold" style="border-radius:6px;flex:0 0 auto">
   <div>
     <h1>Photon Mountain corridor</h1>
     <div class="sub">Boulder &middot; Golden &middot; Arvada &middot; Denver</div>
@@ -234,13 +197,9 @@ aside{width:360px;max-width:100%;background:var(--surface);border-left:1px solid
     'NLR Flatirons Control Center',
   ];
   const TIER_ZOOM = 14;
-  const STYLES = { light: 'https://tiles.openfreemap.org/styles/positron', dark: 'https://tiles.openfreemap.org/styles/dark' };
+  // Brand v5 (Decision 69): light basemap only.
+  const STYLE_LIGHT = 'https://tiles.openfreemap.org/styles/positron';
   const css = name => getComputedStyle(document.documentElement).getPropertyValue(name).trim();
-  const scheme = () => {
-    const t = document.documentElement.dataset.theme;
-    if (t === 'dark' || t === 'light') return t;
-    return matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-  };
   const status = document.getElementById('status');
   const notices = [];
   const say = msg => {
@@ -256,12 +215,12 @@ aside{width:360px;max-width:100%;background:var(--surface);border-left:1px solid
   };
   const catOf = id => CATS.find(c => c.id === id);
 
-  let data = null, current = scheme();
+  let data = null;
   const visible = new Set(CATS.map(c => c.id));
 
   const map = new maplibregl.Map({
     container: 'map',
-    style: STYLES[current],
+    style: STYLE_LIGHT,
     center: [-105.14, 39.87],
     zoom: 9.6,
     attributionControl: { compact: true },
@@ -303,13 +262,13 @@ aside{width:360px;max-width:100%;background:var(--surface);border-left:1px solid
     map.addSource('pm', { type: 'geojson', data, attribution: 'Corridor data &copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>, ODbL' });
     const ring = ['==', ['geometry-type'], 'Polygon'];
     const join = { 'line-join': 'round', 'line-cap': 'round' };
-    // The boundary: a fill and three strokes, all under the basemap's place names.
+    // The boundary: Aspen Gold fill and glow, Navy casing, Gold Mark line.
     map.addLayer({ id: 'boundary-fill', type: 'fill', source: 'pm', filter: ring,
-      paint: { 'fill-color': css('--line'), 'fill-opacity': 0.18 } }, before);
+      paint: { 'fill-color': css('--fill'), 'fill-opacity': 0.22 } }, before);
     map.addLayer({ id: 'boundary-glow', type: 'line', source: 'pm', filter: ring, layout: join,
-      paint: { 'line-color': css('--line'), 'line-width': 14, 'line-blur': 6, 'line-opacity': 0.45 } }, before);
+      paint: { 'line-color': css('--fill'), 'line-width': 14, 'line-blur': 6, 'line-opacity': 0.35 } }, before);
     map.addLayer({ id: 'boundary-casing', type: 'line', source: 'pm', filter: ring, layout: join,
-      paint: { 'line-color': css('--casing'), 'line-width': 5.5, 'line-opacity': 0.6 } }, before);
+      paint: { 'line-color': css('--casing'), 'line-width': 5.5, 'line-opacity': 0.65 } }, before);
     map.addLayer({ id: 'boundary-line', type: 'line', source: 'pm', filter: ring, layout: join,
       paint: { 'line-color': css('--line'), 'line-width': 3 } }, before);
     const paint = () => ({
@@ -419,11 +378,6 @@ aside{width:360px;max-width:100%;background:var(--surface);border-left:1px solid
   });
   document.getElementById('btn-fit').addEventListener('click', fitAll);
   document.getElementById('btn-nlr').addEventListener('click', () => map.flyTo({ center: [-105.1735, 39.7415], zoom: 15.2, speed: 1.4 }));
-
-  // Follow the viewer's theme, from the system setting or a data-theme stamp.
-  const restyle = () => { const s = scheme(); if (s === current) return; current = s; map.setStyle(STYLES[s], { diff: false }); };
-  matchMedia('(prefers-color-scheme: dark)').addEventListener('change', restyle);
-  new MutationObserver(restyle).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
 
   // A marker outside the seven categories is drawn nowhere, so name it here.
   // A roster change that adds a category then shows up on the page.

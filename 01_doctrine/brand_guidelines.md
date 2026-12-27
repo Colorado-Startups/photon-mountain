@@ -1,7 +1,7 @@
-# Photon Mountain · Brand guidelines (v1)
-*How to apply the Photon Mountain brand, written so a designer or partner can work without the steward in the room. Created 2026-07-05. The strategy behind these rules lives in `brand_identity.md`, which stays canonical: if the two files disagree, the identity doc wins and this file gets fixed.*
+# Photon Mountain · Brand guidelines (v5)
+*How to apply the Photon Mountain brand, written so a designer or partner can work without the steward in the room. Updated 2026-12-27 for Brand v5 (`Colorado-Startups/brand@v5.12.0`, pinned in `brand.lock.json`). The canonical record lives in `brand_identity.md`: if the two files disagree, `brand_identity.md` wins and this file gets fixed.*
 
-**Status: internal until sign-off for external use.** The identity decisions are locked (tagline and mark included, 2026-07-05); final polished assets get cut at PT-6.
+**Status: Brand v5 active.** Values and mark assets are pinned in `brand.lock.json` and read directly from `01_doctrine/brand_assets/brand/tokens.json` by `04_tools/brand_tokens.py`.
 
 ---
 
@@ -31,65 +31,75 @@ Full conventions in `voice.md`; the lexicon and tone layer in `brand_identity.md
 
 - Write **Photon Mountain**: two words, both capitalized, never hyphenated.
 - Do not abbreviate in external copy: no "PM," no "PhoMo."
-- Programs are named under the master brand: "Photon Mountain [Program]." No sub-brand gets its own logo in v1.
-- Domains: photonmountain.co for the site (registered 2026-11-16), plus photonmountain.com and photonmountain.org.
-- Footer: two lines, in this order and these exact words. First "a Colorado Startups project", then "A joint effort with Colorado Compute". Set both in Inter Regular in the secondary text color. Never call the two a coalition, and never merge their marks.
+- Programs are named under the master brand: "Photon Mountain [Program]." No sub-brand gets its own logo.
+- Domains: `photonmountain.co` for the live site (registered 2026-11-16), plus `photonmountain.com` and `photonmountain.org`.
+- Footer: **"Built jointly by Colorado Startups and Colorado Compute."** Colorado Startups first, set in Inter Regular in Granite (`#384C8F`) on light grounds. Type only; never merge their marks, and never call them a coalition (Brand Decision 76).
 
-## 4. The mark: Summit Sun (locked 2026-07-05)
+## 4. The mark: White Dragon Crest (Brand v5, Decisions 72 and 105)
 
-The mark is the peak in front of a rising light: a solid alpenglow disc behind an isosceles summit. Approved draft SVGs are in `brand_assets/` (`concept_d_summit_sun.svg` and the one-color variant); final polished assets come from PT-6.
+The mark is the **white dragon crest**: a white dragon on a single Aspen Gold (`#FFD100`) field with gold rays and a thick Navy (`#001970`) outline. It replaces the retired v1 Summit Sun mark (kept in `brand_assets/` as history only).
 
-Construction rules, which final assets must follow:
+Pinned files in `01_doctrine/brand_assets/brand/` (verified against `brand.lock.json`):
 
-- Disc: a solid circle, the rising light.
-- Peak: an isosceles triangle in front, base about 1.27 times the disc's diameter, apex on the disc's vertical center line, just above the disc's center.
-- The disc's top rim stays clearly visible above the apex; the peak hides the disc's lower rim.
-- Clear space: half the disc's diameter on all sides. Minimum size: 16 px tall on screen.
-- Full-color: Alpenglow disc with Snowfield peak on dark; Alpenglow disc with Summit Night peak on light.
-- One-color rule: disc becomes an outline, peak stays solid, both in one palette color.
+- Full-color crest: `photon-mountain-512.png`
+- Flat one-color navy seal (for small sizes and monochrome use): `photon-mountain-seal-512.png`
+- Favicon: `favicon.ico`
 
-Never: add rays, add gradients, add a prism or refracted beam, tilt the mark, put the peak behind the disc, or recolor outside the palette.
+Placement rules:
+
+- Sit the crest on light grounds only (`#FFFFFF`, `#F2F4F8`, `#FAF3DD`, `#EBF5FE`). There is no reversed dark-ground lockup in Brand v5.
+- Clear space: generous margin around the crest. Minimum size: 24 px for the full-color crest; use the flat navy seal where detail gets tight.
+
+Never: use the retired Summit Sun on new work, add black drop shadows, stretch or tilt the crest, recolor outside the palette, or place the crest on a dark ground.
 
 ## 5. The wordmark
 
-"Photon Mountain" in Space Grotesk Medium, both words initial-capped, single line, tracking a touch tighter than default (exact value set when the final wordmark is cut). Lockups: horizontal (mark left, wordmark right, mark height 1.6 times cap height) and stacked (mark centered above). Wordmark-only is fine where the mark already appeared.
+"Photon Mountain" in Space Grotesk Medium, both words initial-capped, single line, tracking `-0.01em`. Lockups: horizontal (crest left, wordmark right) and stacked (crest centered above). Wordmark-only is fine where the crest already appeared.
 
-## 6. Color
+## 6. Color (Brand v5 Prism, light only)
 
-The palette is light-derived and locally true: alpenglow on the peaks at dawn, a violet laser line, the night sky over the summit, snowfield, granite. Gold joined on 2026-11-16: the gold of full sun.
+White light is the source, and **Navy `#001970`** (State Blue) is the darkest color anywhere (Decision 68). **Light grounds only**: there is no dark theme and no dark surface (Decision 69). Shadows use navy alpha (`rgb(0 25 112 / 0.16)`), never black (`#000`).
 
-| Token | Hex | Role |
-|---|---|---|
-| Summit Night | `#131A33` | Primary. Dark surfaces, body text on light. |
-| Snowfield | `#F6F7FB` | Light surface. |
-| White | `#FFFFFF` | Paper. |
-| Granite | `#545B6B` | Secondary text, rules, captions. |
-| Alpenglow | `#FF5A36` | Signature accent. Graphic use on light; accent text on dark. |
-| Alpenglow Deep | `#C43C1C` | Alpenglow as text on light surfaces. |
-| Laser Violet | `#7B5CFF` | Second accent. Graphic use; large text only on white. |
-| Violet Bright | `#8F75FF` | Violet as text on dark surfaces. |
-| Violet Deep | `#5636D6` | Violet as text on light surfaces. |
-| Dawn Tint | `#FFE9E2` | Soft warm background tint. |
-| Gold | `#F2B233` | Third accent. Graphic only: fills, rules, map and chart marks. Never text. |
-| Gold Deep | `#8A6212` | Gold as text on light surfaces. |
-| Gold Tint | `#FFF3D6` | Soft gold background tint. |
+White and **Aspen Gold** (`#FFD100`) lead Photon Mountain. **Alpenglow** and **Laser Violet** carry forward as Prism accents. **Granite** (`#384C8F`) is tinted toward navy. All hexes resolve from `01_doctrine/brand_assets/brand/tokens.json` via `04_tools/brand_tokens.py`.
 
-Pairing rules (contrast computed 2026-07-05, WCAG 2.1 method; ratios in `brand_identity.md`):
+| Token | Hex | Prism step | Role |
+|---|---|---|---|
+| Navy | `#001970` | `navy` | Darkest color floor. Body text, keylines, outlines, text on Gold. |
+| Snowfield | `#F2F4F8` | `surface` | Light ground. |
+| Surface Raised | `#E6E8F1` | `surface-2` | Raised light band or hover surface. |
+| White | `#FFFFFF` | `light` | Paper and primary ground. |
+| Granite | `#384C8F` | `text-dim` | Secondary text, captions, rules. |
+| Border | `#6675A9` | `border` | Form fields and UI boundaries. |
+| Rule Hairline | `#D6DAE8` | `rule` | Decorative hairline rules only. |
+| Gold | `#FFD100` | `aspen-gold.glow` | Lead fill and highlight behind Navy text. Never text. |
+| Gold Mark | `#9E8107` | `aspen-gold.mark` | Gold strokes, borders, map lines, and chart marks. |
+| Gold Deep | `#786101` | `aspen-gold.ink` | Gold as text on light grounds. |
+| Gold Tint | `#FAF3DD` | `aspen-gold.mist` | Soft gold ground tint. |
+| Alpenglow | `#D26600` | `alpenglow.mark` | Accent graphics, borders, and large text on light. |
+| Alpenglow Glow | `#FF9B5A` | `alpenglow.glow` | Soft warm fill behind Navy text. Never text on light. |
+| Alpenglow Deep | `#9A4901` | `alpenglow.ink` | Alpenglow as text on light grounds. |
+| Dawn Tint | `#FEF0E9` | `alpenglow.mist` | Soft warm ground tint. |
+| Laser Violet | `#926FE3` | `columbine.mark` | Secondary accent graphics, borders, and large text on light. |
+| Violet Bright | `#B296FF` | `columbine.glow` | Soft violet fill behind Navy text. Never text on light. |
+| Violet Deep | `#6D47B8` | `columbine.ink` | Violet as text on light grounds. |
+| Violet Tint | `#F4F1FF` | `columbine.mist` | Soft violet ground tint. |
+| Link | `#0568A4` | `bluebird.ink` | Underlined links on light grounds. |
+| Bluebird Mist | `#EBF5FE` | `bluebird.mist` | Light band ground (replaces former night bands). |
 
-- Body text is always Summit Night on White, Snowfield, or Dawn Tint, or White/Snowfield on Summit Night.
-- Secondary text is Granite on light surfaces.
-- Accent text on light surfaces uses the Deep variants (Alpenglow Deep, Violet Deep).
-- Accent text on Summit Night uses Alpenglow or Violet Bright.
-- Alpenglow `#FF5A36` and Laser Violet `#7B5CFF` on white: graphics and large text only, never body text.
-- One Alpenglow moment per piece. Alpenglow is the loud thing; everything else stays quiet.
-- Gold `#F2B233` never carries text. On Summit Night it works for any graphic. On light surfaces it is decoration only, so a meaningful mark uses Gold Deep.
-- Gold text uses Gold Deep on White, Snowfield, or Gold Tint. Body text on Gold Tint is Summit Night.
+Pairing rules (WCAG 2.1 ratios verified in `brand_identity.md` and `04_tools/brand_tokens.py --self-test`):
 
-Never: use turquoise, pine green, or Colorado flag gold `#FFD100` (the Colorado AI palette is prohibited here); set body text in any accent color; place Alpenglow text on Dawn Tint.
+- Body text is always Navy (`#001970`) on White, Snowfield, Gold Tint, Gold, Dawn Tint, or Bluebird Mist.
+- Secondary text is Granite (`#384C8F`) on light grounds.
+- Accent text on light uses the ink steps: Gold Deep (`#786101`), Alpenglow Deep (`#9A4901`), Violet Deep (`#6D47B8`), or Link (`#0568A4`).
+- Aspen Gold (`#FFD100`) never carries text (1.46 on White); use it as a fill under Navy text (10.47) or as decoration. Meaningful gold strokes use Gold Mark (`#9E8107`).
+- Violet Bright (`#B296FF`) never carries text on light (2.41 on White); use Violet Deep (`#6D47B8`) for text on light.
+- The Colorado flag-gold (`#FFD100`) ban is lifted on record (Brand v5, `plan-r4.md` section 13, row 6).
+
+Never: use dark grounds, dark mode, or `#000` shadows; use Colorado AI's turquoise or pine-green palette; or set body text in an accent color.
 
 ## 7. Typography
 
-All families are open-source (SIL Open Font License) and on Google Fonts, so any partner can install them free.
+All families are open-source (SIL Open Font License) and on Google Fonts, so any partner can install them free. Regions keep their own typefaces (Brand Decision 11).
 
 | Role | Family | Weights |
 |---|---|---|
@@ -97,18 +107,18 @@ All families are open-source (SIL Open Font License) and on Google Fonts, so any
 | Body and UI | Inter | Regular 400, Medium 500, SemiBold 600 |
 | Data, figures, code | Space Mono | Regular 400, Bold 700 |
 
-Scale guidance: display 40 to 64, headline 24 to 32, body 10.5 to 12 (print points) or 16 to 18 (web px), captions in Granite. On the web, use the eight rem steps, `step0` to `step7` (14, 16, 18, 24, 32, 40, 48 and 64 px), from `tokens.css`. Never substitute look-alike fonts, and never use IBM Plex, Work Sans, or JetBrains Mono (the Colorado AI set).
+Scale guidance: display 40 to 64, headline 24 to 32, body 10.5 to 12 (print points) or 16 to 18 (web px), captions in Granite. On the web, use the eight rem steps, `step0` to `step7` (14, 16, 18, 24, 32, 40, 48, and 64 px), from `tokens.css`. Never substitute look-alike fonts, and never use IBM Plex, Work Sans, or JetBrains Mono (the Colorado AI set).
 
 ## 8. Imagery and iconography
 
-- Photography: real corridor places and instruments over stock. Night-and-light imagery (labs, laser lines, ridgelines at dawn) fits the palette.
+- Photography: real corridor places and instruments over stock. Sunlit Front Range labs, optics benches, and ridgelines fit the light-only Brand v5 palette; keep pixels above the Navy `#001970` floor.
 - No generic circuit-board art, no AI-slop cityscapes, no stock handshakes.
-- Iconography: geometric line icons, 2 px stroke, rounded joins, one palette color at a time.
+- Iconography: geometric line icons, 2 px stroke, rounded joins, single palette color at a time.
 - Every image of a real facility must match its honest status: do not picture a rendering as a built thing without a label.
 
 ## 9. Layout
 
-Generous margins. Summit Night or White fields. Rules and captions in Granite. One Alpenglow moment per piece. Data in Space Mono. Attribution line on any piece that states a figure.
+Generous margins. White, Snowfield, Gold Tint, or Bluebird Mist fields only. Rules and captions in Granite or Rule Hairline. Shadows in navy alpha (`rgb(0 25 112 / 0.16)`), never black. Data in Space Mono. Attribution line on any piece that states a figure.
 
 ## 10. Correct and incorrect
 
@@ -118,23 +128,25 @@ Generous margins. Summit Night or White fields. Rules and captions in Granite. O
 | "A photonic-integrated-circuit fab is planned for Arvada, targeted for 2026 (Elevate Quantum)." | "Arvada's operating fab..." |
 | "NLR (formerly NREL)" on first reference. | "NREL" or bare "NLR" on first reference. |
 | "The Colorado Photonics Industry Association cites roughly 250 photonics companies statewide." | "Colorado has 250 photonics companies." |
-| The mark in one palette color, clear space respected. | The mark with a gradient, rays, or a prism beam. |
+| Dragon crest on White, Snowfield, or Gold Tint with clear space. | Retired Summit Sun on a dark panel or with a `#000` shadow. |
 | "Come build with light." | "Join the revolution!" |
 
 ## 11. Using the brand (usage policy, v2)
 
-- Anyone may use the Photon Mountain name, wordmark, Summit Sun mark and palette, for any purpose, with no approval needed (Paul, 2026-11-12).
+- Anyone may use the Photon Mountain name, wordmark, dragon crest, retired Summit Sun mark, and palette for any purpose, with no approval needed (Paul, 2026-11-12).
 - This document is guidance, not a condition of use. Following it keeps the mark recognizable.
 - The steward is Paul; brand decisions and changes are recorded in `brand_identity.md`'s changelog.
 
 ## 12. Decision record
 
+- **Brand v5 (2026-12-27):** synced to `Colorado-Startups/brand@v5.12.0` (`brand.lock.json`, Decisions 68, 69, 72, 76, 105, 147, and 149). White dragon crest replaces Summit Sun; light-only Prism palette with Navy `#001970` floor and Aspen Gold `#FFD100` leading.
 - **Tagline:** locked 2026-07-05. Master "Build with light."; supporting "The era of intelligence, built with light." Usage rule in section 1.
-- **The mark:** locked 2026-07-05. Summit Sun, picked from a four-concept review (`brand_identity.md` section 0). The explorations stay in `brand_assets/` as the record.
+- **Retired mark:** Summit Sun, picked 2026-07-05 from a four-concept review (`brand_identity.md` section 0), remains in `brand_assets/` as history.
 
 ## Changelog
 
-- 2026-11-16 · Gold joins the palette (section 6), with the web type steps (section 7), the domain photonmountain.co and the two footer lines (section 3).
+- 2026-12-27 · Updated to Brand v5 (`Colorado-Startups/brand@v5.12.0`): white dragon crest, light-only Prism palette, Navy `#001970` floor, Aspen Gold `#FFD100` lead fill, Granite `#384C8F`, navy-alpha shadows, flag-gold ban lifted, and Decision 76 footer line.
+- 2026-11-16 · Gold joined the v1 palette (section 6), with web type steps (section 7), domain `photonmountain.co`, and the v1 two-line footer (section 3).
 - 2026-11-12 · Section 11 now usage policy v2: nothing is reserved, and no approval is needed.
 - 2026-07-05 · Tagline system and Summit Sun mark locked; sections 1, 4, and 12 updated to match.
-- 2026-07-05 · v1 drafted (external-ready form, internal until sign-off). Tagline and final mark pending.
+- 2026-07-05 · v1 drafted (external-ready form, internal until sign-off).

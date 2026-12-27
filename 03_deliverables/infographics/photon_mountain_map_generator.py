@@ -67,11 +67,11 @@ BAND_BASE = _rgb(BT.COLOR_LASER_VIOLET)
 BLUE_BASE = BAND_BASE       # retained name: the compositing code reads this
 BAND_ALPHA = 0.22
 PAPER = _rgb(BT.COLOR_SNOWFIELD)    # the compositing background
-SLATE = BT.COLOR_SUMMIT_NIGHT       # uniform dark dots
-SLATE_RGB = _rgb(BT.COLOR_SUMMIT_NIGHT)
-GOLD = BT.COLOR_ALPENGLOW           # accent marks (the capital star is retired)
-GOLD_INK = BT.COLOR_ALPENGLOW_DEEP  # accent as a stroke or small mark
-INK = BT.COLOR_SUMMIT_NIGHT
+SLATE = BT.COLOR_NAVY               # uniform navy dots (Brand v5 floor)
+SLATE_RGB = _rgb(BT.COLOR_NAVY)
+GOLD = BT.COLOR_GOLD                # Aspen Gold fill
+GOLD_INK = BT.COLOR_GOLD_DEEP       # Gold as text or small mark on light
+INK = BT.COLOR_NAVY
 STONE = BT.COLOR_GRANITE
 PAPER_HEX = BT.COLOR_SNOWFIELD   # same value as PAPER, as a hex string
 
@@ -388,7 +388,7 @@ h1{font-family:'Space Grotesk',Georgia,serif;font-size:27px;font-weight:700;
 .rgn{position:absolute;inset:0;pointer-events:none;}
 .dot{position:absolute;width:9px;height:9px;border-radius:50%%;background:%(ink)s;
   border:1.5px solid %(paper)s;transform:translate(-50%%,-50%%);
-  box-shadow:0 0 0 1px rgba(19,26,51,0.25);}
+  box-shadow:0 0 0 1px rgb(0 25 112 / 0.25);}
 .dot.big{width:12px;height:12px;}
 .star{position:absolute;transform:translate(-50%%,-50%%);color:%(accent)s;font-size:23px;
   line-height:1;-webkit-text-stroke:0.6px %(accent_ink)s;}
@@ -407,7 +407,7 @@ h1{font-family:'Space Grotesk',Georgia,serif;font-size:27px;font-weight:700;
 .legend{display:flex;gap:24px;flex-wrap:wrap;margin-bottom:20px;font-size:13px;}
 .legend .it{display:flex;align-items:center;gap:8px;}
 .sw{width:15px;height:15px;border-radius:50%%;border:1.5px solid %(paper)s;
-  box-shadow:0 0 0 1px rgba(0,0,0,0.10);}
+  box-shadow:0 0 0 1px rgb(0 25 112 / 0.16);}
 .star-lg{color:%(accent)s;font-size:17px;line-height:1;-webkit-text-stroke:0.5px %(accent_ink)s;}
 .caption{font-size:14px;line-height:1.66;color:%(ink)s;max-width:880px;}
 .caption b{color:%(ink)s;}
@@ -419,14 +419,14 @@ h1{font-family:'Space Grotesk',Georgia,serif;font-size:27px;font-weight:700;
 .sizekey{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin:2px 0 20px;font-size:13px;}
 .sizekey .it{display:flex;align-items:center;gap:7px;}
 .szc{display:inline-block;border-radius:50%%;background:%(ink)s;border:1.2px solid %(paper)s;
-  box-shadow:0 0 0 1px rgba(19,26,51,0.25);vertical-align:middle;}
+  box-shadow:0 0 0 1px rgb(0 25 112 / 0.25);vertical-align:middle;}
 .szlab{color:%(stone)s;font-size:12px;}
 """ % {
     "paper": BT.COLOR_SNOWFIELD,
-    "ink": BT.COLOR_SUMMIT_NIGHT,
+    "ink": BT.COLOR_NAVY,
     "stone": BT.COLOR_GRANITE,
-    "accent": BT.COLOR_ALPENGLOW,
-    "accent_ink": BT.COLOR_ALPENGLOW_DEEP,
+    "accent": BT.COLOR_GOLD,
+    "accent_ink": BT.COLOR_GOLD_DEEP,
     "violet": BT.COLOR_LASER_VIOLET,
     "violet_deep": BT.COLOR_VIOLET_DEEP,
     "rule_mid": _RULE_MID,
@@ -522,7 +522,7 @@ def _page(title, sub, sv_html, pm_html, caption, note, legend_tiers=("core", "gr
   <p class="caption">%s</p>
   <p class="note">%s</p>
   <div class="tagline">Build with light.</div>
-  <div class="method">Photon Mountain, a Colorado Startups project · A joint effort with Colorado Compute  /  built to scale, 8 pixels per mile, buffered convex-hull regions</div>
+  <div class="method">Photon Mountain · Built jointly by Colorado Startups and Colorado Compute  /  built to scale, 8 pixels per mile, buffered convex-hull regions</div>
 </div></div></body></html>""" % (
         title, FONT_IMPORT, PAGE_CSS, title, sub, sv_html, pm_html,
         10 * K, legend_html(legend_tiers), sizekey_html(), caption, note)
@@ -554,7 +554,8 @@ def render_preview(panels, out_png, suptitle, solid_rgba=None):
             blob = buffered_blob(tier_points(cities, tier))
             poly = [(x + x_off, y) for (x, y) in blob]
             ax.add_patch(MplPolygon(poly, closed=True, facecolor=fill,
-                                    edgecolor=(0.10, 0.36, 0.69, 0.35), linewidth=0.8))
+                                    edgecolor=(BAND_BASE[0] / 255, BAND_BASE[1] / 255,
+                                               BAND_BASE[2] / 255, 0.45), linewidth=0.8))
         labs = layout_labels(cities, cen)
         for c in cities:
             cx, cy = c["x"] + x_off, c["y"]

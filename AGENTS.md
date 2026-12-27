@@ -16,8 +16,8 @@ The project's whole value is that its claims are true. Read that sentence again 
 2. **Never invent a figure, an institution, or a quote.** If you cannot attribute it, do not write it. A figure with no source is a defect. The lint only warns on an unattributed figure, because its detection is a heuristic. Treat that warning as a defect to fix, not a suggestion.
 3. **Search before stating any current status.** The corridor moves in real time. Do not recall a status from training data or from earlier in a conversation; check it.
 4. **Keep the three clocks apart.** What operates today, what opens in 2026, and what is on the horizon are three different claims. NIST Boulder's cleanroom operates. The Arvada photonic-IC fab opens. Photonic compute is emerging, not shipping at scale. Blurring these is the most damaging mistake available here.
-5. **No Colorado AI carryover.** Photon Mountain does not use that project's motto ("AI to serve all Coloradans"), its three-pillar framing, its logo, its palette (turquoise, pine green, flag gold), or its fonts (IBM Plex, Work Sans, JetBrains Mono). This was violated for months in the deliverables before anyone noticed, so it is worth checking rather than assuming.
-6. **Never hardcode a brand value.** Colors and fonts come from `04_tools/brand_tokens.py`.
+5. **No Colorado AI carryover.** Photon Mountain does not use that project's motto ("AI to serve all Coloradans"), its three-pillar framing, its inverted-flag logo, its turquoise or pine-green palette, or its fonts (IBM Plex, Work Sans, JetBrains Mono). Brand v5 (`brand.lock.json`, `Colorado-Startups/brand@v5.12.0`) lifts the old flag-gold ban because Aspen Gold `#FFD100` leads Photon Mountain behind Navy `#001970`.
+6. **Never hardcode a brand value.** Colors, shadows, and fonts come from `04_tools/brand_tokens.py` (loaded from pinned `01_doctrine/brand_assets/brand/tokens.json`), light grounds only, zero `#000` shadows.
 
 ## Before you open a pull request
 
@@ -44,7 +44,7 @@ git config core.hooksPath .githooks
 - **`04_tools/voice_lint.py` is a vendored copy.** Bastion owns it (`SoulCraft-Org/bastion` `tools/voice_lint.py`), and its first lines name the commit it came from. Do not edit it here. Change it in Bastion by pull request, then copy the merged file here with a new source line.
 - **`photon_mountain_map_verify.py` does not check the corridor map.** It checks the Silicon Valley comparison maps' geometry. The corridor atlas is checked by `04_tools/marker_parity.py`. An earlier version of the operating notes got this wrong and misled a planning session.
 - **The build scripts' y axis increases downward.** Every primitive renders at `PAGE_H - y`. "Above" means a smaller y. A shape drawn with the intuitive convention comes out upside down.
-- **The two violets are not interchangeable.** Violet Deep is for text on light grounds, Violet Bright for text on dark. Getting this backwards scores 2.37 against WCAG AA's 4.5 floor and looks completely plausible. `brand_tokens.check_pairing` raises on it; do not work around that.
+- **Violet Bright (`#B296FF`) is fill-only on light grounds.** It scores 2.41 against White; use Violet Deep (`#6D47B8`, 6.47 on White) for violet text on light. `brand_tokens.check_pairing` raises on low-contrast pairings and on Aspen Gold `#FFD100` text; do not work around that.
 - **Notes differ between map formats by design.** The HTML and JSX notes are `"<Category>. "` plus the GeoJSON note, because GeoJSON keeps `category` as its own property. That is not drift.
 - **Corridor map data is ODbL, not CC0.** It derives from OpenStreetMap. See `LICENSING.md` before touching `03_deliverables/maps/`.
 
