@@ -38,7 +38,7 @@ flowchart LR
 | --- | --- | --- | --- | --- |
 | **Header band** | `.header` / `header()` | Data, layout, and type | Stays code-built. | `0` FIBO calls |
 | **Corridor explainer, tier pills, node rail & Greater list** | `.corridor`, `.tier`, `.nodes`, `.greater-cities` / `corridor()`, `tier_tag()`, `ray()` | Data and schematic diagram | Stays code-built. Optional future cleanup: simplify the `4` rayed node dots to plain circles so nothing echoes retired Summit Sun. | `0` FIBO calls |
-| **Corridor mountain-ridge silhouette** | `<svg class="ridge"><polygon ...>` (lines 388 to 390) / `ridge()` (lines 137 to 143, 198) | **Illustration scene (FIBO 2.0 candidate)** | Hand-coded `9`-peak polygon, not topographic data. Replace with a FIBO `2.0` sunlit Front Range ridgeline on light Prism ground above Navy `#001970`. Keep tier tags, rail, and labels as code text on top. | `1` FIBO `2.0` call (about `13` Comfy Cloud credits per `space-peak#278`). Zero-call option: crop pinned `brand@v5.12.0` `dist/regions/photon-mountain.jpg` or drop the ridge. Waits on Paul's yes. |
+| **Corridor mountain-ridge silhouette** | `<svg class="ridge"><polygon ...>` (lines 388 to 390) / `ridge()` (lines 137 to 143, 198) | **Illustration scene (FIBO 2.0 candidate)** | Hand-coded `9`-vertex (`4`-peak) polygon, not topographic data. Replace with a FIBO `2.0` sunlit Front Range ridgeline on light Prism ground above Navy `#001970`. Keep tier tags, rail, and labels as code text on top. | `1` FIBO `2.0` call (about `13` Comfy Cloud credits per `space-peak#278`). Zero-call option: crop pinned `brand@v5.12.0` `dist/regions/photon-mountain.jpg` or drop the ridge. Waits on Paul's yes. |
 | **Three pillar cards (copy & stats)** | `.pillars` / `pillars()` | Data, layout, and type | Stays code-built. | `0` FIBO calls |
 | **Three pillar glyphs** | `<svg class="glyph">` (`3`). In Python: `chip_glyph()`, `sun_glyph()`, `atom_glyph()` (`fusion_glyph()` unused). | UI icons (default) or FIBO `2.0` vignettes | Default stays code-built monochrome line icons (`brand_identity.md` section 3 permits `2` px icons). Optional upgrade: `3` FIBO `2.0` vignettes under code text. | `0` calls (default). Optional upgrade: `3` FIBO `2.0` calls (about `39` Comfy Cloud credits per `space-peak#278`). Waits on Paul's yes. |
 | **Silicon Valley vs. Photon Mountain table** | `.compare` / `comparison()` | Data table | Stays code-built. | `0` FIBO calls |
@@ -48,8 +48,8 @@ flowchart LR
 
 | Generator and output | Kind | Plan (Brand Decision 73) | Spend gate |
 | --- | --- | --- | --- |
-| `photon_mountain_vision_build.py` to `photon_mountain_vision.html` | Data (`53`-marker GeoJSON map, unit chart, `K = 8` px/mi comparison, dated timeline) | Stays code-built. | `0` FIBO calls |
-| `photon_mountain_map_generator.py` to `photon_mountain_vs_silicon_valley*.html` and `_preview.png` | Data (true-scale buffered convex hulls and `2020` Census population dots) | Stays code-built. | `0` FIBO calls |
+| `photon_mountain_vision_build.py` to `photon_mountain_vision.html` | Data (`53`-marker GeoJSON map, unit chart, `K = 13` px/mi comparison, dated timeline) | Stays code-built. | `0` FIBO calls |
+| `photon_mountain_map_generator.py` to `photon_mountain_vs_silicon_valley*.html` and `_preview.png` | Data (`K = 8` px/mi buffered convex hulls and `2020` Census population dots) | Stays code-built. | `0` FIBO calls |
 
 ### Spend gate
 
