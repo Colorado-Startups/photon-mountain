@@ -79,6 +79,7 @@ brand.lock.json      Pinned Colorado-Startups/brand release (v5.12.0) and SHA-25
   settings.json      Permissions and the PreToolUse bypass guard
 .githooks/pre-commit The local voice and secret gate (--self-test)
 .github/             Workflows, the cloud-test allowlist, issue and PR templates, CODEOWNERS, dependabot
+wiki/                Source Markdown (Home.md, _Sidebar.md) mirrored to the GitHub Wiki by wiki.yml
 requirements.txt     Build dependencies (the doctrine tooling needs none)
 local/               Gitignored operational files
 ```
@@ -107,6 +108,7 @@ local/               Gitignored operational files
 | Claude Code harness: `.claude/hooks/pm-on-edit.sh` (PostToolUse) and `.claude/hooks/pm-guard-bypass.sh` (PreToolUse on Bash) | **Fire** on every Write and Edit, and on every Bash call | The voice check: no, advisory, since the edit is already saved. The bypass guard: yes, it refuses the pre-commit bypass flag to Claude |
 | GitHub Actions `ci` (Bastion's `ci-standard.yml` at v7.2.0), `voice-check`, `secret-scan` | **Fire** on pull requests and on pushes to `main`. The short job of `ci` runs the six gate self-tests and the marker parity check on every change. Its standard job runs the comparison-map geometry check when the infographics change. `secret-scan` also runs weekly | Required on every pull request: `ci / ci-ok`, `voice-check`, `secret scan` and the DCO app's `DCO`. `ci-ok` fails on a failed job or a workflow that breaks the CI standard. `voice-check` fails only on a voice FAIL |
 | GitHub Actions `cloud-test` (`.github/workflows/cloud-test.yml`, a caller of the shared workflow in Colorado-Startups/.github) | **Waits** for a dispatch: `gh workflow run cloud-test.yml --ref <branch> -f script=<name>` runs a name from `.github/cloud-test.json` on a hosted runner. **Fires** on a pull request that changes the caller or the allowlist | No, advisory |
+| GitHub Actions `wiki` (`.github/workflows/wiki.yml`) | **Fires** on pushes to `main` touching `wiki/**` or `.github/workflows/wiki.yml`, plus `workflow_dispatch` | No, post-merge mirror to the GitHub Wiki |
 
 ## Plugins and connectors
 

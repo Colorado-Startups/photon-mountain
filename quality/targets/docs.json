@@ -40,7 +40,8 @@
             "03_deliverables/",
             "04_tools/",
             "LICENSES/",
-            "docs/"
+            "docs/",
+            "wiki/"
           ]
         },
         {
@@ -143,6 +144,14 @@
             ".githooks/",
             "04_tools/",
             "01_doctrine/"
+          ]
+        },
+        {
+          "doc": "wiki/**",
+          "area": [
+            "README.md",
+            "00_project_system/tasks.md",
+            ".github/workflows/wiki.yml"
           ]
         },
         {
