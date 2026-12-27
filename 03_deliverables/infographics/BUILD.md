@@ -19,6 +19,42 @@ Every graphic in it is drawn from project data, never from hand-placed coordinat
 
 The page links out to the live corridor map at `https://photonmountain.co/map/` (built by `@cs/webseidon/map` in `Colorado-Startups/website`). The artifact sandbox blocks third-party frames, so the live map is a link and not an embed.
 
+## Data vs. illustration sort (Brand Decision 73)
+
+Brand Decision 73 in `Colorado-Startups/brand` requires images to come from FIBO 2.0, LTX-V 2.5, Meshy, or Rive. Layout, type, data charts, diagrams, and maps drawn from data stay code-built. This sort mirrors the pattern from `Colorado-Startups/space-peak#277` and `space-peak#278`.
+
+```mermaid
+%%{init: {"theme":"base","themeVariables":{"primaryColor":"#FAF3DD","primaryTextColor":"#001970","primaryBorderColor":"#001970","lineColor":"#001970","textColor":"#001970"}}}%%
+flowchart LR
+  SRC["photon_mountain.html &<br/>photon_mountain_build.py"] --> CODE["Code-built data,<br/>layout & UI icons (0 calls)"]
+  SRC --> ILL["FIBO 2.0 illustration scenes<br/>(owner yes + credit estimate)"]
+  ILL --> RIDGE["Corridor ridge strip<br/>(1 call; ~13 Comfy credits)"]
+  ILL --> VIG["Optional 3 pillar vignettes<br/>(3 calls; ~39 Comfy credits)"]
+```
+
+### Launch infographic piece-by-piece (`photon_mountain.html` and `photon_mountain_build.py`)
+
+| Piece | Source location | Kind | Plan (Brand Decision 73) | Spend gate |
+| --- | --- | --- | --- | --- |
+| **Header band** | `.header` / `header()` | Data, layout, and type | Stays code-built. | `0` FIBO calls |
+| **Corridor explainer, tier pills, node rail & Greater list** | `.corridor`, `.tier`, `.nodes`, `.greater-cities` / `corridor()`, `tier_tag()`, `ray()` | Data and schematic diagram | Stays code-built. Optional future cleanup: simplify the `4` rayed node dots to plain circles so nothing echoes retired Summit Sun. | `0` FIBO calls |
+| **Corridor mountain-ridge silhouette** | `<svg class="ridge"><polygon ...>` (lines 388 to 390) / `ridge()` (lines 137 to 143, 198) | **Illustration scene (FIBO 2.0 candidate)** | Hand-coded `9`-vertex (`4`-peak) polygon, not topographic data. Replace with a FIBO `2.0` sunlit Front Range ridgeline on light Prism ground above Navy `#001970`. Keep tier tags, rail, and labels as code text on top. | `1` FIBO `2.0` call (about `13` Comfy Cloud credits per `space-peak#278`). Zero-call option: crop pinned `brand@v5.12.0` `dist/regions/photon-mountain.jpg` or drop the ridge. Waits on Paul's yes. |
+| **Three pillar cards (copy & stats)** | `.pillars` / `pillars()` | Data, layout, and type | Stays code-built. | `0` FIBO calls |
+| **Three pillar glyphs** | `<svg class="glyph">` (`3`). In Python: `chip_glyph()`, `sun_glyph()`, `atom_glyph()` (`fusion_glyph()` unused). | UI icons (default) or FIBO `2.0` vignettes | Default stays code-built monochrome line icons (`brand_identity.md` section 3 permits `2` px icons). Optional upgrade: `3` FIBO `2.0` vignettes under code text. | `0` calls (default). Optional upgrade: `3` FIBO `2.0` calls (about `39` Comfy Cloud credits per `space-peak#278`). Waits on Paul's yes. |
+| **Silicon Valley vs. Photon Mountain table** | `.compare` / `comparison()` | Data table | Stays code-built. | `0` FIBO calls |
+| **Footer** | `.footer` / `footer()` | Layout, type, and pinned crest | Stays code-built. Uses pinned `brand@v5.12.0` dragon crest (`01_doctrine/brand_assets/brand/photon-mountain-512.png`). | `0` FIBO calls |
+
+### Other infographics in this folder (zero omissions)
+
+| Generator and output | Kind | Plan (Brand Decision 73) | Spend gate |
+| --- | --- | --- | --- |
+| `photon_mountain_vision_build.py` to `photon_mountain_vision.html` | Data (`53`-marker GeoJSON map, unit chart, `K = 13` px/mi comparison, dated timeline) | Stays code-built. | `0` FIBO calls |
+| `photon_mountain_map_generator.py` to `photon_mountain_vs_silicon_valley*.html` and `_preview.png` | Data (`K = 8` px/mi buffered convex hulls and `2020` Census population dots) | Stays code-built. | `0` FIBO calls |
+
+### Spend gate
+
+Per Brand Decisions `37`, `73`, and `111`, no render runs without Paul's explicit yes and credit estimate. `Colorado-Startups/brand` `art/LICENSES.md` caps Bria Free at `1,950` monthly calls (`94` used in December `2026`, per `art/fibo-calls.yaml`). HF ZeroGPU (`paul-co-startups/brand-fibo`) bills `$0` within quota. On Comfy Cloud, `space-peak#278` spent `13` included credits per scene. Pick one render per asset with no A/B sheets and `$0` billed overage.
+
 ## Setup
 
 Nothing renders on the MacBook Air (Paul, 2026-11-02). Every script here runs on a hosted runner through `.github/workflows/cloud-test.yml`, by a name in `.github/cloud-test.json`, so there is no local setup.

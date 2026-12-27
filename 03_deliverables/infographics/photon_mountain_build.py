@@ -106,6 +106,7 @@ def para(x,yy,s,font,size,color,maxw,leading,align='left'):
     return yy
 
 # ---------------- BRAND GLYPHS ----------------
+# Decision 73: monochrome UI line icons (code-built default; optional FIBO 2.0 vignettes, see BUILD.md).
 def photon(cx,cy,r,color):           # a photon: a dot
     circle(cx,cy,r,fill=color)
 def ray(x1,y1,x2,y2,color,sw=1.1):   # a light ray
@@ -132,6 +133,7 @@ def fusion_glyph(cx,cy,r,color):     # (kept for reference; unused)
     for i in range(8):
         a=math.radians(i*45); line(cx,cy,cx+r*math.cos(a),cy+r*math.sin(a),color,1.3)
     circle(cx,cy,r*0.30,fill=color)
+# Decision 73: illustration candidate for FIBO 2.0. Replace after owner yes. Keep text in code.
 def ridge(x,yy,w,h,color):           # mountain-ridge silhouette
     pts=[(x,yy+h)]
     peaks=[(0.0,0.55),(0.12,0.18),(0.24,0.50),(0.38,0.05),(0.52,0.42),(0.66,0.12),
@@ -150,6 +152,7 @@ def tier_tag(x,yy,label,filled):     # gold pill tag (Core filled, Greater tinte
 # ============================================================================
 # CONTENT
 # ============================================================================
+# Decision 73: data and layout, code-built. See BUILD.md.
 def header():
     global y
     pad=16; hx=CX+pad; hw=CW-2*pad; st=len(CUR); hy=y+pad
@@ -166,6 +169,7 @@ def header():
     rect(CX+16,y,CW-32,3.5,fill=GOLD)
     y=hy
 
+# Decision 73: data and schematic diagram, code-built. Ridge polygon is an illustration candidate. See BUILD.md.
 def corridor():
     global y
     pad=14; top=y; bx=CX; bw=CW; inw=bw-2*pad; tagw=62
@@ -221,6 +225,7 @@ def corridor():
     txt(bx+pad,cities_y+8,"Lafayette   ·   Louisville   ·   Broomfield   ·   Westminster   ·   Longmont",SANS_B,9.5,INK)
     y=top+H
 
+# Decision 73: data cards code-built. Glyphs stay UI icons or optional FIBO 2.0 vignettes. See BUILD.md.
 def pillars():
     global y
     gap=10; cw=(CW-2*gap)/3.0; h=132; top=y
@@ -243,6 +248,7 @@ def pillars():
             txt(x+14+sw_,top+h-26+j*9.5,ln,SANS,7.5,STONE)
     y=top+h
 
+# Decision 73: data table, code-built. See BUILD.md.
 def comparison():
     global y
     top=y; pad=12; h=92
@@ -264,6 +270,7 @@ def comparison():
     line(midx,top+8,midx,top+h-8,MIST,0.8)
     y=top+h
 
+# Decision 73: layout and pinned Brand v5 dragon crest, code-built. See BUILD.md.
 def footer():
     global y
     line(CX,y,CX+CW,y,GOLD_MARK,1.2); y+=10
