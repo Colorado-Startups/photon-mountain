@@ -6,7 +6,7 @@
 
 A [Colorado Startups](https://coloradostartups.org) project, built jointly with Colorado Compute. Brand guide: [Colorado Startups brand](https://colorado-startups.github.io/brand/).
 
-[![Map of Photon Mountain: nine-road loop around Boulder, Golden, Arvada and Denver covering 92 sq mi](https://coloradostartups.org/maps/photon-mountain.svg)](https://photonmountain.co/map/)
+[![Map of Photon Mountain: eight-road loop around Boulder, Golden, Arvada and Denver covering 97 sq mi](https://coloradostartups.org/maps/photon-mountain.svg)](https://photonmountain.co/map/)
 
 Photon Mountain is Colorado's Front Range corridor for computing with light: photonic chips, sensors, solar, and laser fusion across **Boulder, Golden, Arvada, and Denver**. Silicon Valley was named for the material of the last computing era. Photon Mountain is named for the medium of the next one.
 
@@ -15,7 +15,7 @@ Photon Mountain is Colorado's Front Range corridor for computing with light: pho
 | Surface | Live state | Source |
 | --- | --- | --- |
 | Workspace explorer & data | [`photonmountain.co`](https://photonmountain.co) via `@cs/region` | [`Colorado-Startups/website`](https://github.com/Colorado-Startups/website/tree/main/sites/photon-mountain) |
-| Corridor boundary | `92 sq mi` (`27.3 mi` span, `0.97x` Silicon Valley), `9` US Census TIGERweb roads | [`03_deliverables/maps/`](03_deliverables/maps/README.md) · [`coloradostartups.org/data/regions.json`](https://coloradostartups.org/data/regions.json) |
+| Corridor boundary | `97 sq mi` (`27.3 mi` span, `1.02x` Silicon Valley), `8` US Census TIGERweb roads | [`03_deliverables/maps/`](03_deliverables/maps/README.md) · [`coloradostartups.org/data/regions.json`](https://coloradostartups.org/data/regions.json) |
 | Corridor atlas & roster | `53` mapped sites across `7` categories; `47` companies and `8` research anchors in substance docs | [`03_deliverables/maps/`](03_deliverables/maps/README.md) · [`02_substance/`](02_substance/README.md) |
 | Region Games tally | `#1` of `6` regions (`85` startups, `55` investors, `32` events, `249` resources) | [`coloradostartups.org/regions/photon-mountain/`](https://coloradostartups.org/regions/photon-mountain/) |
 | MCP & AI discovery | [`photonmountain.co/mcp`](https://photonmountain.co/mcp) (`11` tools), `llms.txt`, JSON feeds | [`Colorado-Startups/website`](https://github.com/Colorado-Startups/website/tree/main/sites/photon-mountain) |
@@ -24,7 +24,7 @@ Photon Mountain is Colorado's Front Range corridor for computing with light: pho
 
 ```mermaid
 flowchart LR
-  CS["coloradostartups.org/data/regions.json<br/>US Census 9-road loop (92 sq mi)"] --> HUB["Colorado-Startups/website<br/>@cs/region + sites/photon-mountain/"]
+  CS["coloradostartups.org/data/regions.json<br/>US Census 8-road loop (97 sq mi)"] --> HUB["Colorado-Startups/website<br/>@cs/region + sites/photon-mountain/"]
   SUB["02_substance/<br/>Sourced corridor claims + anchors"] --> HUB
   MAPS["03_deliverables/maps/<br/>53 OSM markers (ODbL)"] --> PAGES["GitHub Pages<br/>/map/ + /quality/"]
   MAPS --> INF["03_deliverables/infographics/<br/>PDF, HTML, comparison maps"]

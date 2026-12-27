@@ -26,7 +26,7 @@ flowchart LR
 | **C** | Deliverable cadence | Deferred while web publishing runs through `photonmountain.co` and synced open data | Deferred |
 | **D** | Go public & CC0 license | Repo opened (`#19`). Content is `CC0 1.0`, code `0BSD`, points `ODbL 1.0`. | `2026-11-12` |
 | **E** | Standalone plugin | Recorded skip: Cowork does not load repo `.claude/skills/`, while local hooks and CI load them directly from git | `2026-10-08` |
-| **F** | Web site & MCP launch | Live site + Cloudflare Worker at [`photonmountain.co`](https://photonmountain.co) via unified `@cs/region` (`Colorado-Startups/website`), `92 sq mi` (`9`-road) loop (`#140`, `#148`) | `2026-12-11` |
+| **F** | Web site & MCP launch | Live site + Cloudflare Worker at [`photonmountain.co`](https://photonmountain.co) via unified `@cs/region` (`Colorado-Startups/website`), `97 sq mi` (`8`-road) loop (`#140`, `website#601`) | `2026-12-27` |
 
 ## Architecture decisions (locked)
 
@@ -35,7 +35,7 @@ flowchart LR
 | Unified `@cs/region` (`Colorado-Startups/website`) + Cloudflare Worker | Serves `photonmountain.co` and `/mcp` from shared regional hub alongside sibling Colorado corridors | `Colorado-Startups/website` |
 | Single data truth (`Colorado-Startups/website` `sites/photon-mountain/`, `02_substance/`, `03_deliverables/maps/`) | `marker_parity.py` and upstream hub feeds prevent multi-copy drift | `sites/photon-mountain/` |
 | Zero hardcoded brand tokens | `04_tools/brand_tokens.py` feeds deliverables, `--emit`, and `--self-test` against `01_doctrine/brand_identity.md` | `04_tools/brand_tokens.py` |
-| US Census `9`-road loop (`92 sq mi`, `0.97x` SV) | Keeps boundary `<= 100 sq mi` matching `coloradostartups.org/data/regions.json` (`website#255`) | `03_deliverables/maps/` |
+| US Census `8`-road loop (`97 sq mi`, `1.02x` SV) | Keeps boundary `<= 100 sq mi` matching `coloradostartups.org/data/regions.json` (`website#601`) | `03_deliverables/maps/` |
 | Three-clocks & AI honesty guardrails | Separates operating today vs targeted `2026` vs horizon (`Colorado-Startups/brand` holds brand asset provenance) | [`02_substance/corridor_facts_and_sources.md`](02_substance/corridor_facts_and_sources.md) |
 
 ## Active follow-ups (single source of truth)

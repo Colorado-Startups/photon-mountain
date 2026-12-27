@@ -13,7 +13,7 @@ flowchart LR
 
 | Priority | Column | Card | Scope |
 | --- | --- | --- | --- |
-| `P2` | `Next` | Update external [Felt map](https://felt.com/map/Photon-Mountain-the-corridor-built-with-light-OSOsyDNWTDe1acx9BDkkJ4D) to `9`-road `92 sq mi` boundary & `Rev 7z`/`8a` notes | Update display boundary (`felt_boundary.geojson`) and `11` verified marker notes (migrated `#150`) |
+| `P2` | `Next` | Update external [Felt map](https://felt.com/map/Photon-Mountain-the-corridor-built-with-light-OSOsyDNWTDe1acx9BDkkJ4D) to `8`-road `97 sq mi` boundary & `Rev 7z`/`8a` notes | Update display boundary (`felt_boundary.geojson`) and `11` verified marker notes (migrated `#150`) |
 | `P2` | `Next` | Brand `v5` rollout: dragon crest, white/gold palette, tooling | Replace Summit Sun, `var(--ink)` dark grounds, and `#000` shadows; wire `brand_tokens.py` and tooling (consolidates `#122`, `#123`, `#125`-`#127`) |
 | `P3` | `Ideas` | Art: sort infographics into data and illustration for a FIBO `2.0` redo | Split `photon_mountain.html` and build script into code charts vs FIBO `2.0` scenes (migrated `#132`) |
 | `P3` | `Ideas` | Expand corridor company roster from CPIA directory and section `10` watchlist | Parse JS-loaded CPIA directory and verify [`02_substance/colorado_photonics_companies.md`](../02_substance/colorado_photonics_companies.md) watchlist via CO SoS |
@@ -31,6 +31,7 @@ flowchart LR
 
 | Date | Milestone | Outcome & canonical record |
 | --- | --- | --- |
+| `2026-12-27` | **Boundary loop -> CO-72 to I-70 (`Rev 10`)** | Synced `website#601` (`70a06a2`): `8` roads, `97 sq mi`, `27.3 mi` span, `1.02x` SV, `202`-vertex ring, `53` markers (`marker_parity.py` PASS) |
 | `2026-12-24` | **Hero Agents rename & `brand@v5.10.0` crest pin (Decision 147)** | Pinned `README.md` crest to `Colorado-Startups/brand@v5.10.0` and documented Hero Agents powered by AI with human review. Coding-agent governance stays untouched. Redeployed `photonmountain.co` from `Colorado-Startups/website` `@cs/region`. |
 | `2026-12-11` | **Board `#7`, Issues & `cs-regions.json` parity** | Consolidated Board `#7` into `12` visual cards (`0` bugs). Synced root docs (`PR #155`, `fe2c5ca`) and all `6` regions (`Aero Plateau` `98 sq mi`). |
 | `2026-12-11` | **Docs consolidation & `cs-regions.json` sync (`#149`)** | Deleted spent GitHub setup and system plans, synced `data/cs-regions.json`, and updated docs visually (`PR #149`, `9282912`, closes `#147`) |

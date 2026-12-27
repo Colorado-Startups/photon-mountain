@@ -3,7 +3,7 @@
  "attribution": "(c) OpenStreetMap contributors",
  "license": "ODbL-1.0",
  "license_url": "https://opendatacommons.org/licenses/odbl/1-0/",
- "source_note": "Corridor boundary polygon traced from US Census Bureau TIGERweb road lines via Colorado-Startups/website (a1bd813, CC0 1.0). 53 marker coordinates derived from OpenStreetMap. (c) OpenStreetMap contributors. This derivative database is made available under the Open Data Commons Open Database License (ODbL) v1.0: https://opendatacommons.org/licenses/odbl/1-0/",
+ "source_note": "Corridor boundary polygon traced from US Census Bureau TIGERweb road lines via Colorado-Startups/website (70a06a2, CC0 1.0). 53 marker coordinates derived from OpenStreetMap. (c) OpenStreetMap contributors. This derivative database is made available under the Open Data Commons Open Database License (ODbL) v1.0: https://opendatacommons.org/licenses/odbl/1-0/",
  "features": [
   {
    "type": "Feature",
@@ -14,16 +14,15 @@
     "fill": "#ffb24d",
     "fill-opacity": 0.25,
     "source": "US Census Bureau TIGERweb via Colorado-Startups/website",
-    "source_commit": "a1bd813f412120361d37509a18e3a647fc3a6ba2",
-    "area_sq_mi": 92,
+    "source_commit": "70a06a2918e8d9d37f3e564c92c2be07df518396",
+    "area_sq_mi": 97,
     "span_mi": 27.3,
-    "vs_silicon_valley": 0.97,
+    "vs_silicon_valley": 1.02,
     "roads": [
      "CO-93 and Broadway",
      "US-36 and 28th St",
      "McCaslin Blvd and Indiana St",
-     "W 64th Ave and McIntyre St",
-     "CO-58",
+     "CO-72",
      "I-70",
      "Brighton Blvd",
      "Broadway",
@@ -347,64 +346,24 @@
        39.78398
       ],
       [
-       -105.12677,
-       39.7835
+       -105.12805,
+       39.78317
       ],
       [
-       -105.12887,
-       39.78292
+       -105.13727,
+       39.7798
       ],
       [
-       -105.13879,
-       39.77926
+       -105.13788,
+       39.77991
       ],
       [
-       -105.14108,
-       39.77821
+       -105.13805,
+       39.78531
       ],
       [
-       -105.14161,
-       39.77836
-      ],
-      [
-       -105.14531,
-       39.77824
-      ],
-      [
-       -105.15671,
-       39.77625
-      ],
-      [
-       -105.17467,
-       39.77615
-      ],
-      [
-       -105.17467,
-       39.80222
-      ],
-      [
-       -105.1745,
-       39.80745
-      ],
-      [
-       -105.17424,
-       39.80798
-      ],
-      [
-       -105.1733,
-       39.80889
-      ],
-      [
-       -105.17059,
-       39.81043
-      ],
-      [
-       -105.16997,
-       39.81125
-      ],
-      [
-       -105.16984,
-       39.8125
+       -105.13784,
+       39.81272
       ],
       [
        -105.16517,
@@ -1299,7 +1258,7 @@
    "properties": {
     "name": "NLR Research and Innovation Laboratory (RAIL)",
     "category": "National Lab",
-    "note": "RAIL, on NLR's South Table Mountain campus just west of the Café: 15,700 sq ft (per NLR) of flexible wet-lab space opened May 2023, the campus's first new lab building since 2013; plastics upcycling, next-generation batteries, and advanced energy materials. (Placed from the NLR campus map against OSM building anchors; approximate.)",
+    "note": "RAIL, on NLR's South Table Mountain campus just west of the Caf\u00e9: 15,700 sq ft (per NLR) of flexible wet-lab space opened May 2023, the campus's first new lab building since 2013; plastics upcycling, next-generation batteries, and advanced energy materials. (Placed from the NLR campus map against OSM building anchors; approximate.)",
     "inside_corridor": true,
     "marker-color": "#f59f00"
    },
