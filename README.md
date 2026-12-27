@@ -38,7 +38,7 @@ flowchart LR
 | [`00_project_system/`](00_project_system/tasks.md) | Active queue (`tasks.md`), task lifecycle, operating conventions, weekly triage |
 | [`01_doctrine/`](01_doctrine/brand_identity.md) | Locked brand identity, voice rules, guidelines, `7` static brand fonts |
 | [`02_substance/`](02_substance/README.md) | Anchor institutions, verified company roster, and corridor documents with dated sources |
-| [`03_deliverables/`](03_deliverables/) | Corridor MapLibre atlas, Felt export ring, GeoJSON/KML, infographics |
+| [`03_deliverables/`](03_deliverables/) | Corridor MapLibre atlas, GeoJSON/KML, infographics |
 | [`04_tools/`](04_tools/) | Standard-library checks (`voice_lint.py`, `brand_tokens.py`, `marker_parity.py`) |
 | [`quality/`](quality/) | Quality, Speed, Consumption, and Process configs ([`colorado-startups.github.io/photon-mountain/`](https://colorado-startups.github.io/photon-mountain/)) |
 | [`.claude/`](.claude/), [`.githooks/`](.githooks/), [`.github/`](.github/) | Shared voice/security hooks, skills, DCO workflows, CI checks |
@@ -47,7 +47,7 @@ flowchart LR
 ## Quick links and contribution
 
 - **Wiki and roadmap:** start at the [Photon Mountain Wiki](https://github.com/Colorado-Startups/photon-mountain/wiki) and [Project Board #7](https://github.com/orgs/Colorado-Startups/projects/7).
-- **Live map:** explore [`photonmountain.co/map/`](https://photonmountain.co/map/), [`03_deliverables/maps/index.html`](03_deliverables/maps/index.html), or the [Felt map](https://felt.com/map/Photon-Mountain-the-corridor-built-with-light-OSOsyDNWTDe1acx9BDkkJ4D).
+- **Live map:** explore [`photonmountain.co/map/`](https://photonmountain.co/map/) (Webseidon 3D) or [`03_deliverables/maps/index.html`](03_deliverables/maps/index.html) (GitHub Pages `/map/`).
 - **Fact corrections and PRs:** read [`CONTRIBUTING.md`](CONTRIBUTING.md), enable hooks with `git config core.hooksPath .githooks`, sign commits with `git commit -s` for DCO, or file a [fact correction](https://github.com/Colorado-Startups/photon-mountain/issues/new?template=1-fact-correction.yml).
 - **Safety and conduct:** follow [`CODE_OF_CONDUCT.md`](CODE_OF_CONDUCT.md) and report security findings per [`SECURITY.md`](SECURITY.md).
 

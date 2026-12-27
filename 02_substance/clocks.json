@@ -1,5 +1,5 @@
 {
-  "$comment": "The three clocks the site shows: what operates today, what opens or is targeted in 2026, and what is on the horizon. Each item quotes its own doc in `match`; site/src/data/corridor.test.ts fails when the text leaves that doc. Company roadmaps stay on the horizon clock as goals, never deliveries (energy_why_and_how.md, rule 5).",
+  "$comment": "The three clocks for Photon Mountain: what operates today, what opens or is targeted in 2026, and what is on the horizon. Each item quotes its cited doc in 02_substance/ via match. Company roadmaps stay on the horizon clock as goals, never deliveries (energy_why_and_how.md, rule 5).",
   "items": [
     {
       "id": "nist-cleanroom",

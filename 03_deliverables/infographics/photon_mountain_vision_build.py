@@ -770,7 +770,7 @@ def build(root, out):
         <ul class="units">
         {legend}
         </ul>
-        <a class="go" href="https://felt.com/map/Photon-Mountain-the-corridor-built-with-light-OSOsyDNWTDe1acx9BDkkJ4D" target="_blank" rel="noopener">Open the live map</a>
+        <a class="go" href="https://photonmountain.co/map/" target="_blank" rel="noopener">Open the live map</a>
       </div>
     </div>
   </section>

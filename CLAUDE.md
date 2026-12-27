@@ -85,7 +85,7 @@ local/               Gitignored operational files
 | Surface | State | Notes |
 | --- | --- | --- |
 | **Website & MCP** | Live at [`photonmountain.co`](https://photonmountain.co) | Built and deployed from `Colorado-Startups/website` (`region/`); legacy `site/` and `sync-cs-data.yml` retired in `#160` |
-| **Corridor loop & map** | `8` roads, `97 sq mi`, `27.3 mi` span, `1.02x` Silicon Valley | Synced (`70a06a2` / `website#601`, `#166` `2587a1e`), `53` markers (`marker_parity.py`); [Felt map](https://felt.com/map/Photon-Mountain-the-corridor-built-with-light-OSOsyDNWTDe1acx9BDkkJ4D) needs `Rev 10` ring + notes |
+| **Corridor loop & map** | `8` roads, `97 sq mi`, `27.3 mi` span, `1.02x` Silicon Valley | Synced (`70a06a2` / `website#601`, `#166` `2587a1e`), `53` markers. Live maps: `photonmountain.co/map/` and `/map/` on Pages |
 | **Brand & deliverables** | Locked (`01_doctrine/brand_identity.md`); `"Build with light."` | Summit Sun mark, `7` fonts, `brand_tokens.py`, vision build (`18.0`/`24.1` mi SV geometry, `BUILD.md`) |
 | **Substance & roster** | Verified (`02_substance/`) | Re-searched `2026-11-12` (`47` companies, `8` anchors); re-run `pm-fact-guardrails` before external use |
 | **GitHub, board & licensing** | Public `Colorado-Startups/photon-mountain`, Wiki & [Project #7](https://github.com/orgs/Colorado-Startups/projects/7) | `CC0 1.0` content, `0BSD` code, `ODbL 1.0` points; enable `.githooks` per clone (`git config core.hooksPath .githooks`) |

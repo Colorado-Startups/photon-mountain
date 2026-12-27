@@ -4,10 +4,9 @@ The canonical Photon Mountain corridor boundary (`8` US Census TIGERweb roads, `
 
 ```mermaid
 flowchart LR
-  CS["Colorado-Startups/website<br/>data/geo/regions.geojson (CC0 1.0)"] --> RING["202-vertex Census ring<br/>corridor_ring_latlng.json + felt_boundary.geojson"]
-  OSM["OpenStreetMap markers<br/>53 sites · 7 categories (ODbL 1.0)"] --> ATLAS["photon_mountain_corridor.geojson<br/>photon_mountain_corridor.kml<br/>PhotonMountainMap.jsx<br/>photon_mountain_boundary_map.html"]
-  RING --> ATLAS
-  ATLAS --> SITE["photonmountain.co/map/ + index.html + Vision Infographic"]
+  CS["Colorado-Startups/website<br/>data/geo/regions.geojson (CC0 1.0)"] --> ATLAS["photon_mountain_corridor.geojson<br/>photon_mountain_corridor.kml<br/>PhotonMountainMap.jsx<br/>photon_mountain_boundary_map.html"]
+  OSM["OpenStreetMap markers<br/>53 sites · 7 categories (ODbL 1.0)"] --> ATLAS
+  ATLAS --> SITE["photonmountain.co/map/ (Webseidon 3D)<br/>+ index.html (GitHub Pages /map/) + Vision Infographic"]
 ```
 
 ## Licensing and attribution (read this before reusing the data)
@@ -23,12 +22,10 @@ The rest of the repo is `CC0 1.0`; [`../../LICENSING.md`](../../LICENSING.md) li
 | File | Scope | License / notes |
 | --- | --- | --- |
 | `photon_mountain_corridor.geojson` | Canonical set: `53` point markers plus `8`-road Census polygon (`202` ring vertices) | ODbL `1.0` notice in metadata (`53` markers parity-checked) |
-| `photon_mountain_corridor.kml` | Same `53` markers and polygon for Google Earth and Maps | ODbL `1.0` notice in description |
-| `index.html` | Interactive MapLibre map fetching `photon_mountain_corridor.geojson` (`97 sq mi`, `8` roads) | Carries no duplicate roster; published by Pages and synced with `photonmountain.co/map/` |
+| `photon_mountain_corridor.kml` | Same `53` point markers for Google Earth and Maps | ODbL `1.0` notice in description |
+| `index.html` | Interactive MapLibre map fetching `photon_mountain_corridor.geojson` (`97 sq mi`, `8` roads) | Carries no duplicate roster; published by GitHub Pages `/map/` |
 | `photon_mountain_boundary_map.html` | Self-contained Leaflet map with embedded `53`-marker roster and `202`-vertex ring | Parity-checked by `04_tools/marker_parity.py` |
 | `PhotonMountainMap.jsx` | React Mapbox component carrying the `53`-marker roster and `8`-road legend | Parity-checked by `04_tools/marker_parity.py` |
-| `felt_boundary.geojson` | Boundary polygon only (`97 sq mi`), ready for Felt upload | `CC0 1.0` (US Census TIGERweb) |
-| `corridor_ring_latlng.json` | Boundary ring as `[lat, lon]` array synced from `Colorado-Startups/website` `data/geo/regions.geojson` (via `felt_boundary.geojson`) | `CC0 1.0` (US Census TIGERweb) |
 
 ## Four-file parity invariant
 
