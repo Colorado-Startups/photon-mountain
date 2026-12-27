@@ -4,16 +4,14 @@
 
 ```mermaid
 flowchart LR
-  FEAT["Features & Improvements<br/>Board #7 (0 Next · 1 Idea · 24 Done)"] --> REV["Gate & PR Review<br/>voice · parity · tokens · CI · SHA review"]
+  FEAT["Features & Improvements<br/>Board #7 (0 Next · 0 Ideas · 25 Done)"] --> REV["Gate & PR Review<br/>voice · parity · tokens · CI · SHA review"]
   BUG["Bugs & Quick Fixes<br/>GitHub Issues (0 Open)"] --> REV
   REV --> DONE["Done<br/>Project #7 + Closed Issues + tasks.md"]
 ```
 
 ## Active queue ([Project Board #7](https://github.com/orgs/Colorado-Startups/projects/7), Features & Improvements)
 
-| Priority | Column | Card | Scope |
-| --- | --- | --- | --- |
-| `P3` | `Ideas` | Art: sort infographics into data and illustration for a FIBO `2.0` redo | Split `photon_mountain.html` and build script into code charts vs FIBO `2.0` scenes (migrated `#132`) |
+No open `Next` or `Ideas` cards as of `2026-12-27`. The optional FIBO `2.0` infographic render (`1` ridge call, or `4` calls with pillar vignettes) waits on Paul's explicit yes and credit estimate per [`03_deliverables/infographics/BUILD.md`](../03_deliverables/infographics/BUILD.md).
 
 ## Open bugs and quick fixes ([GitHub Issues](https://github.com/Colorado-Startups/photon-mountain/issues), Off-Board)
 
@@ -23,6 +21,7 @@ No open issues as of `2026-12-27` (`#124`, `#142`, `#152`, and `#32` closed in D
 
 | Date | Milestone | Outcome & canonical record |
 | --- | --- | --- |
+| `2026-12-27` | **Infographic Decision `73` sort & `claude-review` comment sync** | Sorted `photon_mountain.html` and `photon_mountain_build.py` in `BUILD.md` and source comments (code vs. FIBO `2.0` ridge and optional vignettes). Updated `.github/workflows/claude-review.yml:3` from `v1.0.291` to `v1.0.296`. |
 | `2026-12-27` | **CPIA directory & section `10` watchlist pass** | Reconciled all `65` live CPIA members and CO SoS records: added `5` companies (`71` total, `48` core/ring), moved `3` to sections `8` and `9`, updated Blue Canyon (`MDA Space USA`, `2026-11-27`) and Coherent A&D (`2025-09-02`) |
 | `2026-12-27` | **Automated Visual Wiki Mirror (`wiki.yml` & visual `wiki/`)** | Added Bastion `wiki.yml` (`contents: write` on `wiki` job). Mirrored Brand `v5` (`v5.12.0`) `wiki/` pages synced to `README.md` KPIs. Updated `THREAT-MODEL.md`, `SECURITY.md`, `quality/targets/docs.json`, `README.md`, and `CLAUDE.md` |
 | `2026-12-27` | **Brand `v5` rollout (`brand.lock.json` `v5.12.0`)** | Replaced Summit Sun, `var(--ink)` dark grounds, and `#000` shadows with the white dragon crest and light-only `#001970` / `#FFD100` Prism palette; wired `04_tools/brand_tokens.py` to pinned `tokens.json`; updated doctrine, deliverables, maps, `pm-design-check`, Cowork instructions, and PR template (consolidates `#122`, `#123`, `#125`-`#127`) |

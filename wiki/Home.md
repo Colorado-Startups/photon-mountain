@@ -38,14 +38,13 @@ flowchart LR
 ```mermaid
 %%{init: {"theme":"base","themeVariables":{"primaryColor":"#FAF3DD","primaryTextColor":"#001970","primaryBorderColor":"#001970","lineColor":"#001970","textColor":"#001970"}}}%%
 flowchart LR
-  F["Features and improvements"] --> B["Project #7<br/>0 Next · 1 Idea · 24 Done"]
+  F["Features and improvements"] --> B["Project #7<br/>0 Next · 0 Ideas · 25 Done"]
   E["Bugs and quick fixes"] --> I["GitHub Issues<br/>0 Open"]
 ```
 
 | Priority | Lane | Card | Scope |
 | --- | --- | --- | --- |
-| `P3` | `Ideas` | Art: sort infographics for FIBO `2.0` | Split charts vs illustrations (migrated from [issue 132](https://github.com/Colorado-Startups/photon-mountain/issues/132)) |
-| `P0` to `P3` | `Done` (`24`) | CPIA roster, mirror, Brand `v5`, boundary, Felt retirement | CPIA and CO SoS pass (`71` rows), `wiki.yml`, `PR #169` (`v5.12.0`), `PR #166` (`97 sq mi`), Hero Agents |
+| `P0` to `P3` | `Done` (`25`) | Decision `73` sort, CPIA roster, mirror, Brand `v5`, boundary, Felt retirement | `BUILD.md` sort ([issue 132](https://github.com/Colorado-Startups/photon-mountain/issues/132)). CPIA pass (`71` rows), `wiki.yml`, `PR #169` (`v5.12.0`), `PR #166` (`97 sq mi`), Hero Agents. |
 
 No open GitHub Issues as of `2026-12-27` (closed history in [Issues](https://github.com/Colorado-Startups/photon-mountain/issues?q=is%3Aissue+is%3Aclosed)).
 
@@ -65,5 +64,5 @@ No open GitHub Issues as of `2026-12-27` (closed history in [Issues](https://git
 
 | Track | Item | Where |
 | --- | --- | --- |
-| `P3 Ideas` | FIBO `2.0` infographic split | [`Project #7`](https://github.com/orgs/Colorado-Startups/projects/7) |
+| Spend gate | FIBO `2.0` infographic render (waits on owner yes) | [`03_deliverables/infographics/BUILD.md`](https://github.com/Colorado-Startups/photon-mountain/blob/main/03_deliverables/infographics/BUILD.md) |
 | Attribution | Built jointly by Colorado Startups and Colorado Compute | [`coloradostartups.org`](https://coloradostartups.org/regions/photon-mountain/) |

@@ -1,6 +1,6 @@
 name: claude-review
 
-# From Git Crafter templates/ci/claude-review.yml at v7.0.2, with explicit --permission-mode default and settings.permissions.defaultMode=default keeping v1.0.291 read-only. A review spends Claude
+# From Git Crafter templates/ci/claude-review.yml at v7.0.2, with explicit --permission-mode default and settings.permissions.defaultMode=default keeping v1.0.296 read-only. A review spends Claude
 # plan tokens on each pull request it reads, so it runs only on code, workflow and settings paths.
 #
 # ADVISORY: no ruleset requires this check. Claude security-reviews each pull
