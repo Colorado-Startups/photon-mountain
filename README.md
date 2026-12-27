@@ -41,6 +41,7 @@ flowchart LR
 | [`03_deliverables/`](03_deliverables/) | Corridor MapLibre atlas, GeoJSON/KML, infographics |
 | [`04_tools/`](04_tools/) | Standard-library checks (`voice_lint.py`, `brand_tokens.py`, `marker_parity.py`) |
 | [`quality/`](quality/) | Quality, Speed, Consumption, and Process configs ([`colorado-startups.github.io/photon-mountain/`](https://colorado-startups.github.io/photon-mountain/)) |
+| [`wiki/`](wiki/Home.md) | Source Markdown for the [GitHub Wiki](https://github.com/Colorado-Startups/photon-mountain/wiki), mirrored on merge to `main` by `.github/workflows/wiki.yml` |
 | [`.claude/`](.claude/), [`.githooks/`](.githooks/), [`.github/`](.github/) | Shared voice/security hooks, skills, DCO workflows, CI checks |
 | [`LICENSES/`](LICENSES/) | Full license texts listed in [`LICENSING.md`](LICENSING.md) |
 

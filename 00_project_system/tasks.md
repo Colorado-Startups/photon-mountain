@@ -4,7 +4,7 @@
 
 ```mermaid
 flowchart LR
-  FEAT["Features & Improvements<br/>Board #7 (1 Next · 2 Ideas · 20 Done)"] --> REV["Gate & PR Review<br/>voice · parity · tokens · CI · SHA review"]
+  FEAT["Features & Improvements<br/>Board #7 (0 Next · 2 Ideas · 23 Done)"] --> REV["Gate & PR Review<br/>voice · parity · tokens · CI · SHA review"]
   BUG["Bugs & Quick Fixes<br/>GitHub Issues (0 Open)"] --> REV
   REV --> DONE["Done<br/>Project #7 + Closed Issues + tasks.md"]
 ```
@@ -13,7 +13,6 @@ flowchart LR
 
 | Priority | Column | Card | Scope |
 | --- | --- | --- | --- |
-| `P2` | `Next` | Automated Visual Wiki Mirror (`wiki.yml` & visual `wiki/`) | Add Bastion `wiki.yml` and visual Mermaid/KPI `wiki/` |
 | `P3` | `Ideas` | Art: sort infographics into data and illustration for a FIBO `2.0` redo | Split `photon_mountain.html` and build script into code charts vs FIBO `2.0` scenes (migrated `#132`) |
 | `P3` | `Ideas` | Expand corridor company roster from CPIA directory and section `10` watchlist | Parse JS-loaded CPIA directory and verify [`02_substance/colorado_photonics_companies.md`](../02_substance/colorado_photonics_companies.md) watchlist via CO SoS |
 
@@ -25,6 +24,7 @@ No open issues as of `2026-12-27` (`#124`, `#142`, `#152`, and `#32` closed in D
 
 | Date | Milestone | Outcome & canonical record |
 | --- | --- | --- |
+| `2026-12-27` | **Automated Visual Wiki Mirror (`wiki.yml` & visual `wiki/`)** | Added Bastion `wiki.yml` (`contents: write` on `wiki` job). Mirrored Brand `v5` (`v5.12.0`) `wiki/` pages synced to `README.md` KPIs. Updated `THREAT-MODEL.md`, `SECURITY.md`, `quality/targets/docs.json`, `README.md`, and `CLAUDE.md` |
 | `2026-12-27` | **Brand `v5` rollout (`brand.lock.json` `v5.12.0`)** | Replaced Summit Sun, `var(--ink)` dark grounds, and `#000` shadows with the white dragon crest and light-only `#001970` / `#FFD100` Prism palette; wired `04_tools/brand_tokens.py` to pinned `tokens.json`; updated doctrine, deliverables, maps, `pm-design-check`, Cowork instructions, and PR template (consolidates `#122`, `#123`, `#125`-`#127`) |
 | `2026-12-27` | **Retire external Felt map & stale map exports (`Rev 10a`)** | Archived Board `#7` Felt card, removed `felt_boundary.geojson` and `corridor_ring_latlng.json`, and repointed `photon_mountain_vision.html` and docs to `photonmountain.co/map/` (Webseidon 3D) |
 | `2026-12-27` | **Boundary loop -> CO-72 to I-70 (`Rev 10`)** | Synced `website#601` (`70a06a2`) via `PR #166` (`2587a1e`): `8` roads, `97 sq mi`, `27.3 mi` span, `1.02x` SV, `202`-vertex ring, `53` markers (`marker_parity.py` PASS) |

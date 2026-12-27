@@ -25,7 +25,7 @@ If you find a committed secret, notify us directly without pasting the value. We
 | **Secret scanning** | Secret detection across git history and commits | GitHub push protection + `gitleaks` in [`.github/workflows/secret-scan.yml`](.github/workflows/secret-scan.yml) and local `.githooks/` |
 | **Branch & PR gates** | Required checks on `main` (no direct or force push) | `ci / ci-ok`, `voice-check`, `secret scan`, and `DCO` via [`.github/workflows/`](.github/workflows/) |
 | **Supply chain** | Full-SHA action pins and dependency alerts | GitHub settings require full commit SHAs; Dependabot alerts and security updates enabled |
-| **Workflow tokens** | Least-privilege workflow permissions | Workflows default to `contents: read`; `pages.yml` writes GitHub Pages for the Quality Scorecard from `main` |
+| **Workflow tokens** | Least-privilege workflow permissions | Workflows default to `contents: read`; `pages.yml` writes GitHub Pages and `wiki.yml` mirrors `wiki/` to the GitHub Wiki from `main` |
 | **Live website & `/mcp`** | Hosted in `Colorado-Startups/website` | Rate-limited Cloudflare Worker and origin/host checks live in `Colorado-Startups/website` |
 | **Local hooks & tools** | Stdlib-only gate scripts and bypass prevention | `04_tools/`, `.githooks/`, and [`.claude/hooks/`](.claude/hooks/) block `--no-verify` for automated sessions |
 | **Outside forks & secrets** | Fork workflow isolation and local privacy | Outside PR runs wait for maintainer approval with no secrets; `local/` stays gitignored |
