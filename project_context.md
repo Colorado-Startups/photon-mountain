@@ -27,7 +27,7 @@ Every claim keeps those three clocks separate (`02_substance/corridor_facts_and_
 | Layer | Status | Canonical pointer |
 | --- | --- | --- |
 | Brand & voice | Locked; static fonts & token self-tests automated | [`01_doctrine/brand_identity.md`](01_doctrine/brand_identity.md), [`04_tools/brand_tokens.py`](04_tools/brand_tokens.py) |
-| Corridor substance | Sourced docs + verified `47`-company roster and `8` research anchors | [`02_substance/README.md`](02_substance/README.md) |
+| Corridor substance | Sourced docs + verified `48`-corridor-company roster (`71` statewide) and `8` corridor research anchors | [`02_substance/README.md`](02_substance/README.md) |
 | Corridor atlas & loop | `53` markers across `4` parity-checked formats + synced `8`-road loop | [`03_deliverables/maps/MAP_NOTES.md`](03_deliverables/maps/MAP_NOTES.md) |
 | Web app & MCP | Live on [`photonmountain.co`](https://photonmountain.co) via unified `@cs/region` (`Colorado-Startups/website`) | [`Colorado-Startups/website`](https://github.com/Colorado-Startups/website/tree/main/sites/photon-mountain) |
 | Project tracking | Public repo on [Project Board #7](https://github.com/orgs/Colorado-Startups/projects/7), Issues, and [Wiki](https://github.com/Colorado-Startups/photon-mountain/wiki) | [`MASTER_PLAN.md`](MASTER_PLAN.md), [`00_project_system/tasks.md`](00_project_system/tasks.md) |

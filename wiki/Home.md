@@ -21,7 +21,7 @@ flowchart LR
 | Footprint and loop | `97 sq mi`, `1.02x` SV, `27.3 mi` span, `202` vertices, `8` US Census TIGERweb roads | [`website#601`](https://github.com/Colorado-Startups/website/pull/601) (`70a06a2`), [`#166`](https://github.com/Colorado-Startups/photon-mountain/pull/166) (`2587a1e`) |
 | Core cities | Boulder, Golden, Arvada, Denver | [`regions.json`](https://coloradostartups.org/data/regions.json) |
 | Region Games tally | `#1` of `6` regions (`85` startups, `55` investors, `32` events, `249` resources) | [`coloradostartups.org/regions/photon-mountain/`](https://coloradostartups.org/regions/photon-mountain/) |
-| Corridor coverage | `47` companies, `8` research anchors, `53` mapped OSM sites | [`02_substance/`](https://github.com/Colorado-Startups/photon-mountain/tree/main/02_substance), [`03_deliverables/maps/`](https://github.com/Colorado-Startups/photon-mountain/tree/main/03_deliverables/maps) |
+| Corridor coverage | `48` corridor companies (`71` statewide), `8` corridor research anchors, `53` mapped OSM sites | [`02_substance/`](https://github.com/Colorado-Startups/photon-mountain/tree/main/02_substance), [`03_deliverables/maps/`](https://github.com/Colorado-Startups/photon-mountain/tree/main/03_deliverables/maps) |
 | MCP and discovery | [`photonmountain.co/mcp`](https://photonmountain.co/mcp) (`11` tools), `llms.txt`, JSON feeds | [`Colorado-Startups/website`](https://github.com/Colorado-Startups/website) |
 | Brand | [`brand@v5.12.0`](https://github.com/Colorado-Startups/brand/releases/tag/v5.12.0), dragon crest, `#001970` Navy, `#FFD100` Aspen Gold | [`brand.lock.json`](https://github.com/Colorado-Startups/photon-mountain/blob/main/brand.lock.json) |
 
@@ -38,15 +38,14 @@ flowchart LR
 ```mermaid
 %%{init: {"theme":"base","themeVariables":{"primaryColor":"#FAF3DD","primaryTextColor":"#001970","primaryBorderColor":"#001970","lineColor":"#001970","textColor":"#001970"}}}%%
 flowchart LR
-  F["Features and improvements"] --> B["Project #7<br/>0 Next · 2 Ideas · 23 Done"]
+  F["Features and improvements"] --> B["Project #7<br/>0 Next · 1 Idea · 24 Done"]
   E["Bugs and quick fixes"] --> I["GitHub Issues<br/>0 Open"]
 ```
 
 | Priority | Lane | Card | Scope |
 | --- | --- | --- | --- |
 | `P3` | `Ideas` | Art: sort infographics for FIBO `2.0` | Split charts vs illustrations (migrated from [issue 132](https://github.com/Colorado-Startups/photon-mountain/issues/132)) |
-| `P3` | `Ideas` | Expand CPIA roster and watchlist | Parse CPIA directory and verify via CO SoS |
-| `P0` to `P2` | `Done` (`23`) | Mirror, Brand `v5`, boundary, Felt retirement | `wiki.yml` mirror, `PR #169` (`v5.12.0`), `PR #166` (`97 sq mi`), Hero Agents |
+| `P0` to `P3` | `Done` (`24`) | CPIA roster, mirror, Brand `v5`, boundary, Felt retirement | CPIA and CO SoS pass (`71` rows), `wiki.yml`, `PR #169` (`v5.12.0`), `PR #166` (`97 sq mi`), Hero Agents |
 
 No open GitHub Issues as of `2026-12-27` (closed history in [Issues](https://github.com/Colorado-Startups/photon-mountain/issues?q=is%3Aissue+is%3Aclosed)).
 
@@ -66,5 +65,5 @@ No open GitHub Issues as of `2026-12-27` (closed history in [Issues](https://git
 
 | Track | Item | Where |
 | --- | --- | --- |
-| `P3 Ideas` | FIBO `2.0` infographic split or CPIA roster check | [`Project #7`](https://github.com/orgs/Colorado-Startups/projects/7) |
+| `P3 Ideas` | FIBO `2.0` infographic split | [`Project #7`](https://github.com/orgs/Colorado-Startups/projects/7) |
 | Attribution | Built jointly by Colorado Startups and Colorado Compute | [`coloradostartups.org`](https://coloradostartups.org/regions/photon-mountain/) |
