@@ -9,6 +9,10 @@ A site earns a dot only if its headline work is (a) light or photonics itself, o
 
 Approximate pins awaiting better imagery or site plans: Quantum Commons PIC Fab (campus pin; building not yet visible in imagery), NLR EMAPS (east side of campus, under construction, completion expected 2027), STEP (campus extent), RAIL (placed from the campus map), Flatirons Control Center (sited from builder descriptions), Quantum Commons Labs (georeferenced from satellite imagery), Glo Park (development parcel), plus the address-anchored Mines dots (CoorsTek Center, Colorado Fuel Cell Center; pins welcome). Dated statuses to re-verify when touched: Glo Park's projected early-2026 opening (per 2023 reporting), the CoCo train's November 2026 ballot question, NCAR's NSF restructuring review, CU Denver's Engineering, Design and Computing Building (unverified, project pages taken down), Quantum Commons fab and labs build-out through 2026, NQN completion (2028-29), and EMAPS completion (2027).
 
+## Revision 10a (2026-12-27): retire external Felt map and redundant ring exports
+
+Per Paul (2026-12-27), the external Felt map is retired. Maps now live on `https://photonmountain.co/map/` (Webseidon 3D, `@cs/webseidon/map` in `Colorado-Startups/website`) and the self-hosted MapLibre atlas (`03_deliverables/maps/index.html`, GitHub Pages `/map/`). This matches `Colorado-Startups/brand` (`plan-r4.md`), which keeps maps self-drawn by the sites rather than hosted on Felt. Deleted the redundant `felt_boundary.geojson` and `corridor_ring_latlng.json` exports so `photon_mountain_corridor.geojson` is the single boundary GeoJSON in this repo. The four-file `marker_parity.py` invariant across GeoJSON, KML, HTML, and JSX stays intact at 53 markers.
+
 ## Revision 10 (2026-12-27): boundary continues on CO-72 (W 64th Ave and Ward Rd) to I-70
 
 Per Paul (2026-12-27), the boundary continues along CO-72 (east on W 64th Ave and south on Ward Rd) directly to I-70. It no longer turns west from CO-72 and Indiana St onto CR 15 (McIntyre St) and CO-58. The polygon is synced from Colorado Startups' US Census Bureau TIGERweb trace (`Colorado-Startups/website` commit `70a06a2918e8d9d37f3e564c92c2be07df518396`, PR `#601`) so both sites draw the same ring.
@@ -24,7 +28,7 @@ The eight roads, in loop order:
 7. Broadway (south to W Colfax Ave)
 8. W Colfax Ave (I-70 Bus) and US-6 (west to CO-93 in Golden)
 
-Measured on the Census ring per `website/scripts/geo/build.mjs`: **97 sq mi**, **27.3 mi** widest span, and **1.02 times** Silicon Valley's 95 sq mi US-101 and I-280 yardstick across **202 vertices**. All 53 point markers and their notes stay unchanged (zero markers change inside/outside status), and `04_tools/marker_parity.py` passes across all four roster files. The live Felt map still needs this updated ring as well as Revision 7z's four and Revision 8a's seven note edits.
+Measured on the Census ring per `website/scripts/geo/build.mjs`: **97 sq mi**, **27.3 mi** widest span, and **1.02 times** Silicon Valley's 95 sq mi US-101 and I-280 yardstick across **202 vertices**. All 53 point markers and their notes stay unchanged (zero markers change inside/outside status), and `04_tools/marker_parity.py` passes across all four roster files.
 
 ## Revision 9 (2026-12-11): boundary updated to North Broadway and W Colfax Ave (I-70 Bus)
 

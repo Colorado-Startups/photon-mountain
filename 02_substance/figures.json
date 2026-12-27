@@ -1,5 +1,5 @@
 {
-  "$comment": "The headline figures the site shows, one record each. This file is the one machine-readable source; site/src/data/figures.test.ts fails when a figure's match text is missing from the document it cites. Clock: today (operating or counted now), 2026 (opening or targeted this year), horizon (later).",
+  "$comment": "The headline figures for Photon Mountain, one record each. This file is the machine-readable source; each record quotes the cited document in 02_substance/ via match. Clock: today (operating or counted now), 2026 (opening or targeted this year), horizon (later).",
   "figures": [
     {
       "id": "cpia_companies",

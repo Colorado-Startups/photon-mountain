@@ -17,7 +17,7 @@ Replaces `RESKIN_NEEDED.md`, which was retired 2026-09-22 when the re-skin lande
 
 Every graphic in it is drawn from project data, never from hand-placed coordinates. The corridor map and the unit-chart legend come from `../maps/photon_mountain_corridor.geojson`. The true-scale core comparison uses the `CITIES` table and the locked pixels-per-mile method in `photon_mountain_map_README.md`. The timeline comes from the dated milestones in `../../02_substance/`. So a roster change regenerates the page.
 
-The page is also published as a private Artifact on claude.ai. It links out to the live Felt corridor map. The artifact sandbox blocks third-party frames, so the Felt map is a link and not an embed.
+The page links out to the live corridor map at `https://photonmountain.co/map/` (built by `@cs/webseidon/map` in `Colorado-Startups/website`). The artifact sandbox blocks third-party frames, so the live map is a link and not an embed.
 
 ## Setup
 

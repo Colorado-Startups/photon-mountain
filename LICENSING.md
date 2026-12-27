@@ -6,7 +6,7 @@ Code means `04_tools/`, the `.py` scripts in `03_deliverables/infographics/`, `.
 
 | Exception | License | Why | What its license asks of you |
 |---|---|---|---|
-| `03_deliverables/maps/*.geojson`, `*.kml`, `*.json`, and the coordinates inside the map `.html` and `.jsx` | ODbL 1.0 | Derived from OpenStreetMap. Share-alike is OSM's term, not ours. | Credit "© OpenStreetMap contributors", keep the license with the data, and publish a modified database under ODbL. `03_deliverables/maps/README.md` explains why. |
+| `03_deliverables/maps/*.geojson`, `*.kml`, and the coordinates inside the map `.html` and `.jsx` | ODbL 1.0 | Derived from OpenStreetMap. Share-alike is OSM's term, not ours. | Credit "© OpenStreetMap contributors", keep the license with the data, and publish a modified database under ODbL. `03_deliverables/maps/README.md` explains why. |
 | Rendered maps: any `.png`, `.pdf` or page that draws the OSM-derived boundary or markers | CC0 1.0, with the OSM credit | These are ODbL Produced Works. | Keep "© OpenStreetMap contributors" visible. |
 | `01_doctrine/brand_assets/fonts/*.ttf` (Inter, Space Grotesk, Space Mono) | SIL OFL 1.1 | Third-party typefaces. | Keep each `OFL-*.txt` with the fonts. |
 | `04_tools/voice_lint.py` | Apache 2.0 | Vendored from Git Crafter, whose authors hold its copyright. | Keep `LICENSES/Apache-2.0.txt` and `LICENSES/NOTICE-git-crafter.txt` with it. |
