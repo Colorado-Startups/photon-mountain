@@ -21,7 +21,7 @@ No open issues as of `2026-12-27` (`#124`, `#142`, `#152`, and `#32` closed in D
 
 | Date | Milestone | Outcome & canonical record |
 | --- | --- | --- |
-| `2026-12-27` | **Photon Computer OSS project launched** | Cross-linked [`Colorado-Startups/photon-computer`](https://github.com/Colorado-Startups/photon-computer), its [3D explorer](https://colorado-startups.github.io/photon-computer/), and [Project Board #65](https://github.com/orgs/Colorado-Startups/projects/65) from `README.md` |
+| `2026-12-27` | **Photonic Computer OSS project launched** | Cross-linked [`Colorado-Startups/photonic-computer`](https://github.com/Colorado-Startups/photonic-computer), its [3D explorer](https://colorado-startups.github.io/photonic-computer/), and [Project Board #65](https://github.com/orgs/Colorado-Startups/projects/65) from `README.md` |
 | `2026-12-27` | **Infographic Decision `73` sort & `claude-review` comment sync** | Sorted `photon_mountain.html` and `photon_mountain_build.py` in `BUILD.md` and source comments (code vs. FIBO `2.0` ridge and optional vignettes). Updated `.github/workflows/claude-review.yml:3` from `v1.0.291` to `v1.0.296`. |
 | `2026-12-27` | **CPIA directory & section `10` watchlist pass** | Reconciled all `65` live CPIA members and CO SoS records: added `5` companies (`71` total, `48` core/ring), moved `3` to sections `8` and `9`, updated Blue Canyon (`MDA Space USA`, `2026-11-27`) and Coherent A&D (`2025-09-02`) |
 | `2026-12-27` | **Automated Visual Wiki Mirror (`wiki.yml` & visual `wiki/`)** | Added Bastion `wiki.yml` (`contents: write` on `wiki` job). Mirrored Brand `v5` (`v5.12.0`) `wiki/` pages synced to `README.md` KPIs. Updated `THREAT-MODEL.md`, `SECURITY.md`, `quality/targets/docs.json`, `README.md`, and `CLAUDE.md` |
