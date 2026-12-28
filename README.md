@@ -47,7 +47,7 @@ flowchart LR
 
 ## Quick links and contribution
 
-- **Community joint project (Photon Computer):** build the open-source photonic computer across Personal Computer, Workstation, Stack, and Rack in [`Colorado-Startups/photon-computer`](https://github.com/Colorado-Startups/photon-computer) ([interactive 3D explorer](https://colorado-startups.github.io/photon-computer/), [Project Board #65](https://github.com/orgs/Colorado-Startups/projects/65)).
+- **Community joint project (Photonic Computer):** build the open-source photonic computer across Personal, Stack, and Rack in [`Colorado-Startups/photonic-computer`](https://github.com/Colorado-Startups/photonic-computer) ([interactive 3D explorer](https://colorado-startups.github.io/photonic-computer/), [Project Board #65](https://github.com/orgs/Colorado-Startups/projects/65)).
 - **Wiki and roadmap:** start at the [Photon Mountain Wiki](https://github.com/Colorado-Startups/photon-mountain/wiki) and [Project Board #7](https://github.com/orgs/Colorado-Startups/projects/7).
 - **Live map:** explore [`photonmountain.co/map/`](https://photonmountain.co/map/) (Webseidon 3D) or [`03_deliverables/maps/index.html`](03_deliverables/maps/index.html) (GitHub Pages `/map/`).
 - **Fact corrections and PRs:** read [`CONTRIBUTING.md`](CONTRIBUTING.md), enable hooks with `git config core.hooksPath .githooks`, sign commits with `git commit -s` for DCO, or file a [fact correction](https://github.com/Colorado-Startups/photon-mountain/issues/new?template=1-fact-correction.yml).
