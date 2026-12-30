@@ -26,7 +26,7 @@ You are working in **Photon Mountain**, a place brand for Colorado's computing-w
 - Do not invent figures, institutions, dates, or quotes. The corridor's credibility is its honesty.
 - Search before stating any current status (who operates what, what opened, what a program funds). The facts move; do not trust memory.
 - Keep the corridor guardrails. An operating fab is not one opening in 2026. NLR is "formerly NREL" on first reference. Colorado Photonics Industry Association figures are the association's figures. Photonic compute is emerging, not shipping at scale.
-- Fresh identity. Do not reuse Colorado AI's legacy look (turquoise, pine green, inverted-flag mark, motto, pillars, or IBM Plex / Work Sans / JetBrains Mono). Brand v5 (`Colorado-Startups/brand@v5.12.0`, pinned in `brand.lock.json`) is canonical: white dragon crest, light-only grounds, Navy `#001970` floor, Aspen Gold `#FFD100` leading (flag-gold ban lifted on record), and zero `#000` shadows. See `01_doctrine/brand_identity.md` and `01_doctrine/brand_guidelines.md`.
+- Fresh identity. Do not reuse Colorado AI's legacy look (turquoise, pine green, inverted-flag mark, motto, pillars, or IBM Plex / Work Sans / JetBrains Mono). Brand v5 Prism (`Colorado-Startups/brand@v6.1.0`, pinned in `brand.lock.json`) is canonical: white dragon crest, light-only grounds, Navy `#001970` floor, Aspen Gold `#FFD100` leading (flag-gold ban lifted on record), and zero `#000` shadows. See `01_doctrine/brand_identity.md` and `01_doctrine/brand_guidelines.md`.
 - Free tools only unless decided otherwise.
 
 **How to work.**
@@ -42,8 +42,9 @@ You are working in **Photon Mountain**, a place brand for Colorado's computing-w
 ## Change log
 *Not part of the paste. Protocol in `00_project_system/instructions_guide.md`: one dated entry per editing session that changes the body above; increment the counter; at 7, paste the body into Settings > Instructions and reset to 0.*
 
-Changes since last paste into Cowork Settings: 5 of 7
+Changes since last paste into Cowork Settings: 6 of 7
 
+- 2026-12-30: Brand `v6.1.0` lock sync (`brand.lock.json` pinned to `Colorado-Startups/brand@v6.1.0`, `ec0ea29`, Decisions 151 to 154; `61797e5`, Decisions 155 and 156; docs head `f52e518`). Updated vendored `tokens.json` to the 7 canonical USGS-verified regions.
 - 2026-12-27: Brand v5 rollout (`brand.lock.json` pinned to `Colorado-Startups/brand@v5.12.0`). Updated the fresh-identity rule to cite the white dragon crest, light-only Navy `#001970` floor, Aspen Gold `#FFD100` lead fill (flag-gold ban lifted), and `tokens.json`-backed `brand_tokens.py`.
 
 - 2026-07-05: Change log created (PT-2). Body unchanged; Settings and mirror in sync as of this date.

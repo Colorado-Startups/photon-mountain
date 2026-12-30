@@ -8,7 +8,7 @@ description: Run the Photon Mountain design check on a rendered deliverable. Con
 The visual counterpart to `pm-voice-check`. That skill gates prose; this one gates
 what a deliverable looks like. Rules source: `01_doctrine/brand_guidelines.md`,
 `01_doctrine/brand_identity.md`, and the pinned `brand.lock.json`
-(`Colorado-Startups/brand@v5.12.0`). If this skill and those files disagree, those
+(`Colorado-Startups/brand@v6.1.0`). If this skill and those files disagree, those
 files win.
 
 This skill owns the part of the design gate that is Photon Mountain's own. It does not

@@ -38,11 +38,11 @@ flowchart LR
 | --- | --- | --- | --- | --- |
 | **Header band** | `.header` / `header()` | Data, layout, and type | Stays code-built. | `0` FIBO calls |
 | **Corridor explainer, tier pills, node rail & Greater list** | `.corridor`, `.tier`, `.nodes`, `.greater-cities` / `corridor()`, `tier_tag()`, `ray()` | Data and schematic diagram | Stays code-built. Optional future cleanup: simplify the `4` rayed node dots to plain circles so nothing echoes retired Summit Sun. | `0` FIBO calls |
-| **Corridor mountain-ridge silhouette** | `<svg class="ridge"><polygon ...>` (lines 388 to 390) / `ridge()` (lines 137 to 143, 198) | **Illustration scene (FIBO 2.0 candidate)** | Hand-coded `9`-vertex (`4`-peak) polygon, not topographic data. Replace with a FIBO `2.0` sunlit Front Range ridgeline on light Prism ground above Navy `#001970`. Keep tier tags, rail, and labels as code text on top. | `1` FIBO `2.0` call (about `13` Comfy Cloud credits per `space-peak#278`). Zero-call option: crop pinned `brand@v5.12.0` `dist/regions/photon-mountain.jpg` or drop the ridge. Waits on Paul's yes. |
+| **Corridor mountain-ridge silhouette** | `<svg class="ridge"><polygon ...>` (lines 388 to 390) / `ridge()` (lines 137 to 143, 198) | **Illustration scene (FIBO 2.0 candidate)** | Hand-coded `9`-vertex (`4`-peak) polygon, not topographic data. Replace with a FIBO `2.0` sunlit Front Range ridgeline on light Prism ground above Navy `#001970`. Keep tier tags, rail, and labels as code text on top. | `1` FIBO `2.0` call (about `13` Comfy Cloud credits per `space-peak#278`, now `fluxon-ridge`). Zero-call option: crop pinned `brand@v6.1.0` `dist/regions/photon-mountain.jpg` or drop the ridge. Waits on Paul's yes. |
 | **Three pillar cards (copy & stats)** | `.pillars` / `pillars()` | Data, layout, and type | Stays code-built. | `0` FIBO calls |
 | **Three pillar glyphs** | `<svg class="glyph">` (`3`). In Python: `chip_glyph()`, `sun_glyph()`, `atom_glyph()` (`fusion_glyph()` unused). | UI icons (default) or FIBO `2.0` vignettes | Default stays code-built monochrome line icons (`brand_identity.md` section 3 permits `2` px icons). Optional upgrade: `3` FIBO `2.0` vignettes under code text. | `0` calls (default). Optional upgrade: `3` FIBO `2.0` calls (about `39` Comfy Cloud credits per `space-peak#278`). Waits on Paul's yes. |
 | **Silicon Valley vs. Photon Mountain table** | `.compare` / `comparison()` | Data table | Stays code-built. | `0` FIBO calls |
-| **Footer** | `.footer` / `footer()` | Layout, type, and pinned crest | Stays code-built. Uses pinned `brand@v5.12.0` dragon crest (`01_doctrine/brand_assets/brand/photon-mountain-512.png`). | `0` FIBO calls |
+| **Footer** | `.footer` / `footer()` | Layout, type, and pinned crest | Stays code-built. Uses pinned `brand@v6.1.0` dragon crest (`01_doctrine/brand_assets/brand/photon-mountain-512.png`). | `0` FIBO calls |
 
 ### Other infographics in this folder (zero omissions)
 
@@ -61,7 +61,7 @@ Nothing renders on the MacBook Air (Paul, 2026-11-02). Every script here runs on
 
 The first three scripts are stdlib plus one third-party library each, pinned in `requirements.txt` at the repo root. Their cloud entries install it on the runner, with Python 3.11. `photon_mountain_vision_build.py` needs nothing beyond the standard library, so its entries install nothing.
 
-Brand colors, shadows, and fonts come from `04_tools/brand_tokens.py`, which loads the pinned `01_doctrine/brand_assets/brand/tokens.json` (`brand.lock.json`, `Colorado-Startups/brand@v5.12.0`). No script here hardcodes a hex value or a font name. Confirm the lockfile hashes, navy floor (`#001970`), and identity doc agree before a build:
+Brand colors, shadows, and fonts come from `04_tools/brand_tokens.py`, which loads the pinned `01_doctrine/brand_assets/brand/tokens.json` (`brand.lock.json`, `Colorado-Startups/brand@v6.1.0`). No script here hardcodes a hex value or a font name. Confirm the lockfile hashes, navy floor (`#001970`), and identity doc agree before a build:
 
 ```bash
 python3 04_tools/brand_tokens.py --self-test

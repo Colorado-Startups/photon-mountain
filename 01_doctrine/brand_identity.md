@@ -1,5 +1,5 @@
-# Photon Mountain · Brand identity (v5, synced to `Colorado-Startups/brand@v5.12.0`)
-*Canonical brand record for Photon Mountain. Originally locked v1 on 2026-07-05 (PT-4); updated 2026-12-27 to Brand v5 (`Colorado-Startups/brand@v5.12.0`, pinned in `brand.lock.json`). If another file in this repo disagrees with this one on brand values, this file wins and the pinned `tokens.json` feeds `04_tools/brand_tokens.py`.*
+# Photon Mountain · Brand identity (v5 Prism, synced to `Colorado-Startups/brand@v6.1.0`)
+*Canonical brand record for Photon Mountain. Originally locked v1 on 2026-07-05 (PT-4); updated 2026-12-27 to Brand v5 and synced 2026-12-30 to `Colorado-Startups/brand@v6.1.0` (`ec0ea29`, Decisions 151 to 154; `61797e5`, Decisions 155 and 156; docs head `f52e518`; pinned in `brand.lock.json`). If another file in this repo disagrees with this one on brand values, this file wins and the pinned `tokens.json` feeds `04_tools/brand_tokens.py`.*
 
 ---
 
@@ -136,7 +136,7 @@ Every region footer carries this exact line: **"Built jointly by Colorado Startu
 
 Photon Mountain's mark is the **white dragon crest**: a white dragon set on a single Aspen Gold (`#FFD100`) field with gold rays and a thick Navy (`#001970`) outline. It replaces the v1 Summit Sun mark (locked 2026-07-05, retired 2026-12-27).
 
-Pinned assets live in `01_doctrine/brand_assets/brand/`, verified by SHA-256 against `brand.lock.json` (`Colorado-Startups/brand@v5.12.0`):
+Pinned assets live in `01_doctrine/brand_assets/brand/`, verified by SHA-256 against `brand.lock.json` (`Colorado-Startups/brand@v6.1.0`):
 
 - Full-color crest: `01_doctrine/brand_assets/brand/photon-mountain-512.png`
 - Flat one-color navy seal (small sizes, monochrome): `01_doctrine/brand_assets/brand/photon-mountain-seal-512.png`
@@ -257,7 +257,7 @@ For the web, `python3 04_tools/brand_tokens.py --emit DIR` writes these tokens (
 ## 4. Governance
 
 - **Steward:** Paul. Final say on every brand decision sits with him until handed off.
-- **Decision rights:** this file and the pinned `brand.lock.json` (`Colorado-Startups/brand@v5.12.0`) are canonical. Changes to strategy, palette, type, or the mark need Paul's explicit approval and a dated entry in the changelog below.
+- **Decision rights:** this file and the pinned `brand.lock.json` (`Colorado-Startups/brand@v6.1.0`) are canonical. Changes to strategy, palette, type, or the mark need Paul's explicit approval and a dated entry in the changelog below.
 - **Usage policy (v2, 2026-11-12):** nothing is reserved. Anyone may use the Photon Mountain name, wordmark, dragon crest, retired Summit Sun mark, and palette for any purpose, including in their own brand. Colorado Startups will not enforce rights in them (Paul, 2026-11-12). The rest of the repo is CC0 1.0; see `LICENSING.md`.
 - **Evolution rule:** keep `brand.lock.json` and `01_doctrine/brand_assets/brand/` synchronized with upstream signed `Colorado-Startups/brand` releases; `04_tools/brand_tokens.py --self-test` verifies every SHA-256 and contrast ratio.
 
@@ -279,6 +279,7 @@ For the web, `python3 04_tools/brand_tokens.py --emit DIR` writes these tokens (
 
 ## Changelog
 
+- 2026-12-30 · Synced `brand.lock.json` and vendored `tokens.json` to `Colorado-Startups/brand@v6.1.0` (`ec0ea29`, Decisions 151 to 154; `61797e5`, Decisions 155 and 156; docs head `f52e518`). All 7 canonical USGS-verified region keys replaced the 6 legacy region keys in `tokens.json`; palette hexes, type scale, and dragon crest assets remain unchanged.
 - 2026-12-27 · Brand v5 rollout pinned to `Colorado-Startups/brand@v5.12.0` (`brand.lock.json`, Decisions 68, 69, 72, 76, 105, 147, and 149). White dragon crest replaces Summit Sun (kept as history). Light-only Prism palette with Navy `#001970` floor and zero `#000` shadows; Aspen Gold `#FFD100` leads (flag-gold ban lifted on record); Granite tinted to `#384C8F`; Alpenglow and Laser Violet carry forward as Prism accents. Footer line updated to "Built jointly by Colorado Startups and Colorado Compute."
 - 2026-11-16 · Gold joined the v1 palette, per Paul; Alpenglow and Laser Violet stayed. Added web type steps, domain `photonmountain.co`, and the v1 two-line footer.
 - 2026-11-12 · Usage policy v2, per Paul: "people can use whatever." Nothing is reserved, and the content is CC0 1.0.
