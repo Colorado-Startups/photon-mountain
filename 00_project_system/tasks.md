@@ -4,18 +4,18 @@
 
 ```mermaid
 flowchart LR
-  FEAT["Features & Improvements<br/>Board #7 (0 Next · 0 Ideas · 25 Done)"] --> REV["Gate & PR Review<br/>voice · parity · tokens · CI · SHA review"]
+  FEAT["Features & Improvements<br/>Board #7 (0 Next · 0 Ideas · 35 Done)"] --> REV["Gate & PR Review<br/>voice · parity · tokens · CI · SHA review"]
   BUG["Bugs & Quick Fixes<br/>GitHub Issues (0 Open)"] --> REV
   REV --> DONE["Done<br/>Project #7 + Closed Issues + tasks.md"]
 ```
 
 ## Active queue ([Project Board #7](https://github.com/orgs/Colorado-Startups/projects/7), Features & Improvements)
 
-No open `Next` or `Ideas` cards as of `2026-12-27`. The optional FIBO `2.0` infographic render (`1` ridge call, or `4` calls with pillar vignettes) waits on Paul's explicit yes and credit estimate per [`03_deliverables/infographics/BUILD.md`](../03_deliverables/infographics/BUILD.md).
+No open `Next` or `Ideas` cards as of `2026-12-30`. The optional FIBO `2.0` infographic render (`1` ridge call, or `4` calls with pillar vignettes) waits on Paul's explicit yes and credit estimate per [`03_deliverables/infographics/BUILD.md`](../03_deliverables/infographics/BUILD.md).
 
 ## Open bugs and quick fixes ([GitHub Issues](https://github.com/Colorado-Startups/photon-mountain/issues), Off-Board)
 
-No open issues as of `2026-12-27` (`#124`, `#142`, `#152`, and `#32` closed in December 2026).
+No open issues as of `2026-12-30` (`#174`, `#124`, `#142`, `#152`, and `#32` closed in December 2026).
 
 ## Done ledger
 

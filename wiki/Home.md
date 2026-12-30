@@ -38,13 +38,13 @@ flowchart LR
 ```mermaid
 %%{init: {"theme":"base","themeVariables":{"primaryColor":"#FAF3DD","primaryTextColor":"#001970","primaryBorderColor":"#001970","lineColor":"#001970","textColor":"#001970"}}}%%
 flowchart LR
-  F["Features and improvements"] --> B["Project #7<br/>0 Next · 0 Ideas · 25 Done"]
+  F["Features and improvements"] --> B["Project #7<br/>0 Next · 0 Ideas · 35 Done"]
   E["Bugs and quick fixes"] --> I["GitHub Issues<br/>0 Open"]
 ```
 
 | Priority | Lane | Card | Scope |
 | --- | --- | --- | --- |
-| `P0` to `P3` | `Done` (`25+`) | Decision `73` sort, CPIA roster, mirror, Brand `v6.1.0`, Photonic Computer links, boundary, Felt retirement | `PR #177` (`b4d3b9c`, `brand.lock.json` `v6.1.0`, 7-region connectors), `PR #175` (`Photonic Computer` links), `PR #169` (`v5.12.0`), `PR #166` (`97 sq mi`), `PR #176` (`claude-code-action` `v1.0.298`). |
+| `P0` to `P3` | `Done` (`35`) | Decision `73` sort, CPIA roster, mirror, Brand `v6.1.0`, Photonic Computer links, boundary, Felt retirement, Hero Agents | `BUILD.md` sort ([issue 132](https://github.com/Colorado-Startups/photon-mountain/issues/132)). CPIA pass (`71` rows), `wiki.yml`, `PR #169` (`v5.12.0`), `PR #166` (`97 sq mi`), Hero Agents, `PR #177` (`v6.1.0`), `PR #175` (`Photonic Computer`), `PR #176` (`claude-code-action` `v1.0.298`). |
 
 No open GitHub Issues as of `2026-12-30` (closed history in [Issues](https://github.com/Colorado-Startups/photon-mountain/issues?q=is%3Aissue+is%3Aclosed)).
 
