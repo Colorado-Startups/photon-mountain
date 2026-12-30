@@ -41,7 +41,7 @@ TRANSFER_PLAN.md     The spin-out plan and the full reference audit (founding re
 cowork_project_instructions.md  Mirror of the Cowork Settings > Instructions field
 00_project_system/   The project system
 tasks.md, task_protocol.md, operating_notes.md, instructions_guide.md, process/weekly-triage.md
-brand.lock.json      Pinned Colorado-Startups/brand release (v5.12.0) and SHA-256 hashes
+brand.lock.json      Pinned Colorado-Startups/brand release (v6.1.0) and SHA-256 hashes
 01_doctrine/
   brand_identity.md  Brand v5 canonical identity (dragon crest, light-only Prism palette)
   brand_assets/
@@ -90,7 +90,7 @@ local/               Gitignored operational files
 | --- | --- | --- |
 | **Website & MCP** | Live at [`photonmountain.co`](https://photonmountain.co) | Built and deployed from `Colorado-Startups/website` (`region/`); legacy `site/` and `sync-cs-data.yml` retired in `#160` |
 | **Corridor loop & map** | `8` roads, `97 sq mi`, `27.3 mi` span, `1.02x` Silicon Valley | Synced (`70a06a2` / `website#601`, `#166` `2587a1e`), `53` markers. Live maps: `photonmountain.co/map/` and `/map/` on Pages |
-| **Brand & deliverables** | Brand v5 (`brand.lock.json` `v5.12.0`); `"Build with light."` | White dragon crest, light-only `#001970` / `#FFD100` Prism palette, `7` fonts, `tokens.json`-backed `brand_tokens.py`, vision build (`18.0`/`24.1` mi SV geometry, `BUILD.md`) |
+| **Brand & deliverables** | Brand v5 Prism (`brand.lock.json` `v6.1.0`); `"Build with light."` | White dragon crest, light-only `#001970` / `#FFD100` Prism palette, `7` fonts, `tokens.json`-backed `brand_tokens.py`, vision build (`18.0`/`24.1` mi SV geometry, `BUILD.md`) |
 | **Substance & roster** | Verified (`02_substance/`) | Re-searched `2026-12-27` (`48` corridor companies, `71` statewide, `8` corridor anchors); re-run `pm-fact-guardrails` before external use |
 | **GitHub, board & licensing** | Public `Colorado-Startups/photon-mountain`, Wiki & [Project #7](https://github.com/orgs/Colorado-Startups/projects/7) | `CC0 1.0` content, `0BSD` code, `ODbL 1.0` points; enable `.githooks` per clone (`git config core.hooksPath .githooks`) |
 | **Tooling & Cowork note** | `.claude/skills/`, hooks, pre-commit, CI & weekly triage live | Cowork reads account skills (`#60205` not planned), while `CLAUDE.md` reaches all surfaces; see `tasks.md` |

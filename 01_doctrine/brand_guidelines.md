@@ -1,5 +1,5 @@
 # Photon Mountain · Brand guidelines (v5)
-*How to apply the Photon Mountain brand, written so a designer or partner can work without the steward in the room. Updated 2026-12-27 for Brand v5 (`Colorado-Startups/brand@v5.12.0`, pinned in `brand.lock.json`). The canonical record lives in `brand_identity.md`: if the two files disagree, `brand_identity.md` wins and this file gets fixed.*
+*How to apply the Photon Mountain brand, written so a designer or partner can work without the steward in the room. Updated 2026-12-27 for Brand v5 and synced 2026-12-30 to `Colorado-Startups/brand@v6.1.0` (`ec0ea29`, Decisions 151 to 154; `61797e5`, Decisions 155 and 156; docs head `f52e518`; pinned in `brand.lock.json`). The canonical record lives in `brand_identity.md`: if the two files disagree, `brand_identity.md` wins and this file gets fixed.*
 
 **Status: Brand v5 active.** Values and mark assets are pinned in `brand.lock.json` and read directly from `01_doctrine/brand_assets/brand/tokens.json` by `04_tools/brand_tokens.py`.
 
@@ -145,6 +145,7 @@ Generous margins. White, Snowfield, Gold Tint, or Bluebird Mist fields only. Rul
 
 ## Changelog
 
+- 2026-12-30 · Synced `brand.lock.json` and vendored `tokens.json` to `Colorado-Startups/brand@v6.1.0` (`ec0ea29`, `61797e5`, `f52e518`) with the 7 canonical USGS-verified regions.
 - 2026-12-27 · Updated to Brand v5 (`Colorado-Startups/brand@v5.12.0`): white dragon crest, light-only Prism palette, Navy `#001970` floor, Aspen Gold `#FFD100` lead fill, Granite `#384C8F`, navy-alpha shadows, flag-gold ban lifted, and Decision 76 footer line.
 - 2026-11-16 · Gold joined the v1 palette (section 6), with web type steps (section 7), domain `photonmountain.co`, and the v1 two-line footer (section 3).
 - 2026-11-12 · Section 11 now usage policy v2: nothing is reserved, and no approval is needed.

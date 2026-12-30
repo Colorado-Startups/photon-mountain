@@ -1,4 +1,4 @@
-<img src="https://raw.githubusercontent.com/Colorado-Startups/brand/v5.12.0/dist/crests/photon-mountain-512.png" alt="Photon Mountain crest: a dragon" width="96">
+<img src="https://raw.githubusercontent.com/Colorado-Startups/brand/v6.1.0/dist/crests/photon-mountain-512.png" alt="Photon Mountain crest: a dragon" width="96">
 
 # Photon Mountain Wiki
 
@@ -20,10 +20,10 @@ flowchart LR
 | Live domain | [`photonmountain.co`](https://photonmountain.co) (`HTTP/2 200`, `0` `noindex`) | Cloudflare Worker |
 | Footprint and loop | `97 sq mi`, `1.02x` SV, `27.3 mi` span, `202` vertices, `8` US Census TIGERweb roads | [`website#601`](https://github.com/Colorado-Startups/website/pull/601) (`70a06a2`), [`#166`](https://github.com/Colorado-Startups/photon-mountain/pull/166) (`2587a1e`) |
 | Core cities | Boulder, Golden, Arvada, Denver | [`regions.json`](https://coloradostartups.org/data/regions.json) |
-| Region Games tally | `#1` of `6` regions (`85` startups, `55` investors, `32` events, `249` resources) | [`coloradostartups.org/regions/photon-mountain/`](https://coloradostartups.org/regions/photon-mountain/) |
+| Region Games tally | `#1` of `7` regions (`85` startups, `55` investors, `32` events, `249` resources) | [`coloradostartups.org/regions/photon-mountain/`](https://coloradostartups.org/regions/photon-mountain/) |
 | Corridor coverage | `48` corridor companies (`71` statewide), `8` corridor research anchors, `53` mapped OSM sites | [`02_substance/`](https://github.com/Colorado-Startups/photon-mountain/tree/main/02_substance), [`03_deliverables/maps/`](https://github.com/Colorado-Startups/photon-mountain/tree/main/03_deliverables/maps) |
 | MCP and discovery | [`photonmountain.co/mcp`](https://photonmountain.co/mcp) (`11` tools), `llms.txt`, JSON feeds | [`Colorado-Startups/website`](https://github.com/Colorado-Startups/website) |
-| Brand | [`brand@v5.12.0`](https://github.com/Colorado-Startups/brand/releases/tag/v5.12.0), dragon crest, `#001970` Navy, `#FFD100` Aspen Gold | [`brand.lock.json`](https://github.com/Colorado-Startups/photon-mountain/blob/main/brand.lock.json) |
+| Brand | [`brand@v6.1.0`](https://github.com/Colorado-Startups/brand/releases/tag/v6.1.0) (`61797e5`, docs head `f52e518`), dragon crest, `#001970` Navy, `#FFD100` Aspen Gold | [`brand.lock.json`](https://github.com/Colorado-Startups/photon-mountain/blob/main/brand.lock.json) |
 
 ## How to edit this wiki
 
