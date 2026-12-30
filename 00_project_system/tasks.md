@@ -4,23 +4,24 @@
 
 ```mermaid
 flowchart LR
-  FEAT["Features & Improvements<br/>Board #7 (0 Next · 0 Ideas · 25 Done)"] --> REV["Gate & PR Review<br/>voice · parity · tokens · CI · SHA review"]
+  FEAT["Features & Improvements<br/>Board #7 (0 Next · 0 Ideas · 35 Done)"] --> REV["Gate & PR Review<br/>voice · parity · tokens · CI · SHA review"]
   BUG["Bugs & Quick Fixes<br/>GitHub Issues (0 Open)"] --> REV
   REV --> DONE["Done<br/>Project #7 + Closed Issues + tasks.md"]
 ```
 
 ## Active queue ([Project Board #7](https://github.com/orgs/Colorado-Startups/projects/7), Features & Improvements)
 
-No open `Next` or `Ideas` cards as of `2026-12-27`. The optional FIBO `2.0` infographic render (`1` ridge call, or `4` calls with pillar vignettes) waits on Paul's explicit yes and credit estimate per [`03_deliverables/infographics/BUILD.md`](../03_deliverables/infographics/BUILD.md).
+No open `Next` or `Ideas` cards as of `2026-12-30`. The optional FIBO `2.0` infographic render (`1` ridge call, or `4` calls with pillar vignettes) waits on Paul's explicit yes and credit estimate per [`03_deliverables/infographics/BUILD.md`](../03_deliverables/infographics/BUILD.md).
 
 ## Open bugs and quick fixes ([GitHub Issues](https://github.com/Colorado-Startups/photon-mountain/issues), Off-Board)
 
-No open issues as of `2026-12-27` (`#124`, `#142`, `#152`, and `#32` closed in December 2026).
+No open issues as of `2026-12-30` (`#174`, `#124`, `#142`, `#152`, and `#32` closed in December 2026).
 
 ## Done ledger
 
 | Date | Milestone | Outcome & canonical record |
 | --- | --- | --- |
+| `2026-12-30` | **Wiki sync & `#174`/`#176` closeout** | Synced `wiki/Home.md` with `PR #177` (`v6.1.0`), `PR #175` (`Photonic Computer` links), and `PR #176` (`claude-code-action` `v1.0.298`); closed `#174` as completed |
 | `2026-12-30` | **Brand `v6.1.0` lock sync & 7-region connector links** | Bumped `brand.lock.json` and vendored `tokens.json` to `Colorado-Startups/brand@v6.1.0` (`ec0ea29`, Decisions 151 to 154; `61797e5`, Decisions 155 and 156; docs head `f52e518`). Updated connector footer links (`plasma-prairie-connector`, `fluxon-ridge-connector`), `README.md` / `wiki/Home.md` (`#1` of `7` regions), doctrine, and deliverables (`$0.00` spend) |
 | `2026-12-27` | **Photonic Computer OSS project launched** | Cross-linked [`Colorado-Startups/photonic-computer`](https://github.com/Colorado-Startups/photonic-computer), its [3D explorer](https://colorado-startups.github.io/photonic-computer/), and [Project Board #65](https://github.com/orgs/Colorado-Startups/projects/65) from `README.md` |
 | `2026-12-27` | **Infographic Decision `73` sort & `claude-review` comment sync** | Sorted `photon_mountain.html` and `photon_mountain_build.py` in `BUILD.md` and source comments (code vs. FIBO `2.0` ridge and optional vignettes). Updated `.github/workflows/claude-review.yml:3` from `v1.0.291` to `v1.0.296`. |
